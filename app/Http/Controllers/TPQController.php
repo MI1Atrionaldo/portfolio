@@ -1,0 +1,234 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Attendance;
+use App\Models\Grade;
+use App\Models\Student;
+use Illuminate\Http\Request;
+
+class TPQController extends Controller
+{
+    public function dashboard()
+    {
+        $totalStudents = Student::count();
+        $activeStudents = Student::where('status', 'Aktif')->count();
+        $tahfidzStudents = Student::where('level', 'Tahfidz')->count();
+        $tahsinStudents = Student::where('level', 'Tahsin')->count();
+        $tpaStudents = Student::where('level', 'TPA')->count();
+        $maleStudents = Student::where('gender', 'Laki-laki')->count();
+        $femaleStudents = Student::where('gender', 'Perempuan')->count();
+        
+        $newStudents = Student::orderByDesc('id')->take(6)->get();
+        
+        $levels = Student::selectRaw('level, count(*) as total')
+            ->groupBy('level')
+            ->pluck('total', 'level')
+            ->toArray();
+
+        // Ensure default levels exist
+        foreach (['TPA', 'Tahsin', 'Tahfidz'] as $lvl) {
+            if (!isset($levels[$lvl])) {
+                $levels[$lvl] = 0;
+            }
+        }
+
+        $classes = Student::selectRaw('class, count(*) as total')
+            ->whereNotNull('class')
+            ->groupBy('class')
+            ->pluck('total', 'class')
+            ->toArray();
+
+        return view('tpq.dashboard', compact(
+            'totalStudents', 
+            'activeStudents', 
+            'tahfidzStudents', 
+            'tahsinStudents', 
+            'tpaStudents',
+            'maleStudents',
+            'femaleStudents',
+            'newStudents', 
+            'levels',
+            'classes'
+        ));
+    }
+
+    public function students(Request $request)
+    {
+        $query = Student::query();
+
+        if ($search = $request->input('search')) {
+            $search = trim($search);
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'ilike', "%{$search}%")
+                  ->orWhere('nis', 'ilike', "%{$search}%")
+                  ->orWhere('guardian_name', 'ilike', "%{$search}%")
+                  ->orWhere('phone', 'ilike', "%{$search}%")
+                  ->orWhere('class', 'ilike', "%{$search}%");
+            });
+        }
+
+        if ($level = $request->input('level')) {
+            $query->where('level', $level);
+        }
+
+        if ($gender = $request->input('gender')) {
+            $query->where('gender', $gender);
+        }
+
+        if ($status = $request->input('status')) {
+            $query->where('status', $status);
+        }
+
+        $students = $query->orderBy('name')->paginate(10)->withQueryString();
+        $totalCount = Student::count();
+        $activeCount = Student::where('status', 'Aktif')->count();
+        $allLevels = ['TPA', 'Tahsin', 'Tahfidz'];
+
+        return view('tpq.students', compact('students', 'totalCount', 'activeCount', 'allLevels'));
+    }
+
+    public function create()
+    {
+        return view('tpq.create');
+    }
+
+    public function store(Request $request)
+    {
+        $data = $this->validateStudent($request);
+
+        $student = Student::create($data);
+
+        // Seed initial grade and attendance for new student
+        Grade::create([
+            'student_id' => $student->id,
+            'semester' => 'Semester Ganjil ' . date('Y') . '/' . (date('Y') + 1),
+            'makharijul_huruf' => 85,
+            'tajwid' => 85,
+            'kelancaran_tartil' => 85,
+            'hafalan_surat' => 85,
+            'adab_akhlak' => 90,
+            'capaian_hafalan' => 'Santri Baru Terdaftar',
+            'catatan_ustadz' => 'Alhamdulillah telah terdaftar di TPQ BKS Mandiri.',
+        ]);
+
+        Attendance::create([
+            'student_id' => $student->id,
+            'bulan' => now()->translatedFormat('F Y'),
+            'hadir' => 1,
+            'sakit' => 0,
+            'izin' => 0,
+            'alpa' => 0,
+        ]);
+
+        return redirect()->route('tpq.students')->with('success', 'Data siswa berhasil ditambahkan.');
+    }
+
+    public function show(Student $student)
+    {
+        $student->load(['latestGrade', 'latestAttendance', 'grades', 'attendances']);
+        $grade = $student->latestGrade;
+        $attendance = $student->latestAttendance;
+
+        return view('tpq.show', compact('student', 'grade', 'attendance'));
+    }
+
+    public function edit(Student $student)
+    {
+        return view('tpq.edit', compact('student'));
+    }
+
+    public function update(Request $request, Student $student)
+    {
+        $data = $this->validateStudent($request, $student->id);
+
+        $student->update($data);
+
+        return redirect()->route('tpq.students')->with('success', 'Data siswa berhasil diperbarui.');
+    }
+
+    public function destroy(Student $student)
+    {
+        $student->delete();
+
+        return redirect()->route('tpq.students')->with('success', 'Data siswa berhasil dihapus.');
+    }
+
+    /**
+     * Admin: Update student grade / rapor.
+     */
+    public function updateGrade(Request $request, Student $student)
+    {
+        $validated = $request->validate([
+            'semester' => ['required', 'string', 'max:100'],
+            'makharijul_huruf' => ['required', 'numeric', 'min:0', 'max:100'],
+            'tajwid' => ['required', 'numeric', 'min:0', 'max:100'],
+            'kelancaran_tartil' => ['required', 'numeric', 'min:0', 'max:100'],
+            'hafalan_surat' => ['required', 'numeric', 'min:0', 'max:100'],
+            'adab_akhlak' => ['required', 'numeric', 'min:0', 'max:100'],
+            'capaian_hafalan' => ['nullable', 'string', 'max:255'],
+            'catatan_ustadz' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        Grade::updateOrCreate(
+            ['student_id' => $student->id, 'semester' => $validated['semester']],
+            $validated
+        );
+
+        return back()->with('success', 'Data nilai santri ' . $student->name . ' berhasil diperbarui.');
+    }
+
+    /**
+     * Admin: Update student attendance recap.
+     */
+    public function updateAttendance(Request $request, Student $student)
+    {
+        $validated = $request->validate([
+            'bulan' => ['required', 'string', 'max:100'],
+            'hadir' => ['required', 'integer', 'min:0'],
+            'sakit' => ['required', 'integer', 'min:0'],
+            'izin' => ['required', 'integer', 'min:0'],
+            'alpa' => ['required', 'integer', 'min:0'],
+        ]);
+
+        Attendance::updateOrCreate(
+            ['student_id' => $student->id, 'bulan' => $validated['bulan']],
+            $validated
+        );
+
+        return back()->with('success', 'Rekap kehadiran santri ' . $student->name . ' berhasil diperbarui.');
+    }
+
+    /**
+     * Admin: Update student program / level & class.
+     */
+    public function updateProgram(Request $request, Student $student)
+    {
+        $validated = $request->validate([
+            'level' => ['required', 'string', 'in:TPA,Tahsin,Tahfidz'],
+            'class' => ['nullable', 'string', 'max:50'],
+            'status' => ['required', 'string', 'in:Aktif,Tidak Aktif,Lulus'],
+        ]);
+
+        $student->update($validated);
+
+        return back()->with('success', 'Program bimbingan & status santri ' . $student->name . ' berhasil diperbarui.');
+    }
+
+    protected function validateStudent(Request $request, int $studentId = null): array
+    {
+        return $request->validate([
+            'nis' => ['required', 'string', 'max:20', 'unique:students,nis' . ($studentId ? ",$studentId" : '')],
+            'name' => ['required', 'string', 'max:255'],
+            'gender' => ['required', 'string', 'max:20'],
+            'birthdate' => ['nullable', 'date'],
+            'join_date' => ['nullable', 'date'],
+            'level' => ['required', 'string', 'max:50'],
+            'class' => ['nullable', 'string', 'max:50'],
+            'guardian_name' => ['nullable', 'string', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'address' => ['nullable', 'string', 'max:1000'],
+            'status' => ['required', 'string', 'max:30'],
+        ]);
+    }
+}
