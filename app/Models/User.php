@@ -14,6 +14,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'avatar',
         'password',
         'role',
         'student_id',
@@ -45,5 +46,17 @@ class User extends Authenticatable
     public function student()
     {
         return $this->belongsTo(Student::class);
+    }
+
+    /**
+     * Get avatar URL or clean modern initial fallback.
+     */
+    public function getAvatarUrlAttribute(): string
+    {
+        if ($this->avatar && \Illuminate\Support\Facades\Storage::disk('public')->exists($this->avatar)) {
+            return asset('storage/' . $this->avatar);
+        }
+
+        return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=059669&color=ffffff&bold=true&size=128';
     }
 }

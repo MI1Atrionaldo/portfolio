@@ -93,6 +93,13 @@
                 </div>
             @endif
 
+            @if(session('timeout') || request('timeout'))
+                <div class="mb-3 p-3 small d-flex align-items-center gap-2 text-start rounded-3 animate-fade-in" style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.35);color:#fcd34d;">
+                    <i class='bx bx-time-five fs-4 flex-shrink-0' style="color:#fbbf24;"></i>
+                    <div class="fw-medium">{{ session('timeout') ?? 'Sesi login Anda telah berakhir otomatis karena tidak ada aktivitas selama 30 menit demi keamanan sistem. Silakan login kembali.' }}</div>
+                </div>
+            @endif
+
             @if(session('info'))
                 <div class="tpq-alert-info mb-3 p-2 px-3 small">
                     <i class='bx bxs-info-circle fs-5 flex-shrink-0'></i>

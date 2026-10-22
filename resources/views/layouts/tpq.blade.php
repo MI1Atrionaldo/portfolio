@@ -100,6 +100,23 @@
                     <span class="badge rounded-pill px-2" style="font-size:0.72rem;background:rgba(168,85,247,0.18);color:#c084fc;border:1px solid rgba(168,85,247,0.3);">{{ $matCount }}</span>
                 </a>
 
+                <div class="portal-nav-label mt-3 d-flex align-items-center justify-content-between">
+                    <span>Manajemen Kas</span>
+                    <span class="badge rounded-pill px-2" style="font-size:0.65rem;background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.3);">Keuangan</span>
+                </div>
+
+                <a href="{{ route('tpq.spp.index') }}" class="portal-nav-link {{ request()->routeIs('tpq.spp*') ? 'active' : '' }}">
+                    <i class='bx bx-wallet-alt' style="color:#10b981;"></i>
+                    <span class="flex-grow-1">Kas SPP Santri</span>
+                    <span class="badge rounded-pill px-2" style="font-size:0.7rem;background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.3);">15 Rb</span>
+                </a>
+
+                <a href="{{ route('tpq.cash.index') }}" class="portal-nav-link {{ request()->routeIs('tpq.cash*') ? 'active' : '' }}">
+                    <i class='bx bx-book-content' style="color:#38bdf8;"></i>
+                    <span class="flex-grow-1">Buku Kas Umum</span>
+                    <span class="badge rounded-pill px-2" style="font-size:0.7rem;background:rgba(56,189,248,0.18);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);">Kas</span>
+                </a>
+
                 <div class="portal-nav-label mt-2">Program Belajar</div>
 
                 <a href="{{ route('tpq.students', ['level' => 'Tahfidz']) }}" class="portal-nav-link {{ request('level') === 'Tahfidz' ? 'active' : '' }}">
@@ -135,21 +152,29 @@
                     <i class='bx bx-envelope'></i>
                     <span>Kotak Pesan</span>
                 </a>
+
+                <div class="portal-nav-label mt-2">Pengaturan Akun</div>
+
+                <a href="{{ route('tpq.profile') }}" class="portal-nav-link {{ request()->routeIs('tpq.profile*') ? 'active' : '' }}">
+                    <i class='bx bx-user-pin' style="color:#38bdf8;"></i>
+                    <span class="flex-grow-1">Profil & Sandi Admin</span>
+                    <span class="badge rounded-pill px-2" style="font-size:0.68rem;background:rgba(56,189,248,0.18);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);">Akun</span>
+                </a>
             </div>
 
             <!-- Sidebar User Profile Footer -->
             <div class="p-3 border-top" style="border-color:var(--tpq-border)!important;background:rgba(0,0,0,0.2);">
                 <div class="d-flex align-items-center gap-2">
-                    <div class="student-avatar" style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#059669,#10b981);font-size:0.85rem;">
-                        {{ strtoupper(substr(Auth::user()->name ?? 'AD', 0, 2)) }}
-                    </div>
-                    <div class="overflow-hidden flex-grow-1">
-                        <p class="mb-0 text-white fw-semibold text-truncate" style="font-size:0.85rem;">{{ Auth::user()->name ?? 'Admin TPQ' }}</p>
-                        <small class="text-secondary d-block text-truncate" style="font-size:0.7rem;">{{ Auth::user()->email ?? 'Pengurus TPQ' }}</small>
-                    </div>
+                    <a href="{{ route('tpq.profile') }}" class="text-decoration-none d-flex align-items-center gap-2 flex-grow-1 overflow-hidden" title="Kelola Profil & Sandi Admin">
+                        <img src="{{ Auth::user()->avatar_url }}" alt="{{ Auth::user()->name ?? 'Admin' }}" style="width:38px;height:38px;border-radius:10px;object-fit:cover;border:2px solid #10b981;flex-shrink:0;background:#14243d;">
+                        <div class="overflow-hidden flex-grow-1">
+                            <p class="mb-0 text-white fw-semibold text-truncate" style="font-size:0.85rem;">{{ Auth::user()->name ?? 'Admin TPQ' }}</p>
+                            <small class="text-emerald d-block text-truncate" style="font-size:0.7rem;"><i class='bx bxs-shield-check me-1'></i>Profil & Sandi</small>
+                        </div>
+                    </a>
                     <form action="{{ route('logout') }}" method="POST" class="d-inline">
                         @csrf
-                        <button type="submit" class="btn btn-sm btn-link text-danger p-0 border-0" title="Keluar / Logout">
+                        <button type="submit" class="btn btn-sm btn-link text-danger p-0 border-0 ms-1" title="Keluar / Logout">
                             <i class='bx bx-log-out fs-5'></i>
                         </button>
                     </form>
@@ -165,54 +190,55 @@
                     <i class='bx bx-menu fs-3'></i>
                 </button>
 
-                <div class="d-none d-md-flex align-items-center gap-2">
-                    <span class="text-white fw-bold">@yield('title', 'Dashboard')</span>
-                    <span class="text-secondary">•</span>
-                    <span class="text-secondary small">Sistem Informasi TPQ Mushalla Al-Muttaqin</span>
+                <div class="d-none d-md-flex align-items-center gap-2 overflow-hidden me-2" style="min-width: 0; max-width: 45%;">
+                    <span class="text-white fw-bold text-truncate" style="font-size:0.95rem;">@yield('title', 'Dashboard')</span>
+                    <span class="text-secondary opacity-50 d-none d-xl-inline">•</span>
+                    <span class="text-secondary small text-truncate d-none d-xl-inline">Mushalla Al-Muttaqin</span>
                 </div>
 
-                <div class="ms-auto d-flex align-items-center gap-2 gap-sm-3">
+                <div class="ms-auto portal-topbar-actions">
                     <!-- Theme Toggle Switcher -->
-                    <button type="button" class="theme-toggle-btn" onclick="toggleTpqTheme()" title="Ubah Tema Terang / Gelap" aria-label="Ubah Tema Terang / Gelap">
+                    <button type="button" class="portal-topbar-btn theme-toggle-btn" onclick="toggleTpqTheme()" title="Ubah Tema Terang / Gelap" aria-label="Ubah Tema Terang / Gelap">
                         <i class='bx bx-sun theme-toggle-icon'></i>
-                        <span class="d-none d-lg-inline theme-toggle-text">Mode Terang</span>
+                        <span class="d-none d-md-inline theme-toggle-text">Mode Terang</span>
                     </button>
 
-                    <a href="{{ route('home') }}" class="btn btn-sm btn-tpq-outline d-none d-sm-inline-flex" target="_blank">
+                    <!-- Web Publik -->
+                    <a href="{{ route('home') }}" class="portal-topbar-btn btn-tpq-outline d-none d-sm-inline-flex" target="_blank" title="Lihat Website Publik">
                         <i class='bx bx-globe'></i>
                         <span>Web Publik</span>
                     </a>
 
-                    <a href="{{ route('tpq.students.create') }}" class="btn btn-sm btn-tpq-primary">
-                        <i class='bx bx-plus'></i>
+                    <!-- Santri Baru -->
+                    <a href="{{ route('tpq.students.create') }}" class="portal-topbar-btn btn-tpq-primary" title="Tambah Santri Baru">
+                        <i class='bx bx-plus-circle fs-6'></i>
                         <span class="d-none d-sm-inline">Santri Baru</span>
                     </a>
 
                     <!-- Profile Dropdown -->
                     <div class="dropdown">
-                        <button class="btn btn-tpq-outline p-1 px-2 d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <div class="student-avatar" style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#10b981,#059669);font-size:0.75rem;">
-                                {{ strtoupper(substr(Auth::user()->name ?? 'AD', 0, 2)) }}
-                            </div>
-                            <span class="d-none d-md-inline text-white small fw-semibold">{{ Auth::user()->name ?? 'Admin TPQ' }}</span>
+                        <button class="portal-topbar-btn btn-tpq-outline p-1 px-2.5 d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="{{ Auth::user()->avatar_url }}" alt="{{ Auth::user()->name ?? 'Admin' }}" style="width:28px;height:28px;border-radius:8px;object-fit:cover;border:1.5px solid #10b981;flex-shrink:0;background:#14243d;">
+                            <span class="d-none d-md-inline text-white small fw-semibold text-truncate" style="max-width:110px;">{{ Auth::user()->name ?? 'Admin TPQ' }}</span>
                             <i class='bx bx-chevron-down text-muted'></i>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-lg" style="background:#0f1c30;border:1px solid var(--tpq-border);border-radius:14px;padding:0.5rem;min-width:200px;">
+                        <ul class="dropdown-menu dropdown-menu-end shadow-lg" style="background:#0f1c30;border:1px solid var(--tpq-border);border-radius:14px;padding:0.5rem;min-width:220px;">
                             <li><h6 class="dropdown-header text-emerald" style="font-size:0.75rem;">Akun Pengurus Aktif</h6></li>
                             <li class="px-3 py-1">
                                 <span class="d-block text-white fw-bold small text-truncate">{{ Auth::user()->name ?? 'Admin TPQ' }}</span>
                                 <small class="text-secondary text-truncate d-block" style="font-size:0.75rem;">{{ Auth::user()->email ?? '' }}</small>
                             </li>
                             <li><hr class="dropdown-divider" style="border-color:var(--tpq-border);"></li>
-                            <li><a class="dropdown-item text-white rounded-2 py-2" href="{{ route('tpq.dashboard') }}"><i class='bx bx-home-alt me-2 text-emerald'></i>Dashboard</a></li>
-                            <li><a class="dropdown-item text-white rounded-2 py-2" href="{{ route('tpq.students') }}"><i class='bx bx-user-check me-2 text-emerald'></i>Data Santri</a></li>
-                            <li><a class="dropdown-item text-white rounded-2 py-2" href="{{ route('home') }}"><i class='bx bx-world me-2 text-warning'></i>Halaman Depan</a></li>
+                            <li><a class="dropdown-item text-white rounded-2 py-2 {{ request()->routeIs('tpq.profile') ? 'active' : '' }}" href="{{ route('tpq.profile') }}"><i class='bx bx-user-circle me-2 text-info fs-5 align-middle'></i>Profil & Ganti Sandi</a></li>
+                            <li><a class="dropdown-item text-white rounded-2 py-2" href="{{ route('tpq.dashboard') }}"><i class='bx bx-home-alt me-2 text-emerald fs-5 align-middle'></i>Dashboard</a></li>
+                            <li><a class="dropdown-item text-white rounded-2 py-2" href="{{ route('tpq.students') }}"><i class='bx bx-user-check me-2 text-emerald fs-5 align-middle'></i>Data Santri</a></li>
+                            <li><a class="dropdown-item text-white rounded-2 py-2" href="{{ route('home') }}"><i class='bx bx-world me-2 text-warning fs-5 align-middle'></i>Halaman Depan</a></li>
                             <li><hr class="dropdown-divider" style="border-color:var(--tpq-border);"></li>
                             <li>
                                 <form action="{{ route('logout') }}" method="POST">
                                     @csrf
                                     <button type="submit" class="dropdown-item text-danger rounded-2 py-2">
-                                        <i class='bx bx-log-out-circle me-2'></i> Keluar (Logout)
+                                        <i class='bx bx-log-out-circle me-2 fs-5 align-middle'></i> Keluar (Logout)
                                     </button>
                                 </form>
                             </li>
@@ -233,7 +259,7 @@
                     </div>
                 @endif
 
-                @if($errors->any())
+                @if(isset($errors) && $errors->any())
                     <div class="tpq-alert-danger mb-4 animate-fade-in">
                         <i class='bx bxs-error-circle fs-4 text-danger flex-shrink-0 mt-1'></i>
                         <div class="flex-grow-1">
@@ -380,6 +406,124 @@
                 }, 4500);
             }
         });
+    </script>
+
+    <!-- Modal Peringatan Sesi Habis Otomatis (30 Menit Tidak Ada Aktivitas) -->
+    <div class="modal fade" id="idleTimeoutWarningModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true" style="backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1060;">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
+            <div class="modal-content tpq-modal-content text-center p-4" style="background:#0f1c30;border:1px solid rgba(245,158,11,0.4);border-radius:20px;box-shadow:0 25px 60px rgba(0,0,0,0.95), 0 0 35px rgba(245,158,11,0.2);">
+                <div class="mx-auto mb-3" style="width:68px;height:68px;border-radius:20px;background:rgba(245,158,11,0.2);display:flex;align-items:center;justify-content:center;color:#fbbf24;font-size:2.2rem;">
+                    <i class='bx bx-time-five bx-tada'></i>
+                </div>
+                <h5 class="fw-bold text-white mb-2">Peringatan Keamanan Sesi</h5>
+                <p class="text-secondary small mb-3">
+                    Anda terdeteksi tidak mengetik atau melakukan aktivitas selama <strong>28 menit</strong>. Sesi Anda akan otomatis keluar (logout) dalam:
+                </p>
+                <div class="display-6 fw-bold text-warning mb-3" id="idleCountdownText" style="letter-spacing:1px;">02:00</div>
+                <p class="text-secondary small mb-4" style="font-size:0.75rem;">
+                    Klik tombol di bawah ini untuk tetap masuk dan melanjutkan pekerjaan Anda.
+                </p>
+                <div class="d-grid gap-2">
+                    <button type="button" class="btn btn-tpq-gold py-2.5 fw-bold shadow" id="btnExtendSession">
+                        <i class='bx bx-check-circle me-1'></i> Saya Masih Bekerja (Tetap Masuk)
+                    </button>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn btn-sm btn-link text-danger text-decoration-none mt-1">
+                            Keluar Sekarang
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Pemantau Aktivitas Pengguna (Inactivity 30 Menit Auto-Logout) -->
+    <script>
+        (function() {
+            const IDLE_LIMIT_MS = 30 * 60 * 1000;      // 30 menit = 1.800.000 ms
+            const WARNING_TIME_MS = 28 * 60 * 1000;    // Peringatan di menit ke-28 (sisa 2 menit)
+            
+            let lastActivityTime = Date.now();
+            let warningModalInstance = null;
+            let isWarningActive = false;
+            let countdownInterval = null;
+
+            function updateActivity() {
+                if (!isWarningActive) {
+                    lastActivityTime = Date.now();
+                }
+            }
+
+            function showIdleWarning() {
+                isWarningActive = true;
+                const modalEl = document.getElementById('idleTimeoutWarningModal');
+                if (modalEl && typeof bootstrap !== 'undefined') {
+                    if (!warningModalInstance) {
+                        warningModalInstance = new bootstrap.Modal(modalEl, { backdrop: 'static', keyboard: false });
+                    }
+                    warningModalInstance.show();
+
+                    const countdownEl = document.getElementById('idleCountdownText');
+                    let remainingSeconds = Math.max(0, Math.floor((IDLE_LIMIT_MS - (Date.now() - lastActivityTime)) / 1000));
+
+                    if (countdownInterval) clearInterval(countdownInterval);
+                    countdownInterval = setInterval(function() {
+                        remainingSeconds--;
+                        if (countdownEl) {
+                            const m = Math.floor(remainingSeconds / 60);
+                            const s = remainingSeconds % 60;
+                            countdownEl.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+                        }
+                        if (remainingSeconds <= 0) {
+                            clearInterval(countdownInterval);
+                            triggerAutoLogout();
+                        }
+                    }, 1000);
+                }
+            }
+
+            function dismissIdleWarning() {
+                isWarningActive = false;
+                lastActivityTime = Date.now();
+                if (countdownInterval) {
+                    clearInterval(countdownInterval);
+                    countdownInterval = null;
+                }
+                if (warningModalInstance) {
+                    warningModalInstance.hide();
+                }
+            }
+
+            function triggerAutoLogout() {
+                window.location.href = "{{ route('login') }}?timeout=1";
+            }
+
+            // Dengarkan seluruh interaksi pengguna: ketik keyboard, klik mouse, pergerakan mouse, sentuhan layar, scroll
+            ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'click'].forEach(function(eventName) {
+                window.addEventListener(eventName, updateActivity, { passive: true });
+            });
+
+            // Tombol "Saya Masih Bekerja"
+            const extendBtn = document.getElementById('btnExtendSession');
+            if (extendBtn) {
+                extendBtn.addEventListener('click', function() {
+                    dismissIdleWarning();
+                    // Kirim sinyal keep-alive ke server
+                    fetch("{{ route('tpq.dashboard') }}", { method: 'GET', credentials: 'same-origin' }).catch(function(){});
+                });
+            }
+
+            // Cek setiap 10 detik apakah telah mencapai 28 atau 30 menit
+            setInterval(function() {
+                const elapsed = Date.now() - lastActivityTime;
+                if (elapsed >= IDLE_LIMIT_MS) {
+                    triggerAutoLogout();
+                } else if (elapsed >= WARNING_TIME_MS && !isWarningActive) {
+                    showIdleWarning();
+                }
+            }, 10000);
+        })();
     </script>
     <script src="{{ asset('assets/js/tpq-theme.js') }}"></script>
     @stack('scripts')

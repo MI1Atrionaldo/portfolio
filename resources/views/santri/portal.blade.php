@@ -442,6 +442,84 @@
                         @endif
                     </div>
                 </div>
+
+                <!-- Card Status Iuran SPP / Syahriah Santri -->
+                <div class="tpq-card mb-4">
+                    <div class="tpq-card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class='bx bx-wallet-alt text-emerald fs-4'></i>
+                            <h5 class="fw-bold mb-0" style="color:var(--tpq-text-primary);">Status Iuran Syahriah / SPP Santri</h5>
+                        </div>
+                        <span class="badge rounded-pill px-3 py-1" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.3);font-size:0.75rem;">
+                            Tahun {{ $currentYear }} • Rp 15.000 / Bulan
+                        </span>
+                    </div>
+
+                    <div class="tpq-card-body">
+                        <!-- Progress Pelunasan -->
+                        <div class="p-3 rounded-3 mb-3" style="background:rgba(255,255,255,0.02);border:1px solid var(--tpq-border);">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-white small fw-bold">Progress Pelunasan Iuran Tahun {{ $currentYear }}</span>
+                                <span class="text-emerald fw-bold">{{ $sppPaidCount }} dari 12 Bulan Lunas (Rp {{ number_format($sppPaidCount * 15000, 0, ',', '.') }})</span>
+                            </div>
+                            <div class="progress" style="height:10px;background:rgba(255,255,255,0.08);">
+                                <div class="progress-bar bg-emerald" style="width: {{ round(($sppPaidCount / 12) * 100) }}%"></div>
+                            </div>
+                            <div class="d-flex justify-content-between text-secondary small mt-2" style="font-size:0.75rem;">
+                                <span>Tarif Resmi: Rp 15.000 per anak / bulan</span>
+                                <span>{{ 12 - $sppPaidCount }} Bulan Belum Dibayar</span>
+                            </div>
+                        </div>
+
+                        <!-- Grid 12 Bulan SPP -->
+                        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-2">
+                            @php
+                                $mNames = [
+                                    1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
+                                    5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
+                                    9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'
+                                ];
+                            @endphp
+                            @foreach($mNames as $mIdx => $mName)
+                                @php
+                                    $pmt = $mySppPayments->get($mIdx);
+                                    $isPaid = $pmt && $pmt->isPaid();
+                                @endphp
+                                <div class="col">
+                                    <div class="p-2 rounded-3 text-center h-100 d-flex flex-column justify-content-between" 
+                                         style="background: {{ $isPaid ? 'rgba(16,185,129,0.08)' : 'rgba(255,255,255,0.02)' }};border: 1px solid {{ $isPaid ? 'rgba(16,185,129,0.35)' : 'var(--tpq-border)' }};">
+                                        <div>
+                                            <div class="fw-semibold text-white small">{{ $mName }}</div>
+                                            <div class="font-monospace text-secondary" style="font-size:0.7rem;">Rp 15.000</div>
+                                        </div>
+                                        <div class="mt-2">
+                                            @if($isPaid)
+                                                <span class="badge w-100 py-1" style="background:rgba(16,185,129,0.2);color:#34d399;font-size:0.7rem;border:1px solid rgba(16,185,129,0.3);">
+                                                    <i class='bx bx-check'></i> Lunas
+                                                </span>
+                                                @if($pmt)
+                                                    <a href="{{ route('santri.spp.receipt', $pmt) }}" target="_blank" class="btn btn-sm btn-link text-decoration-none text-emerald p-0 mt-1 d-block" style="font-size:0.68rem;">
+                                                        <i class='bx bx-printer'></i> Kuitansi
+                                                    </a>
+                                                @endif
+                                            @else
+                                                <span class="badge w-100 py-1" style="background:rgba(239,68,68,0.12);color:#f87171;font-size:0.7rem;border:1px solid rgba(239,68,68,0.25);">
+                                                    Belum Lunas
+                                                </span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <div class="mt-3 p-2 rounded-2" style="background:rgba(255,255,255,0.02);border:1px dashed var(--tpq-border);">
+                            <small class="text-secondary d-block" style="font-size:0.75rem;">
+                                <i class='bx bx-info-circle text-info me-1'></i> Pembayaran iuran syahriah dapat dititipkan melalui ananda atau diserahkan langsung secara tunai ke Kantor Sekretariat TPQ Mushalla Al-Muttaqin pada jam belajar.
+                            </small>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Right Column: Data Profil Siswa & Info Kontak TPQ -->

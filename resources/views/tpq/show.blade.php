@@ -429,6 +429,85 @@
     </div>
 </div>
 
+<!-- Row 2: Status & Riwayat SPP / Iuran Bulanan Santri (Rp 15.000 / Bulan) -->
+<div class="tpq-card mb-4">
+    <div class="tpq-card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+            <i class='bx bx-wallet-alt text-emerald fs-4'></i>
+            <div>
+                <h6 class="fw-bold mb-0" style="color:var(--tpq-text-primary);">Status Iuran Syahriah / SPP Santri</h6>
+                <small class="text-secondary">Tarif Resmi TPQ Mushalla Al-Muttaqin: Rp 15.000 / Santri / Bulan</small>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge rounded-pill px-3 py-1" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.3);font-size:0.75rem;">
+                Tahun {{ $currentYear }}
+            </span>
+            <a href="{{ route('tpq.spp.index') }}" class="btn btn-sm btn-tpq-outline">
+                <i class='bx bx-link-external'></i> Kelola Kas SPP Seluruh Santri
+            </a>
+        </div>
+    </div>
+    <div class="tpq-card-body">
+        <!-- Progress Bar Pelunasan -->
+        <div class="p-3 rounded-3 mb-3" style="background:rgba(255,255,255,0.02);border:1px solid var(--tpq-border);">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-white small fw-bold">Pelunasan Iuran Tahun {{ $currentYear }}</span>
+                <span class="text-emerald fw-bold">{{ $sppPaidCount }} dari 12 Bulan Lunas (Rp {{ number_format($sppPaidCount * 15000, 0, ',', '.') }})</span>
+            </div>
+            <div class="progress" style="height:10px;background:rgba(255,255,255,0.08);">
+                <div class="progress-bar bg-emerald" style="width: {{ round(($sppPaidCount / 12) * 100) }}%"></div>
+            </div>
+        </div>
+
+        <!-- Grid 12 Bulan Pembayaran -->
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-2 mb-3">
+            @php
+                $allMonthNames = [
+                    1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
+                    5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
+                    9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'
+                ];
+            @endphp
+            @foreach($allMonthNames as $mNum => $mLabel)
+                @php
+                    $pmt = $studentSppPayments->get($mNum);
+                    $isPaid = $pmt && $pmt->isPaid();
+                @endphp
+                <div class="col">
+                    <div class="p-2 rounded-3 text-center h-100 d-flex flex-column justify-content-between"
+                         style="background:{{ $isPaid ? 'rgba(16,185,129,0.08)' : 'rgba(255,255,255,0.02)' }};border:1px solid {{ $isPaid ? 'rgba(16,185,129,0.35)' : 'var(--tpq-border)' }};">
+                        <div>
+                            <div class="fw-semibold text-white small">{{ $mLabel }}</div>
+                            <div class="font-monospace text-secondary" style="font-size:0.7rem;">Rp 15.000</div>
+                        </div>
+                        <div class="mt-2">
+                            @if($isPaid)
+                                <a href="{{ route('tpq.spp.receipt', $pmt) }}" target="_blank" class="badge bg-success-subtle text-success w-100 py-1 text-decoration-none d-block" style="border:1px solid rgba(16,185,129,0.3);font-size:0.7rem;" title="Lihat / Cetak Kuitansi">
+                                    <i class='bx bx-check'></i> Lunas
+                                </a>
+                            @else
+                                <form action="{{ route('tpq.spp.store') }}" method="POST">
+                                    @csrf
+                                    <input type="hidden" name="student_id" value="{{ $student->id }}">
+                                    <input type="hidden" name="month" value="{{ $mNum }}">
+                                    <input type="hidden" name="year" value="{{ $currentYear }}">
+                                    <input type="hidden" name="amount" value="15000">
+                                    <input type="hidden" name="payment_date" value="{{ now('Asia/Jakarta')->toDateString() }}">
+                                    <input type="hidden" name="payment_method" value="Tunai">
+                                    <button type="submit" class="badge bg-danger-subtle text-danger w-100 py-1 border-0" style="border:1px dashed rgba(239,68,68,0.3)!important;cursor:pointer;font-size:0.7rem;" onclick="return confirm('Catat pelunasan SPP {{ $mLabel }} {{ $currentYear }} sebesar Rp 15.000 untuk {{ $student->name }}?')">
+                                        <i class='bx bx-plus'></i> Bayar
+                                    </button>
+                                </form>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</div>
+
 <!-- Modal 1: Ubah Program Bimbingan Santri -->
 <div class="modal fade" id="editProgramModal" tabindex="-1" aria-labelledby="editProgramModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">

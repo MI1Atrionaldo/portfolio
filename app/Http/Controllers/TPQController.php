@@ -41,6 +41,13 @@ class TPQController extends Controller
             ->pluck('total', 'class')
             ->toArray();
 
+        $currentMonth = now('Asia/Jakarta')->month;
+        $currentYear = now('Asia/Jakarta')->year;
+        $sppPaidThisMonth = \App\Models\SppPayment::where('year', $currentYear)->where('month', $currentMonth)->where('status', 'Lunas')->count();
+        $sppCollectedThisMonth = (int) \App\Models\SppPayment::where('year', $currentYear)->where('month', $currentMonth)->where('status', 'Lunas')->sum('amount');
+        $sppTargetThisMonth = $activeStudents * 15000;
+        $generalCashBalance = \App\Models\CashTransaction::currentBalance();
+
         return view('tpq.dashboard', compact(
             'totalStudents', 
             'activeStudents', 
@@ -51,7 +58,13 @@ class TPQController extends Controller
             'femaleStudents',
             'newStudents', 
             'levels',
-            'classes'
+            'classes',
+            'sppPaidThisMonth',
+            'sppCollectedThisMonth',
+            'sppTargetThisMonth',
+            'generalCashBalance',
+            'currentMonth',
+            'currentYear'
         ));
     }
 
@@ -144,7 +157,12 @@ class TPQController extends Controller
         $grade = $student->latestGrade;
         $attendance = $student->latestAttendance;
 
-        return view('tpq.show', compact('student', 'grade', 'attendance'));
+        $currentYear = now('Asia/Jakarta')->year;
+        $studentSppPayments = $student->sppPayments()->where('year', $currentYear)->get()->keyBy('month');
+        $sppPaidCount = $studentSppPayments->where('status', 'Lunas')->count();
+        $recentSppHistory = $student->sppPayments()->orderByDesc('payment_date')->orderByDesc('id')->take(6)->get();
+
+        return view('tpq.show', compact('student', 'grade', 'attendance', 'currentYear', 'studentSppPayments', 'sppPaidCount', 'recentSppHistory'));
     }
 
     public function edit(Student $student)

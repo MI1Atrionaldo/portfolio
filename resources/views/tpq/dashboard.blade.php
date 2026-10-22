@@ -42,6 +42,65 @@
     </div>
 </div>
 
+<!-- Twin Finance Overview Banners -->
+<div class="row g-3 mb-4">
+    <!-- SPP Kas Santri Banner -->
+    <div class="col-12 col-lg-6">
+        <div class="tpq-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between" style="background:linear-gradient(135deg, rgba(6,78,59,0.35) 0%, rgba(15,28,48,0.95) 100%);border-left:4px solid #10b981;">
+            <div>
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                    <span class="badge rounded-pill px-2.5 py-1" style="background:rgba(16,185,129,0.2);color:#34d399;font-size:0.75rem;">
+                        <i class='bx bx-wallet-alt me-1'></i> Iuran Syahriah SPP (Rp 15.000/Bulan)
+                    </span>
+                    <span class="text-secondary small font-monospace">{{ \App\Models\SppPayment::MONTH_NAMES[$currentMonth] ?? '' }} {{ $currentYear }}</span>
+                </div>
+                <h5 class="text-white fw-bold mb-1">
+                    Terkumpul Rp {{ number_format($sppCollectedThisMonth, 0, ',', '.') }}
+                </h5>
+                <p class="text-secondary small mb-3">
+                    {{ $sppPaidThisMonth }} dari {{ $activeStudents }} santri aktif telah lunas (Target: Rp {{ number_format($sppTargetThisMonth, 0, ',', '.') }}).
+                </p>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2 pt-2 border-top border-white/10">
+                <a href="{{ route('tpq.spp.index') }}" class="btn btn-sm btn-tpq-gold d-inline-flex align-items-center gap-1 shadow-sm text-nowrap">
+                    <i class='bx bx-check-circle'></i> <span>Kelola SPP</span>
+                </a>
+                <a href="{{ route('tpq.spp.report', ['year' => $currentYear, 'month' => $currentMonth]) }}" target="_blank" class="btn btn-sm btn-tpq-outline d-inline-flex align-items-center gap-1 text-white text-nowrap">
+                    <i class='bx bx-printer'></i> <span>Cetak Laporan</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buku Kas Umum & Operasional Banner -->
+    <div class="col-12 col-lg-6">
+        <div class="tpq-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between" style="background:linear-gradient(135deg, rgba(37,99,235,0.25) 0%, rgba(15,28,48,0.95) 100%);border-left:4px solid #3b82f6;">
+            <div>
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                    <span class="badge rounded-pill px-2.5 py-1" style="background:rgba(59,130,246,0.2);color:#93c5fd;font-size:0.75rem;">
+                        <i class='bx bx-book-open me-1'></i> Buku Kas Operasional & Belanja
+                    </span>
+                    <span class="text-secondary small font-monospace">Saldo Kas Riil</span>
+                </div>
+                <h5 class="text-white fw-bold mb-1">
+                    Saldo Kas: <span class="{{ ($generalCashBalance ?? 0) >= 0 ? 'text-emerald' : 'text-danger' }}">Rp {{ number_format($generalCashBalance ?? 0, 0, ',', '.') }}</span>
+                </h5>
+                <p class="text-secondary small mb-3">
+                    Pencatatan kas masuk (saldo awal, infaq, donasi) & kas keluar (beli barang, ATK, operasional).
+                </p>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2 pt-2 border-top border-white/10">
+                <a href="{{ route('tpq.cash.index') }}" class="btn btn-sm btn-tpq-gold d-inline-flex align-items-center gap-1 shadow-sm text-nowrap">
+                    <i class='bx bx-coin-stack'></i> <span>Buku Kas Umum</span>
+                </a>
+                <a href="{{ route('tpq.cash.report', ['year' => $currentYear, 'month' => $currentMonth]) }}" target="_blank" class="btn btn-sm btn-tpq-outline d-inline-flex align-items-center gap-1 text-white text-nowrap">
+                    <i class='bx bx-printer'></i> <span>Laporan Kas</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Key Stat Widgets -->
 <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4">
     <!-- Total Santri -->

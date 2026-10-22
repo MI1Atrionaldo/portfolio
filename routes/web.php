@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\SantriController;
+use App\Http\Controllers\SppController;
 use App\Http\Controllers\TPQController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,6 +32,7 @@ Route::middleware('auth')->prefix('santri')->group(function () {
     Route::post('/kuis/{quiz}/submit', [SantriController::class, 'submitKuis'])->name('santri.kuis.submit');
     Route::get('/rapor', [SantriController::class, 'rapor'])->name('santri.rapor');
     Route::get('/card', [SantriController::class, 'card'])->name('santri.card');
+    Route::get('/spp/{payment}/receipt', [SantriController::class, 'sppReceipt'])->name('santri.spp.receipt');
 });
 
 // Protected TPQ Administration Portal (Akses Khusus Ustadz & Admin)
@@ -59,6 +61,20 @@ Route::prefix('tpq')->middleware(['auth', 'admin'])->group(function () {
     Route::post('/attendance/scan', [TPQController::class, 'processScan'])->name('tpq.attendance.scan');
     Route::get('/attendance/today-logs', [TPQController::class, 'todayLogs'])->name('tpq.attendance.today-logs');
 
+    // Admin: SPP & Kas Iuran Bulanan Santri (Rp 15.000 / Bulan)
+    Route::get('/spp', [SppController::class, 'index'])->name('tpq.spp.index');
+    Route::post('/spp', [SppController::class, 'store'])->name('tpq.spp.store');
+    Route::delete('/spp/{payment}', [SppController::class, 'destroy'])->name('tpq.spp.destroy');
+    Route::get('/spp/report', [SppController::class, 'report'])->name('tpq.spp.report');
+    Route::get('/spp/{payment}/receipt', [SppController::class, 'receipt'])->name('tpq.spp.receipt');
+
+    // Admin: Buku Kas Umum (Pemasukan, Pengeluaran & Saldo Kas TPQ)
+    Route::get('/cash', [\App\Http\Controllers\CashTransactionController::class, 'index'])->name('tpq.cash.index');
+    Route::post('/cash', [\App\Http\Controllers\CashTransactionController::class, 'store'])->name('tpq.cash.store');
+    Route::put('/cash/{cash}', [\App\Http\Controllers\CashTransactionController::class, 'update'])->name('tpq.cash.update');
+    Route::delete('/cash/{cash}', [\App\Http\Controllers\CashTransactionController::class, 'destroy'])->name('tpq.cash.destroy');
+    Route::get('/cash/report', [\App\Http\Controllers\CashTransactionController::class, 'report'])->name('tpq.cash.report');
+
     // Admin: Learning Materials & Interactive Quizzes Management
     Route::get('/materials', [\App\Http\Controllers\LearningMaterialController::class, 'index'])->name('tpq.materials.index');
     Route::get('/materials/create', [\App\Http\Controllers\LearningMaterialController::class, 'create'])->name('tpq.materials.create');
@@ -70,4 +86,10 @@ Route::prefix('tpq')->middleware(['auth', 'admin'])->group(function () {
     Route::post('/quizzes/{quiz}/questions', [\App\Http\Controllers\LearningMaterialController::class, 'storeQuestion'])->name('tpq.materials.questions.store');
     Route::delete('/questions/{question}', [\App\Http\Controllers\LearningMaterialController::class, 'destroyQuestion'])->name('tpq.materials.questions.destroy');
     Route::get('/leaderboard', [\App\Http\Controllers\LearningMaterialController::class, 'leaderboard'])->name('tpq.materials.leaderboard');
+
+    // Admin: Profil & Keamanan Akun Pengurus
+    Route::get('/profile', [\App\Http\Controllers\AdminProfileController::class, 'edit'])->name('tpq.profile');
+    Route::put('/profile', [\App\Http\Controllers\AdminProfileController::class, 'update'])->name('tpq.profile.update');
+    Route::delete('/profile/avatar', [\App\Http\Controllers\AdminProfileController::class, 'destroyAvatar'])->name('tpq.profile.destroy-avatar');
 });
+

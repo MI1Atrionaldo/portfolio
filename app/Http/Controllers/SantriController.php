@@ -43,6 +43,9 @@ class SantriController extends Controller
             ->orderByDesc('id')
             ->take(3)
             ->get();
+        $currentYear = now('Asia/Jakarta')->year;
+        $mySppPayments = $student ? $student->sppPayments()->where('year', $currentYear)->get()->keyBy('month') : collect();
+        $sppPaidCount = $mySppPayments->where('status', 'Lunas')->count();
 
         return view('santri.portal', compact(
             'user', 
@@ -52,7 +55,10 @@ class SantriController extends Controller
             'myStars', 
             'myCompletedQuizzesCount', 
             'availableMaterialsCount',
-            'recentMaterials'
+            'recentMaterials',
+            'currentYear',
+            'mySppPayments',
+            'sppPaidCount'
         ));
     }
 
@@ -287,5 +293,25 @@ class SantriController extends Controller
             'isSantri' => true,
             'title' => 'Kartu Santri & QR Kehadiran • ' . $student->name,
         ]);
+    }
+
+    /**
+     * Santri: Cetak / Lihat Kuitansi Pembayaran SPP Sendiri.
+     */
+    public function sppReceipt(\App\Models\SppPayment $payment)
+    {
+        $user = Auth::user();
+        if (!$user->isAdmin()) {
+            $student = $user->student ?? (Student::where('name', $user->name)->first() ?? null);
+            if (!$student || $student->id !== $payment->student_id) {
+                abort(403, 'Akses tidak diizinkan. Kuitansi ini milik santri lain.');
+            }
+        }
+
+        $payment->load('student');
+        $student = $payment->student;
+        $terbilang = \App\Models\SppPayment::terbilang($payment->amount);
+
+        return view('tpq.spp.receipt', compact('payment', 'student', 'terbilang'));
     }
 }

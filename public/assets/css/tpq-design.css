@@ -29,6 +29,8 @@
     --tpq-surface: rgba(16, 26, 44, 0.72);
     --tpq-surface-card: #0f1c30;
     --tpq-surface-card-hover: #14243d;
+    --tpq-card-bg: #0f1c30;
+    --tpq-text: #f8fafc;
     --tpq-border: rgba(255, 255, 255, 0.08);
     --tpq-border-emerald: rgba(16, 185, 129, 0.22);
     
@@ -57,6 +59,8 @@
     --tpq-surface: rgba(255, 255, 255, 0.95);
     --tpq-surface-card: #ffffff;
     --tpq-surface-card-hover: #f8fafc;
+    --tpq-card-bg: #ffffff;
+    --tpq-text: #0f172a;
     --tpq-border: #e2e8f0;
     --tpq-border-emerald: rgba(16, 185, 129, 0.35);
 
@@ -276,6 +280,87 @@ a:hover {
     display: flex;
     align-items: center;
     padding: 0 1.5rem;
+}
+
+/* Responsive Topbar Action Buttons */
+.portal-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+}
+
+.portal-topbar-btn {
+    height: 38px;
+    min-height: 38px;
+    padding: 0 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 10px;
+    white-space: nowrap !important;
+    flex-shrink: 0;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    text-decoration: none;
+    user-select: none;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.portal-topbar-btn,
+.portal-topbar-btn * {
+    white-space: nowrap !important;
+}
+
+.portal-topbar-btn.theme-toggle-btn {
+    border-radius: 999px;
+    padding: 0 0.85rem;
+    height: 38px;
+}
+
+.portal-topbar-btn.btn-tpq-primary {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+}
+
+.portal-topbar-btn.btn-tpq-primary:hover {
+    background: linear-gradient(135deg, #34d399 0%, #059669 100%) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.5);
+    color: #ffffff !important;
+}
+
+.portal-topbar-btn.btn-tpq-outline {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--tpq-border);
+    color: var(--tpq-text-primary);
+}
+
+.portal-topbar-btn.btn-tpq-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Light mode for topbar buttons */
+[data-bs-theme="light"] .portal-topbar-btn.btn-tpq-outline {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+[data-bs-theme="light"] .portal-topbar-btn.btn-tpq-outline:hover {
+    background: #f1f5f9 !important;
+    color: #065f46 !important;
+    border-color: #94a3b8 !important;
 }
 
 .portal-content {
@@ -531,17 +616,50 @@ a:hover {
 }
 
 /* Modals Theme-Adaptive Base */
+.modal-backdrop.show {
+    opacity: 0.75 !important;
+    background-color: #060b14 !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
 .tpq-modal-content {
-    background: #0f1c30;
-    border: 1px solid var(--tpq-border-emerald);
+    background: #0f1c30 !important;
+    background-color: #0f1c30 !important;
+    border: 1px solid rgba(16, 185, 129, 0.35) !important;
     border-radius: var(--tpq-radius-lg);
     color: var(--tpq-text-primary);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.85) !important;
     overflow: hidden;
 }
-.tpq-modal-content .modal-header,
+.tpq-modal-content .modal-header {
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.45) 0%, rgba(15, 28, 48, 0.98) 100%);
+    border-bottom: 1px solid rgba(16, 185, 129, 0.25) !important;
+    padding: 1.25rem 1.5rem;
+}
 .tpq-modal-content .modal-footer {
-    border-color: var(--tpq-border) !important;
+    background: rgba(0, 0, 0, 0.25);
+    border-top: 1px solid var(--tpq-border) !important;
+    padding: 1rem 1.5rem;
+}
+.tpq-modal-content .form-label {
+    color: #e2e8f0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+.tpq-modal-content .form-control,
+.tpq-modal-content .form-select {
+    background-color: #14243d !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    border-radius: 10px;
+}
+.tpq-modal-content .form-control:focus,
+.tpq-modal-content .form-select:focus {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
+    outline: none;
 }
 
 

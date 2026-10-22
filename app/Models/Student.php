@@ -99,4 +99,26 @@ class Student extends Model
             return 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . urlencode($this->qr_token);
         }
     }
+
+    public function sppPayments()
+    {
+        return $this->hasMany(SppPayment::class);
+    }
+
+    public function isSppPaid(int $month, int $year): bool
+    {
+        return $this->sppPayments()
+            ->where('month', $month)
+            ->where('year', $year)
+            ->where('status', 'Lunas')
+            ->exists();
+    }
+
+    public function getSppPayment(int $month, int $year): ?SppPayment
+    {
+        return $this->sppPayments()
+            ->where('month', $month)
+            ->where('year', $year)
+            ->first();
+    }
 }
