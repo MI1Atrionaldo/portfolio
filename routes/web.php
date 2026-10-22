@@ -25,6 +25,10 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Santri Portal (Akses Siswa & Wali Santri)
 Route::middleware('auth')->prefix('santri')->group(function () {
     Route::get('/portal', [SantriController::class, 'portal'])->name('santri.portal');
+    Route::get('/belajar', [SantriController::class, 'belajar'])->name('santri.belajar');
+    Route::get('/belajar/{material}', [SantriController::class, 'materi'])->name('santri.materi');
+    Route::get('/kuis/{quiz}', [SantriController::class, 'kuis'])->name('santri.kuis');
+    Route::post('/kuis/{quiz}/submit', [SantriController::class, 'submitKuis'])->name('santri.kuis.submit');
 });
 
 // Protected TPQ Administration Portal (Akses Khusus Ustadz & Admin)
@@ -43,4 +47,16 @@ Route::prefix('tpq')->middleware(['auth', 'admin'])->group(function () {
     Route::post('/students/{student}/attendance', [TPQController::class, 'updateAttendance'])->name('tpq.students.attendance');
     Route::post('/students/{student}/program', [TPQController::class, 'updateProgram'])->name('tpq.students.program');
     Route::post('/students/{student}/photo', [TPQController::class, 'updatePhoto'])->name('tpq.students.photo');
+
+    // Admin: Learning Materials & Interactive Quizzes Management
+    Route::get('/materials', [\App\Http\Controllers\LearningMaterialController::class, 'index'])->name('tpq.materials.index');
+    Route::get('/materials/create', [\App\Http\Controllers\LearningMaterialController::class, 'create'])->name('tpq.materials.create');
+    Route::post('/materials', [\App\Http\Controllers\LearningMaterialController::class, 'store'])->name('tpq.materials.store');
+    Route::get('/materials/{material}/edit', [\App\Http\Controllers\LearningMaterialController::class, 'edit'])->name('tpq.materials.edit');
+    Route::put('/materials/{material}', [\App\Http\Controllers\LearningMaterialController::class, 'update'])->name('tpq.materials.update');
+    Route::delete('/materials/{material}', [\App\Http\Controllers\LearningMaterialController::class, 'destroy'])->name('tpq.materials.destroy');
+    Route::get('/materials/{material}/quiz', [\App\Http\Controllers\LearningMaterialController::class, 'manageQuiz'])->name('tpq.materials.quiz');
+    Route::post('/quizzes/{quiz}/questions', [\App\Http\Controllers\LearningMaterialController::class, 'storeQuestion'])->name('tpq.materials.questions.store');
+    Route::delete('/questions/{question}', [\App\Http\Controllers\LearningMaterialController::class, 'destroyQuestion'])->name('tpq.materials.questions.destroy');
+    Route::get('/leaderboard', [\App\Http\Controllers\LearningMaterialController::class, 'leaderboard'])->name('tpq.materials.leaderboard');
 });

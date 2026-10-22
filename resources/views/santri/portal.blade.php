@@ -62,14 +62,18 @@
                 </div>
             </a>
 
-            <div class="d-flex align-items-center gap-3">
-                <a href="{{ route('home') }}" class="btn btn-sm btn-tpq-outline d-none d-sm-inline-flex align-items-center gap-1">
+            <div class="d-flex align-items-center gap-2 gap-sm-3">
+                <a href="{{ route('santri.belajar') }}" class="btn btn-sm btn-tpq-gold d-inline-flex align-items-center gap-1 shadow-sm">
+                    <i class='bx bxs-book-reader'></i> <span>Ruang Belajar & Kuis ⭐</span>
+                </a>
+
+                <a href="{{ route('home') }}" class="btn btn-sm btn-tpq-outline d-none d-md-inline-flex align-items-center gap-1">
                     <i class='bx bx-home-alt'></i> Web Utama
                 </a>
 
                 @if(Auth::user()->isAdmin())
-                    <a href="{{ route('tpq.dashboard') }}" class="btn btn-sm btn-tpq-gold">
-                        <i class='bx bxs-dashboard'></i> Kembali ke Admin
+                    <a href="{{ route('tpq.dashboard') }}" class="btn btn-sm btn-tpq-outline text-emerald d-none d-sm-inline-flex align-items-center gap-1">
+                        <i class='bx bxs-dashboard'></i> Admin
                     </a>
                 @endif
 
@@ -149,6 +153,56 @@
                             Kelas: <span class="text-emerald">{{ $student->class ?? 'Halaqah Bimbingan' }}</span> • 
                             Wali: <span class="text-warning">{{ $student->guardian_name ?? 'Wali Santri' }}</span>
                         </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW: Kid-Friendly Learning & Quiz Banner -->
+        <div class="p-4 p-md-4 rounded-4 mb-4 position-relative overflow-hidden shadow-lg" style="background:linear-gradient(135deg, rgba(6,78,59,0.7) 0%, rgba(15,23,42,0.95) 60%, rgba(245,158,11,0.2) 100%);border:2px solid rgba(16,185,129,0.4);">
+            <div class="row align-items-center g-3">
+                <div class="col-12 col-lg-7">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill" style="font-size:0.75rem;">
+                            ✨ Ruang Belajar & Media Edukasi
+                        </span>
+                        <span class="text-light small">Belajar Seru & Kuis Berhadiah Bintang!</span>
+                    </div>
+                    <h3 class="text-white fw-bold mb-2" style="font-family:'Fredoka','Plus Jakarta Sans',sans-serif;">
+                        Ayo Belajar Materi & Kerjakan Kuis Ceria! 🌟
+                    </h3>
+                    <p class="text-light small mb-3 opacity-90">
+                        Pelajari huruf Hijaiyah, tajwid, adab, doa harian, dan kisah nabi lengkap dengan video dan modul. Raih bintang prestasi 3 Bintang Emas!
+                    </p>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <a href="{{ route('santri.belajar') }}" class="btn btn-tpq-gold px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow">
+                            <i class='bx bxs-rocket fs-5'></i> Buka Ruang Belajar Santri
+                        </a>
+                        <a href="{{ route('tpq.materials.leaderboard') }}" class="btn btn-sm btn-tpq-outline d-inline-flex align-items-center gap-1 text-light">
+                            <i class='bx bxs-trophy text-warning'></i> Papan Juara Bintang
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-5">
+                    <div class="row g-2 text-center">
+                        <div class="col-4">
+                            <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">
+                                <div class="fs-4 text-warning fw-bold">⭐ {{ $myStars ?? 0 }}</div>
+                                <small class="text-secondary" style="font-size:0.7rem;">Bintang Diraih</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">
+                                <div class="fs-4 text-emerald fw-bold">{{ $myCompletedQuizzesCount ?? 0 }}</div>
+                                <small class="text-secondary" style="font-size:0.7rem;">Kuis Selesai</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">
+                                <div class="fs-4 text-cyan fw-bold">{{ $availableMaterialsCount ?? 4 }}</div>
+                                <small class="text-secondary" style="font-size:0.7rem;">Materi Tersedia</small>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

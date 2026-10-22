@@ -61,4 +61,14 @@ class Student extends Model
     {
         return $this->hasOne(Attendance::class)->latestOfMany();
     }
+
+    public function quizAttempts()
+    {
+        return $this->hasMany(StudentQuizAttempt::class);
+    }
+
+    public function totalStarsEarned(): int
+    {
+        return (int) $this->quizAttempts()->sum('stars_earned');
+    }
 }

@@ -97,6 +97,15 @@
                             <i class='bx bx-envelope d-lg-none me-1'></i> Kontak & Lokasi
                         </a>
                     </li>
+                    @auth
+                        @if(!Auth::user()->isAdmin())
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('santri.belajar*') ? 'active' : '' }}" href="{{ route('santri.belajar') }}">
+                                    <i class='bx bxs-star text-warning me-1'></i> Belajar & Kuis ⭐
+                                </a>
+                            </li>
+                        @endif
+                    @endauth
                 </ul>
 
                 <!-- Right Action Buttons -->
@@ -107,8 +116,11 @@
                                 <i class='bx bxs-dashboard'></i> Dashboard Admin
                             </a>
                         @else
-                            <a href="{{ route('santri.portal') }}" class="btn btn-sm btn-tpq-primary">
-                                <i class='bx bx-book-reader'></i> Portal Santri Saya
+                            <a href="{{ route('santri.belajar') }}" class="btn btn-sm btn-tpq-gold d-inline-flex align-items-center gap-1">
+                                <i class='bx bxs-book-reader'></i> Ruang Belajar ⭐
+                            </a>
+                            <a href="{{ route('santri.portal') }}" class="btn btn-sm btn-tpq-outline">
+                                <i class='bx bx-id-card'></i> Rapor
                             </a>
                         @endif
                         <form action="{{ route('logout') }}" method="POST" class="d-inline">

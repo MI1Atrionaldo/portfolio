@@ -67,6 +67,15 @@
                     <span>Tambah Siswa</span>
                 </a>
 
+                <a href="{{ route('tpq.materials.index') }}" class="portal-nav-link {{ request()->routeIs('tpq.materials*') ? 'active' : '' }}">
+                    <i class='bx bxs-graduation' style="color:#a855f7;"></i>
+                    <span class="flex-grow-1">Materi & Kuis</span>
+                    @php
+                        $matCount = \App\Models\LearningMaterial::count();
+                    @endphp
+                    <span class="badge rounded-pill px-2" style="font-size:0.72rem;background:rgba(168,85,247,0.18);color:#c084fc;border:1px solid rgba(168,85,247,0.3);">{{ $matCount }}</span>
+                </a>
+
                 <div class="portal-nav-label mt-2">Program Belajar</div>
 
                 <a href="{{ route('tpq.students', ['level' => 'Tahfidz']) }}" class="portal-nav-link {{ request('level') === 'Tahfidz' ? 'active' : '' }}">
