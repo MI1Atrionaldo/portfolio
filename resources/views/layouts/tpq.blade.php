@@ -76,6 +76,21 @@
                     <span>Tambah Siswa</span>
                 </a>
 
+                <a href="{{ route('tpq.attendance.scanner') }}" class="portal-nav-link {{ request()->routeIs('tpq.attendance*') ? 'active' : '' }}">
+                    <i class="portal-nav-icon-wrap d-inline-flex align-items-center justify-content-center" style="color:#10b981;font-size:1.25rem;width:1.5rem;font-style:normal;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="currentColor">
+                            <path fill-rule="evenodd" d="M2 2h7v7H2V2zm1 1v5h5V3H3zm1 1h3v3H4V4zM15 2h7v7h-7V2zm1 1v5h5V3h-5zm1 1h3v3h-3V4zM2 15h7v7H2v-7zm1 1v5h5v-5H3zm1 1h3v3H4v-3zm9-13h2v4h-2V2zm-1 5h4v2h-4V7zm1 4h2v2h-2v-2zM2 11h4v2H2v-2zm5 0h2v2H7v-2zm8 0h3v2h-3v-2zm4 0h3v2h-3v-2zm-9 4h2v4h-2v-4zm3 0h2v2h-2v-2zm2 2h3v2h-3v-2zm-2 2h2v2h-2v-2zm4 0h3v2h-3v-2zm-2 2h2v2h-2v-2zm-5 0h2v2h-2v-2zm-3-2h2v2h-2v-2z"/>
+                        </svg>
+                    </i>
+                    <span class="flex-grow-1">Presensi QR Santri</span>
+                    <span class="badge bg-emerald-subtle text-emerald rounded-pill px-2" style="font-size:0.7rem;">Scan</span>
+                </a>
+
+                <a href="{{ route('tpq.students.all-cards') }}" class="portal-nav-link" target="_blank">
+                    <i class='bx bx-id-card' style="color:#f59e0b;"></i>
+                    <span>Cetak Kartu QR</span>
+                </a>
+
                 <a href="{{ route('tpq.materials.index') }}" class="portal-nav-link {{ request()->routeIs('tpq.materials*') ? 'active' : '' }}">
                     <i class='bx bxs-graduation' style="color:#a855f7;"></i>
                     <span class="flex-grow-1">Materi & Kuis</span>

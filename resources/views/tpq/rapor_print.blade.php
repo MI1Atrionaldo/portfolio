@@ -292,31 +292,202 @@
 
         /* Signatures Block */
         .rapor-signatures {
-            margin-top: 18px;
+            margin-top: 14px;
             display: flex;
             justify-content: space-between;
-            font-size: 0.84rem;
+            align-items: flex-end;
+            font-size: 0.82rem;
             color: #0f172a;
         }
 
-        .sig-col {
-            width: 42%;
+        .sig-col-parent {
+            width: 32%;
             text-align: center;
         }
 
-        .sig-col .sig-title {
+        .sig-col-parent .sig-title,
+        .sig-col-wali .sig-title {
             font-weight: 600;
-            margin-bottom: 60px;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            color: #1e293b;
         }
 
-        .sig-col .sig-name {
+        .sig-space-parent {
+            height: 72px;
+        }
+
+        .sig-col-parent .sig-name-parent {
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #334155;
+            font-size: 0.8rem;
+        }
+
+        /* Middle: QR Verification Badge */
+        .sig-col-qr {
+            width: 26%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-bottom: 4px;
+        }
+
+        .sig-qr-box {
+            background: #ffffff;
+            padding: 5px;
+            border-radius: 8px;
+            border: 1.5px solid rgba(6, 95, 70, 0.28);
+            box-shadow: 0 3px 10px rgba(6, 95, 70, 0.08);
+            display: inline-block;
+        }
+
+        .sig-qr-img {
+            width: 62px;
+            height: 62px;
+            display: block;
+            border-radius: 4px;
+        }
+
+        .sig-qr-label {
+            font-size: 0.58rem;
+            font-weight: 800;
+            color: #065f46;
+            letter-spacing: 0.08em;
+            margin-top: 5px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .sig-qr-desc {
+            font-size: 0.49rem;
+            color: #64748b;
+            line-height: 1.15;
+            max-width: 130px;
+            margin-top: 1px;
+        }
+
+        /* Right: Wali Kelas */
+        .sig-col-wali {
+            width: 36%;
+            text-align: center;
+            position: relative;
+        }
+
+        .sig-stamp-wrapper {
+            position: relative;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2px 0;
+        }
+
+        .sig-handwritten-img {
+            height: 74px;
+            width: auto;
+            max-width: 100%;
+            position: relative;
+            z-index: 3;
+            filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.18));
+            transform: translateY(-2px);
+        }
+
+        /* Authentic Official Circular Stamp */
+        .rapor-official-stamp {
+            position: absolute;
+            left: 12px;
+            top: -6px;
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            border: 2px solid rgba(6, 95, 70, 0.85);
+            color: #065f46;
+            transform: rotate(-10deg);
+            z-index: 2;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: inset 0 0 0 1.5px rgba(6, 95, 70, 0.55);
+            background: radial-gradient(circle, rgba(6, 95, 70, 0.06) 0%, rgba(6, 95, 70, 0.02) 70%, transparent 100%);
+            padding: 3px;
+        }
+
+        .stamp-ring-inner {
+            position: absolute;
+            inset: 4px;
+            border: 1px dashed rgba(6, 95, 70, 0.65);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .stamp-text-top {
+            font-size: 0.50rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .stamp-text-mid {
+            font-size: 0.56rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            line-height: 1.1;
+            color: #047857;
+        }
+
+        .stamp-stars {
+            font-size: 0.54rem;
+            color: #065f46;
+            margin: 1px 0;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            justify-content: center;
+        }
+
+        .stamp-text-bottom {
+            font-size: 0.50rem;
+            font-weight: 800;
+            letter-spacing: 0.07em;
+            line-height: 1;
+            text-transform: uppercase;
+            color: #065f46;
+        }
+
+        .stamp-text-city {
+            font-size: 0.43rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #047857;
+            line-height: 1;
+        }
+
+        .sig-col-wali .sig-name {
             font-weight: 800;
             display: inline-block;
             border-bottom: 2px solid #0f172a;
-            padding-bottom: 2px;
+            padding-bottom: 1px;
             text-transform: uppercase;
             color: #0f172a;
             letter-spacing: 0.04em;
+            font-size: 0.85rem;
+        }
+
+        .sig-col-wali .sig-nip {
+            font-size: 0.68rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-top: 2px;
         }
 
         /* Watermark */
@@ -335,30 +506,6 @@
             user-select: none;
             white-space: nowrap;
             z-index: 1;
-        }
-
-        /* Stamp Badge (Stempel Digital) */
-        .rapor-stamp {
-            position: absolute;
-            right: 48px;
-            bottom: 38px;
-            width: 95px;
-            height: 95px;
-            border: 2px dashed rgba(6, 95, 70, 0.45);
-            border-radius: 50%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: rgba(6, 95, 70, 0.7);
-            font-size: 0.62rem;
-            font-weight: 800;
-            text-align: center;
-            line-height: 1.15;
-            transform: rotate(-12deg);
-            pointer-events: none;
-            text-transform: uppercase;
-            padding: 4px;
         }
 
         /* Print Media Styles */
@@ -388,6 +535,101 @@
                 padding: 10px 14px !important;
                 margin: 0 !important;
             }
+            .tpq-modal-backdrop {
+                display: none !important;
+            }
+        }
+
+        /* Unpublish Confirmation Modal */
+        .tpq-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 7, 18, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+        }
+        .tpq-modal-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .tpq-modal-dialog {
+            background: #0f1c30;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 35px rgba(245, 158, 11, 0.2);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 450px;
+            padding: 2.25rem 1.85rem;
+            text-align: center;
+            position: relative;
+            transform: scale(0.92) translateY(12px);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            color: #f8fafc;
+        }
+        .tpq-modal-backdrop.show .tpq-modal-dialog {
+            transform: scale(1) translateY(0);
+        }
+        .tpq-modal-icon-warning {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: rgba(245, 158, 11, 0.12);
+            border: 2px solid rgba(245, 158, 11, 0.45);
+            color: #f59e0b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+            animation: alertPulseWarning 2s ease-in-out infinite;
+        }
+        @keyframes alertPulseWarning {
+            0%, 100% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); transform: scale(1); }
+            50% { box-shadow: 0 0 32px rgba(245, 158, 11, 0.45); transform: scale(1.04); }
+        }
+        .btn-tpq-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            border: 1px solid #fbbf24;
+            color: #0f172a !important;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 0.65rem 1.35rem;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        .btn-tpq-warning:hover {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            color: #0f172a !important;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.45);
+        }
+        .btn-tpq-outline {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #cbd5e1;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 0.65rem 1.35rem;
+            transition: all 0.2s;
+        }
+        .btn-tpq-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.35);
         }
     </style>
 </head>
@@ -423,18 +665,18 @@
             <div class="d-flex align-items-center gap-2">
                 @if(!empty($isAdmin))
                     <!-- Admin: Publish / Unpublish Toggle -->
-                    <form action="{{ route('tpq.students.publish-rapor', $student) }}" method="POST" class="d-inline">
-                        @csrf
-                        @if($grade && $grade->is_published)
-                            <button type="submit" class="btn btn-sm btn-outline-warning d-inline-flex align-items-center gap-1" onclick="return confirm('Apakah Anda yakin ingin menarik kembali penerbitan rapor ini? Santri tidak akan dapat melihatnya hingga diterbitkan ulang.')">
-                                <i class='bx bx-lock-alt'></i> Tarik Publikasi (Draft)
-                            </button>
-                        @else
+                    @if($grade && $grade->is_published)
+                        <button type="button" class="btn btn-sm btn-outline-warning d-inline-flex align-items-center gap-1 shadow-sm" onclick="openUnpublishModal()">
+                            <i class='bx bx-undo'></i> Tarik Publikasi (Draft)
+                        </button>
+                    @else
+                        <form action="{{ route('tpq.students.publish-rapor', $student) }}" method="POST" class="d-inline">
+                            @csrf
                             <button type="submit" class="btn btn-sm btn-success d-inline-flex align-items-center gap-1 shadow">
                                 <i class='bx bx-broadcast'></i> <strong>Terbitkan Rapor untuk Santri</strong>
                             </button>
-                        @endif
-                    </form>
+                        </form>
+                    @endif
                 @endif
 
                 <!-- Print / Save as PDF Button -->
@@ -573,21 +815,21 @@
                             <td>a. Tilawah / Membaca</td>
                             <td class="text-center fw-bold">{{ $tilawah }}</td>
                             <td class="text-center">{{ \App\Models\Grade::terbilangDigit($tilawah) }}</td>
-                            <td class="text-center small">{{ $tilawah >= 85 ? 'Sangat Baik' : 'Baik' }}</td>
+                            <td class="text-center small">{{ \App\Models\Grade::getCatatanPredikat($tilawah) }}</td>
                         </tr>
                         <tr>
                             <td></td>
                             <td>b. Menulis</td>
                             <td class="text-center fw-bold">{{ $menulis }}</td>
                             <td class="text-center">{{ \App\Models\Grade::terbilangDigit($menulis) }}</td>
-                            <td class="text-center small">{{ $menulis >= 85 ? 'Sangat Baik' : 'Baik' }}</td>
+                            <td class="text-center small">{{ \App\Models\Grade::getCatatanPredikat($menulis) }}</td>
                         </tr>
                         <tr>
                             <td></td>
                             <td>c. Hafalan</td>
                             <td class="text-center fw-bold">{{ $hafalan }}</td>
                             <td class="text-center">{{ \App\Models\Grade::terbilangDigit($hafalan) }}</td>
-                            <td class="text-center small">{{ $hafalan >= 85 ? 'Mutqin' : 'Lancar' }}</td>
+                            <td class="text-center small">{{ \App\Models\Grade::getCatatanPredikat($hafalan) }}</td>
                         </tr>
 
                         <!-- 2. Pengetahuan Keislaman -->
@@ -600,21 +842,21 @@
                             <td>a. Aqidah Akhlak</td>
                             <td class="text-center fw-bold">{{ $aqidah }}</td>
                             <td class="text-center">{{ \App\Models\Grade::terbilangDigit($aqidah) }}</td>
-                            <td class="text-center small">{{ $aqidah >= 85 ? 'Terpuji' : 'Baik' }}</td>
+                            <td class="text-center small">{{ \App\Models\Grade::getCatatanPredikat($aqidah) }}</td>
                         </tr>
                         <tr>
                             <td></td>
                             <td>b. Fiqih</td>
                             <td class="text-center fw-bold">{{ $fiqih }}</td>
                             <td class="text-center">{{ \App\Models\Grade::terbilangDigit($fiqih) }}</td>
-                            <td class="text-center small">{{ $fiqih >= 85 ? 'Paham' : 'Cukup Paham' }}</td>
+                            <td class="text-center small">{{ \App\Models\Grade::getCatatanPredikat($fiqih) }}</td>
                         </tr>
                         <tr>
                             <td></td>
                             <td>c. SKI (Sejarah Kebudayaan Islam)</td>
                             <td class="text-center fw-bold">{{ $ski }}</td>
                             <td class="text-center">{{ \App\Models\Grade::terbilangDigit($ski) }}</td>
-                            <td class="text-center small">{{ $ski >= 85 ? 'Sangat Baik' : 'Baik' }}</td>
+                            <td class="text-center small">{{ \App\Models\Grade::getCatatanPredikat($ski) }}</td>
                         </tr>
 
                         <!-- 3. Praktek Ibadah -->
@@ -623,7 +865,7 @@
                             <td class="fw-bold">Praktek Ibadah</td>
                             <td class="text-center fw-bold">{{ $praktek }}</td>
                             <td class="text-center">{{ \App\Models\Grade::terbilangDigit($praktek) }}</td>
-                            <td class="text-center small">{{ $praktek >= 85 ? 'Tertib & Benar' : 'Baik' }}</td>
+                            <td class="text-center small">{{ \App\Models\Grade::getCatatanPredikat($praktek) }}</td>
                         </tr>
 
                         <!-- 4. Didikan Subuh -->
@@ -632,7 +874,7 @@
                             <td class="fw-bold">Didikan Subuh</td>
                             <td class="text-center fw-bold">{{ $subuh }}</td>
                             <td class="text-center">{{ \App\Models\Grade::terbilangDigit($subuh) }}</td>
-                            <td class="text-center small">{{ $subuh >= 85 ? 'Rajin Berjamaah' : 'Aktif' }}</td>
+                            <td class="text-center small">{{ \App\Models\Grade::getCatatanPredikat($subuh) }}</td>
                         </tr>
 
                         <!-- Baris Jumlah & Rata-rata -->
@@ -646,7 +888,7 @@
                             <td colspan="2" class="text-center fw-bold">Rata-rata</td>
                             <td class="text-center fw-bold">{{ $rataRata }}</td>
                             <td class="text-center fw-bold">{{ \App\Models\Grade::terbilangDigit($rataRata) }}</td>
-                            <td class="text-center small fw-bold">{{ $rataRata >= 90 ? 'Mumtaz (A)' : ($rataRata >= 80 ? 'Jayyid Jiddan (B)' : 'Jayyid (C)') }}</td>
+                            <td class="text-center small fw-bold">{{ \App\Models\Grade::getCatatanRataRata($rataRata) }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -692,36 +934,47 @@
                     </table>
                 </div>
 
-                <!-- 5. Tanda Tangan & Pengesahan -->
+                <!-- 5. Tanda Tangan & Pengesahan Dokumen Resmi -->
                 <div class="rapor-signatures">
-                    <!-- Sisi Kiri: Orang Tua / Wali -->
-                    <div class="sig-col">
+                    <!-- Sisi Kiri: Orang Tua / Wali Santri -->
+                    <div class="sig-col-parent">
                         <div class="sig-title">
                             Mengetahui :<br>
-                            Orang Tua / Wali
+                            Orang Tua / Wali Santri
                         </div>
-                        <div class="sig-name">
-                            (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
+                        <div class="sig-space-parent"></div>
+                        <div class="sig-name-parent">
+                            (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)
                         </div>
                     </div>
 
-                    <!-- Sisi Kanan: Wali Kelas -->
-                    <div class="sig-col position-relative">
+                    <!-- Sisi Tengah: QR Code Validasi Resmi TPQ Al-Muttaqin -->
+                    <div class="sig-col-qr">
+                        <div class="sig-qr-box">
+                            <img src="{{ asset('assets/images/qr_almuttaqin.png') }}" class="sig-qr-img" alt="QR Validasi Rapor">
+                        </div>
+                        <div class="sig-qr-label">
+                            <i class='bx bxs-shield-alt-2'></i> VALIDASI DIGITAL
+                        </div>
+                        <div class="sig-qr-desc">
+                            Scan QR untuk verifikasi keaslian dokumen resmi
+                        </div>
+                    </div>
+
+                    <!-- Sisi Kanan: Wali Kelas dengan Tanda Tangan Asli & Stempel Resmi -->
+                    <div class="sig-col-wali">
                         <div class="sig-title">
                             Padang, {{ $tanggalTerbit }}<br>
                             Wali Kelas
+                        </div>
+                        <div class="sig-stamp-wrapper">
+                            <!-- Tanda Tangan Asli Wali Kelas (Transparan) -->
+                            <img src="{{ asset('assets/images/ttd_wali_kelas.png') }}" class="sig-handwritten-img" alt="Tanda Tangan Asli Wali Kelas">
                         </div>
                         <div class="sig-name">
                             {{ $waliKelas }}
                         </div>
                     </div>
-                </div>
-
-                <!-- Stempel Digital Simbolik TPQ -->
-                <div class="rapor-stamp">
-                    <span>TPQ AL-MUTTAQIN</span>
-                    <i class='bx bx-check-circle' style="font-size:1.1rem;margin:1px 0;"></i>
-                    <span>TERVERIFIKASI</span>
                 </div>
 
             </div>
@@ -765,6 +1018,87 @@
                 btn.disabled = false;
             });
         }
+
+        // Custom Modal Tarik Publikasi Rapor
+        function openUnpublishModal() {
+            const modal = document.getElementById('unpublishConfirmModal');
+            if (modal) {
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeUnpublishModal() {
+            const modal = document.getElementById('unpublishConfirmModal');
+            if (modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('unpublishConfirmModal');
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) closeUnpublishModal();
+                });
+            }
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal && modal.classList.contains('show')) {
+                    closeUnpublishModal();
+                }
+            });
+
+            const form = document.getElementById('unpublishRaporForm');
+            const submitBtn = document.getElementById('confirmUnpublishBtn');
+            if (form && submitBtn) {
+                form.addEventListener('submit', function() {
+                    submitBtn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Memproses...";
+                    submitBtn.disabled = true;
+                });
+            }
+        });
     </script>
+
+    <!-- Custom Responsive Unpublish Confirmation Modal (Tarik Publikasi Rapor) -->
+    <div class="tpq-modal-backdrop" id="unpublishConfirmModal" role="dialog" aria-modal="true" aria-labelledby="unpublishModalTitle">
+        <div class="tpq-modal-dialog">
+            <div class="tpq-modal-icon-warning">
+                <i class='bx bx-undo'></i>
+            </div>
+            <h5 class="fw-bold mb-2 text-white" id="unpublishModalTitle">Tarik Publikasi Rapor?</h5>
+            
+            <div class="p-3 rounded-3 my-3 text-start d-flex align-items-center gap-3" style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:42px;height:42px;background:rgba(245,158,11,0.18);color:#f59e0b;font-size:1.35rem;">
+                    <i class='bx bx-lock-alt'></i>
+                </div>
+                <div class="flex-grow-1 overflow-hidden">
+                    <div class="fw-bold text-truncate text-white" style="font-size:0.95rem;">{{ $student->name }}</div>
+                    <div class="text-secondary small font-monospace" style="font-size:0.78rem;">NIS: {{ $student->nis }} &bull; Program: {{ $student->level }}</div>
+                </div>
+                <span class="badge bg-warning text-dark px-2 py-1 fw-bold" style="font-size:0.75rem;">Ke Status Draft</span>
+            </div>
+
+            <p class="text-secondary small mb-4 text-start leading-relaxed" style="font-size:0.85rem;">
+                Apakah Anda yakin ingin menarik kembali penerbitan rapor santri ini?
+                <span class="d-block mt-2 p-2 rounded-2 text-light" style="background:rgba(239,68,68,0.15);border-left:3px solid #ef4444;">
+                    <i class='bx bx-info-circle text-warning me-1'></i>
+                    Status rapor akan kembali menjadi <strong>Draft</strong>. Santri dan wali santri <strong>tidak akan dapat melihat atau mendownload rapor</strong> di portal santri sampai diterbitkan kembali oleh admin.
+                </span>
+            </p>
+
+            <form id="unpublishRaporForm" action="{{ route('tpq.students.publish-rapor', $student) }}" method="POST">
+                @csrf
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" class="btn btn-tpq-outline px-4" onclick="closeUnpublishModal()">
+                        <i class='bx bx-x'></i> Batal
+                    </button>
+                    <button type="submit" class="btn btn-tpq-warning px-4" id="confirmUnpublishBtn">
+                        <i class='bx bx-undo'></i> Ya, Tarik Publikasi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

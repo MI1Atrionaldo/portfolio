@@ -264,4 +264,28 @@ class SantriController extends Controller
             'isSantri' => true,
         ]);
     }
+
+    /**
+     * Santri: Lihat & Cetak Kartu Santri Resmi dengan QR Code Kehadiran.
+     */
+    public function card()
+    {
+        $user = Auth::user();
+        if ($user->isAdmin() && !$user->student_id) {
+            $student = Student::first();
+        } else {
+            $student = $user->student ?? (Student::where('name', $user->name)->first() ?? Student::first());
+        }
+
+        if (!$student) {
+            return redirect()->route('santri.portal')->with('error', 'Data santri belum ditemukan.');
+        }
+
+        return view('tpq.attendance.card', [
+            'students' => collect([$student]),
+            'single' => true,
+            'isSantri' => true,
+            'title' => 'Kartu Santri & QR Kehadiran • ' . $student->name,
+        ]);
+    }
 }

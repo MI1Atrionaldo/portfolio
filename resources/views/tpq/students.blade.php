@@ -18,6 +18,9 @@
         <span class="badge bg-emerald-subtle text-emerald px-3 py-2 rounded-pill" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);font-size:0.8rem;">
             <i class='bx bx-check-double me-1'></i> {{ $activeCount }} Santri Aktif
         </span>
+        <a href="{{ route('tpq.students.all-cards') }}" target="_blank" class="btn btn-tpq-gold">
+            <i class='bx bx-id-card'></i> Cetak Semua Kartu QR
+        </a>
         <a href="{{ route('tpq.students.create') }}" class="btn btn-tpq-primary">
             <i class='bx bx-plus'></i> Tambah Santri
         </a>
@@ -161,6 +164,11 @@
                         </td>
                         <td class="text-end">
                             <div class="d-inline-flex gap-1">
+                                <a href="{{ route('tpq.students.card', $student) }}" target="_blank" class="btn btn-sm btn-tpq-outline p-1 px-2 text-info d-inline-flex align-items-center justify-content-center" title="Cetak Kartu Santri & QR Kehadiran">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1.05rem" height="1.05rem" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M2 2h7v7H2V2zm1 1v5h5V3H3zm1 1h3v3H4V4zM15 2h7v7h-7V2zm1 1v5h5V3h-5zm1 1h3v3h-3V4zM2 15h7v7H2v-7zm1 1v5h5v-5H3zm1 1h3v3H4v-3zm9-13h2v4h-2V2zm-1 5h4v2h-4V7zm1 4h2v2h-2v-2zM2 11h4v2H2v-2zm5 0h2v2H7v-2zm8 0h3v2h-3v-2zm4 0h3v2h-3v-2zm-9 4h2v4h-2v-4zm3 0h2v2h-2v-2zm2 2h3v2h-3v-2zm-2 2h2v2h-2v-2zm4 0h3v2h-3v-2zm-2 2h2v2h-2v-2zm-5 0h2v2h-2v-2zm-3-2h2v2h-2v-2z"/>
+                                    </svg>
+                                </a>
                                 <a href="{{ route('tpq.students.show', $student) }}" class="btn btn-sm btn-tpq-outline p-1 px-2" title="Lihat Profil">
                                     <i class='bx bx-show'></i>
                                 </a>

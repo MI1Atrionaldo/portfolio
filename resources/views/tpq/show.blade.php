@@ -10,6 +10,9 @@
     </a>
 
     <div class="d-flex flex-wrap align-items-center gap-2">
+        <a href="{{ route('tpq.students.card', $student) }}" target="_blank" class="btn btn-sm btn-tpq-primary shadow-sm">
+            <i class='bx bx-id-card'></i> Cetak Kartu QR Santri
+        </a>
         <a href="{{ route('tpq.students.rapor', $student) }}" target="_blank" class="btn btn-sm btn-tpq-gold shadow-sm">
             <i class='bx bx-printer'></i> Buka Rapor Resmi (PDF/JPG)
         </a>
@@ -209,18 +212,18 @@
                                 </small>
                             </div>
                         </div>
-                        <form action="{{ route('tpq.students.publish-rapor', $student) }}" method="POST" class="d-inline">
-                            @csrf
-                            @if($grade->is_published)
-                                <button type="submit" class="btn btn-sm btn-outline-warning d-inline-flex align-items-center gap-1" onclick="return confirm('Apakah Anda yakin ingin menarik kembali penerbitan rapor santri ini?')">
-                                    <i class='bx bx-undo'></i> Tarik Publikasi (Draft)
-                                </button>
-                            @else
+                        @if($grade->is_published)
+                            <button type="button" class="btn btn-sm btn-outline-warning d-inline-flex align-items-center gap-1 shadow-sm" onclick="openUnpublishModal()">
+                                <i class='bx bx-undo'></i> Tarik Publikasi (Draft)
+                            </button>
+                        @else
+                            <form action="{{ route('tpq.students.publish-rapor', $student) }}" method="POST" class="d-inline">
+                                @csrf
                                 <button type="submit" class="btn btn-sm btn-tpq-primary d-inline-flex align-items-center gap-1 shadow">
                                     <i class='bx bx-broadcast'></i> <strong>Terbitkan Rapor untuk Santri</strong>
                                 </button>
-                            @endif
-                        </form>
+                            </form>
+                        @endif
                     </div>
 
                     <div class="d-flex justify-content-between align-items-center p-3 rounded-3 mb-3" style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);">
@@ -229,8 +232,13 @@
                             <strong style="color:var(--tpq-text-primary);font-size:0.95rem;">{{ $grade->semester }}</strong>
                         </div>
                         <div class="text-end">
-                            <small class="text-secondary d-block">Nilai Rata-Rata:</small>
-                            <span class="h4 text-emerald fw-bold mb-0">{{ $grade->rata_rata }}</span>
+                            <small class="text-secondary d-block">Nilai Rata-Rata & Predikat:</small>
+                            <div class="d-flex align-items-center justify-content-end gap-2">
+                                <span class="h4 text-emerald fw-bold mb-0">{{ $grade->rata_rata }}</span>
+                                <span class="badge bg-warning text-dark px-2 py-1 fw-bold" style="font-size:0.8rem;">
+                                    {{ \App\Models\Grade::getCatatanRataRata($grade->rata_rata) }}
+                                </span>
+                            </div>
                         </div>
                     </div>
 
@@ -741,5 +749,86 @@ function previewShowPhoto(input) {
         reader.readAsDataURL(input.files[0]);
     }
 }
+
+// Custom Modal Tarik Publikasi Rapor
+function openUnpublishModal() {
+    const modal = document.getElementById('unpublishConfirmModal');
+    if (modal) {
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeUnpublishModal() {
+    const modal = document.getElementById('unpublishConfirmModal');
+    if (modal) {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('unpublishConfirmModal');
+    if (modal) {
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeUnpublishModal();
+        });
+    }
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal && modal.classList.contains('show')) {
+            closeUnpublishModal();
+        }
+    });
+
+    const form = document.getElementById('unpublishRaporForm');
+    const submitBtn = document.getElementById('confirmUnpublishBtn');
+    if (form && submitBtn) {
+        form.addEventListener('submit', function() {
+            submitBtn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Memproses...";
+            submitBtn.disabled = true;
+        });
+    }
+});
 </script>
+
+<!-- Custom Responsive Unpublish Confirmation Modal (Tarik Publikasi Rapor) -->
+<div class="tpq-modal-backdrop" id="unpublishConfirmModal" role="dialog" aria-modal="true" aria-labelledby="unpublishModalTitle">
+    <div class="tpq-modal-dialog tpq-modal-warning">
+        <div class="tpq-modal-icon-warning">
+            <i class='bx bx-undo'></i>
+        </div>
+        <h5 class="fw-bold mb-2 modal-heading" id="unpublishModalTitle" style="color:var(--tpq-text-primary);">Tarik Publikasi Rapor?</h5>
+        
+        <div class="p-3 rounded-3 my-3 text-start d-flex align-items-center gap-3" style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);">
+            <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:42px;height:42px;background:rgba(245,158,11,0.18);color:#f59e0b;font-size:1.35rem;">
+                <i class='bx bx-lock-alt'></i>
+            </div>
+            <div class="flex-grow-1 overflow-hidden">
+                <div class="fw-bold text-truncate" style="color:var(--tpq-text-primary);font-size:0.95rem;">{{ $student->name }}</div>
+                <div class="text-secondary small font-monospace" style="font-size:0.78rem;">NIS: {{ $student->nis }} &bull; Program: {{ $student->level }}</div>
+            </div>
+            <span class="badge bg-warning text-dark px-2 py-1 fw-bold" style="font-size:0.75rem;">Ke Status Draft</span>
+        </div>
+
+        <p class="text-secondary small mb-4 text-start leading-relaxed" style="font-size:0.85rem;">
+            Apakah Anda yakin ingin menarik kembali penerbitan rapor santri ini?
+            <span class="d-block mt-2 p-2 rounded-2" style="background:rgba(239,68,68,0.08);border-left:3px solid #ef4444;color:var(--tpq-text-secondary);">
+                <i class='bx bx-info-circle text-warning me-1'></i>
+                Status rapor akan kembali menjadi <strong>Draft</strong>. Santri dan wali santri <strong>tidak akan dapat melihat atau mendownload rapor</strong> di portal santri sampai diterbitkan kembali oleh admin.
+            </span>
+        </p>
+
+        <form id="unpublishRaporForm" action="{{ route('tpq.students.publish-rapor', $student) }}" method="POST">
+            @csrf
+            <div class="d-flex justify-content-center gap-2 tpq-modal-actions">
+                <button type="button" class="btn btn-tpq-outline px-4" onclick="closeUnpublishModal()">
+                    <i class='bx bx-x'></i> Batal
+                </button>
+                <button type="submit" class="btn btn-tpq-warning px-4" id="confirmUnpublishBtn">
+                    <i class='bx bx-undo'></i> Ya, Tarik Publikasi
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 @endsection

@@ -171,4 +171,49 @@ class Grade extends Model
 
         return (string) $number;
     }
+
+    /**
+     * Konversi nilai angka mata pelajaran ke Catatan predikat resmi TPQ:
+     * - Nilai 0 s/d 70         : Cukup
+     * - Nilai di atas 70 s/d 80 : Baik
+     * - Nilai 81 s/d 100       : Baik Sekali
+     */
+    public static function getCatatanPredikat($score): string
+    {
+        if ($score === null || $score === '') {
+            return '-';
+        }
+
+        $val = (float) $score;
+
+        if ($val > 80) {
+            return 'Baik Sekali';
+        } elseif ($val > 70) {
+            return 'Baik';
+        } else {
+            return 'Cukup';
+        }
+    }
+
+    /**
+     * Konversi nilai rata-rata ke Catatan predikat dan huruf mutu rapor:
+     * Contoh: 'Baik Sekali (A)', 'Baik (B)', 'Cukup (C)'.
+     */
+    public static function getCatatanRataRata($rataRata): string
+    {
+        if ($rataRata === null || $rataRata === '') {
+            return '-';
+        }
+
+        $val = (float) $rataRata;
+
+        if ($val > 80) {
+            return 'Baik Sekali (A)';
+        } elseif ($val > 70) {
+            return 'Baik (B)';
+        } else {
+            return 'Cukup (C)';
+        }
+    }
 }
+

@@ -134,6 +134,9 @@
                             <a href="{{ route('santri.belajar') }}" class="btn btn-sm btn-tpq-gold d-inline-flex align-items-center gap-1">
                                 <i class='bx bxs-book-reader'></i> Ruang Belajar ⭐
                             </a>
+                            <a href="{{ route('santri.card') }}" target="_blank" class="btn btn-sm btn-tpq-outline d-inline-flex align-items-center gap-1">
+                                <i class='icon-qr'></i> Kartu QR
+                            </a>
                             <a href="{{ route('santri.portal') }}" class="btn btn-sm btn-tpq-outline">
                                 <i class='bx bx-id-card'></i> Rapor
                             </a>

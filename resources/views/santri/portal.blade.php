@@ -168,6 +168,16 @@
                             Kelas: <span class="text-emerald">{{ $student->class ?? 'Halaqah Bimbingan' }}</span> • 
                             Wali: <span class="text-warning">{{ $student->guardian_name ?? 'Wali Santri' }}</span>
                         </p>
+                        <div class="mt-3 d-flex flex-wrap align-items-center gap-2">
+                            <a href="{{ route('santri.card') }}" target="_blank" class="btn btn-sm btn-tpq-gold shadow d-inline-flex align-items-center gap-2">
+                                <i class='bx bx-id-card fs-5'></i> <strong>Cetak Kartu Santri & QR Kehadiran</strong>
+                            </a>
+                            @if($grade && $grade->is_published)
+                                <a href="{{ route('santri.rapor') }}" target="_blank" class="btn btn-sm btn-tpq-primary shadow d-inline-flex align-items-center gap-1">
+                                    <i class='bx bx-printer fs-5'></i> <strong>Lembar Rapor Resmi</strong>
+                                </a>
+                            @endif
+                        </div>
                     </div>
                 </div>
             </div>
@@ -284,7 +294,7 @@
                             <!-- Nilai Rata-Rata Highlight Banner -->
                             @php
                                 $avg = $grade->rata_rata;
-                                $predicate = $avg >= 90 ? 'Mumtaz (Istimewa)' : ($avg >= 80 ? 'Jayyid Jiddan (Sangat Baik)' : 'Jayyid (Baik)');
+                                $predicate = \App\Models\Grade::getCatatanRataRata($avg);
                             @endphp
                             <div class="p-3 rounded-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);">
                                 <div>

@@ -30,6 +30,7 @@ Route::middleware('auth')->prefix('santri')->group(function () {
     Route::get('/kuis/{quiz}', [SantriController::class, 'kuis'])->name('santri.kuis');
     Route::post('/kuis/{quiz}/submit', [SantriController::class, 'submitKuis'])->name('santri.kuis.submit');
     Route::get('/rapor', [SantriController::class, 'rapor'])->name('santri.rapor');
+    Route::get('/card', [SantriController::class, 'card'])->name('santri.card');
 });
 
 // Protected TPQ Administration Portal (Akses Khusus Ustadz & Admin)
@@ -50,6 +51,13 @@ Route::prefix('tpq')->middleware(['auth', 'admin'])->group(function () {
     Route::post('/students/{student}/photo', [TPQController::class, 'updatePhoto'])->name('tpq.students.photo');
     Route::get('/students/{student}/rapor', [TPQController::class, 'rapor'])->name('tpq.students.rapor');
     Route::post('/students/{student}/publish-rapor', [TPQController::class, 'togglePublishRapor'])->name('tpq.students.publish-rapor');
+
+    // Admin: Kartu Santri & QR Kehadiran
+    Route::get('/students/{student}/card', [TPQController::class, 'studentCard'])->name('tpq.students.card');
+    Route::get('/students-cards', [TPQController::class, 'allCards'])->name('tpq.students.all-cards');
+    Route::get('/attendance/scanner', [TPQController::class, 'attendanceScanner'])->name('tpq.attendance.scanner');
+    Route::post('/attendance/scan', [TPQController::class, 'processScan'])->name('tpq.attendance.scan');
+    Route::get('/attendance/today-logs', [TPQController::class, 'todayLogs'])->name('tpq.attendance.today-logs');
 
     // Admin: Learning Materials & Interactive Quizzes Management
     Route::get('/materials', [\App\Http\Controllers\LearningMaterialController::class, 'index'])->name('tpq.materials.index');

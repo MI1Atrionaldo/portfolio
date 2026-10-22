@@ -71,4 +71,32 @@ class Student extends Model
     {
         return (int) $this->quizAttempts()->sum('stars_earned');
     }
+
+    public function dailyAttendances()
+    {
+        return $this->hasMany(DailyAttendance::class);
+    }
+
+    public function todayAttendance()
+    {
+        return $this->hasOne(DailyAttendance::class)->whereDate('attendance_date', now('Asia/Jakarta')->toDateString());
+    }
+
+    public function getQrTokenAttribute(): string
+    {
+        return 'TPQ-SANTRI:' . $this->nis;
+    }
+
+    public function getQrCodeDataUriAttribute(): string
+    {
+        try {
+            $options = new \chillerlan\QRCode\QROptions([
+                'outputBase64' => true,
+                'scale' => 6,
+            ]);
+            return (new \chillerlan\QRCode\QRCode($options))->render($this->qr_token);
+        } catch (\Throwable $e) {
+            return 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' . urlencode($this->qr_token);
+        }
+    }
 }
