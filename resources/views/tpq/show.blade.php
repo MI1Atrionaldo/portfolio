@@ -10,6 +10,9 @@
     </a>
 
     <div class="d-flex flex-wrap align-items-center gap-2">
+        <a href="{{ route('tpq.students.rapor', $student) }}" target="_blank" class="btn btn-sm btn-tpq-gold shadow-sm">
+            <i class='bx bx-printer'></i> Buka Rapor Resmi (PDF/JPG)
+        </a>
         <button type="button" class="btn btn-sm btn-tpq-gold" data-bs-toggle="modal" data-bs-target="#editProgramModal">
             <i class='bx bx-transfer-alt'></i> Ubah Program Belajar
         </button>
@@ -179,12 +182,47 @@
                     <i class='bx bx-award text-warning fs-4'></i>
                     <h6 class="fw-bold mb-0" style="color:var(--tpq-text-primary);">Data Nilai Santri (Rapor TPA/Iqro')</h6>
                 </div>
-                <button type="button" class="btn btn-sm btn-tpq-primary" data-bs-toggle="modal" data-bs-target="#editGradeModal">
-                    <i class='bx bx-edit-alt'></i> Update Nilai
-                </button>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="{{ route('tpq.students.rapor', $student) }}" target="_blank" class="btn btn-sm btn-tpq-gold">
+                        <i class='bx bx-printer'></i> Cetak Rapor (PDF/JPG)
+                    </a>
+                    <button type="button" class="btn btn-sm btn-tpq-primary" data-bs-toggle="modal" data-bs-target="#editGradeModal">
+                        <i class='bx bx-edit-alt'></i> Update Nilai
+                    </button>
+                </div>
             </div>
             <div class="tpq-card-body">
                 @if($grade)
+                    <!-- Banner Publikasi Rapor ke Santri -->
+                    <div class="p-3 rounded-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2" style="{{ $grade->is_published ? 'background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);' : 'background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);' }}">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class='bx {{ $grade->is_published ? "bxs-check-shield text-emerald fs-3" : "bx-lock-alt text-warning fs-3" }}'></i>
+                            <div>
+                                <span class="small fw-bold d-block" style="color:var(--tpq-text-primary);">
+                                    Status Publikasi Rapor: 
+                                    <span class="{{ $grade->is_published ? 'text-emerald' : 'text-warning' }}">
+                                        {{ $grade->is_published ? 'DITERBITKAN RESMI (Santri Bisa Melihat & Download)' : 'DRAFT (Belum Diterbitkan - Santri Belum Bisa Melihat)' }}
+                                    </span>
+                                </span>
+                                <small class="text-secondary" style="font-size:0.75rem;">
+                                    {{ $grade->is_published ? 'Rapor aktif dan dapat dilihat oleh santri/wali di portal santri.' : 'Klik tombol di samping untuk meresmikan penerbitan rapor kepada santri.' }}
+                                </small>
+                            </div>
+                        </div>
+                        <form action="{{ route('tpq.students.publish-rapor', $student) }}" method="POST" class="d-inline">
+                            @csrf
+                            @if($grade->is_published)
+                                <button type="submit" class="btn btn-sm btn-outline-warning d-inline-flex align-items-center gap-1" onclick="return confirm('Apakah Anda yakin ingin menarik kembali penerbitan rapor santri ini?')">
+                                    <i class='bx bx-undo'></i> Tarik Publikasi (Draft)
+                                </button>
+                            @else
+                                <button type="submit" class="btn btn-sm btn-tpq-primary d-inline-flex align-items-center gap-1 shadow">
+                                    <i class='bx bx-broadcast'></i> <strong>Terbitkan Rapor untuk Santri</strong>
+                                </button>
+                            @endif
+                        </form>
+                    </div>
+
                     <div class="d-flex justify-content-between align-items-center p-3 rounded-3 mb-3" style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);">
                         <div>
                             <small class="text-secondary d-block">Semester Evaluasi:</small>
@@ -533,6 +571,32 @@
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Penilaian Sikap & Wali Kelas untuk Rapor -->
+                    <div class="p-3 rounded-3 mb-3" style="background:rgba(255,255,255,0.02);border:1px solid var(--tpq-border);">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <i class='bx bx-id-card text-warning fs-5'></i>
+                            <span class="fw-bold small" style="color:var(--tpq-text-primary);">Pengaturan Rapor Resmi & Penilaian Sikap</span>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-4">
+                                <label class="tpq-form-label" for="valKelakuan">Nilai Kelakuan</label>
+                                <input type="text" name="kelakuan" id="valKelakuan" class="form-control tpq-form-control" value="{{ old('kelakuan', $grade->kelakuan ?? 'B') }}" placeholder="Contoh: Baik / A / B">
+                            </div>
+                            <div class="col-12 col-sm-4">
+                                <label class="tpq-form-label" for="valKerajinan">Nilai Kerajinan</label>
+                                <input type="text" name="kerajinan" id="valKerajinan" class="form-control tpq-form-control" value="{{ old('kerajinan', $grade->kerajinan ?? 'B') }}" placeholder="Contoh: Baik / A / B">
+                            </div>
+                            <div class="col-12 col-sm-4">
+                                <label class="tpq-form-label" for="valKebersihan">Nilai Kebersihan</label>
+                                <input type="text" name="kebersihan" id="valKebersihan" class="form-control tpq-form-control" value="{{ old('kebersihan', $grade->kebersihan ?? 'B') }}" placeholder="Contoh: Baik / A / B">
+                            </div>
+                            <div class="col-12">
+                                <label class="tpq-form-label" for="valWaliKelas">Nama Wali Kelas / Penandatangan Rapor</label>
+                                <input type="text" name="wali_kelas" id="valWaliKelas" class="form-control tpq-form-control" value="{{ old('wali_kelas', $grade->wali_kelas ?? 'TRIO NALDO, A.Md.Kom') }}" placeholder="Contoh: TRIO NALDO, A.Md.Kom">
                             </div>
                         </div>
                     </div>

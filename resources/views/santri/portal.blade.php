@@ -233,15 +233,54 @@
                     <div class="tpq-card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
                         <div class="d-flex align-items-center gap-2">
                             <i class='bx bx-award text-warning fs-4'></i>
-                            <h5 class="text-white fw-bold mb-0">Data Nilai & Hasil Belajar</h5>
+                            <h5 class="fw-bold mb-0" style="color:var(--tpq-text-primary);">Data Nilai & Hasil Belajar</h5>
                         </div>
-                        <span class="badge bg-emerald-subtle text-emerald px-3 py-1">
-                            {{ $grade->semester ?? 'Semester Ganjil ' . date('Y') . '/' . (date('Y') + 1) }}
-                        </span>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            @if($grade && $grade->is_published)
+                                <a href="{{ route('santri.rapor') }}" target="_blank" class="btn btn-sm btn-tpq-gold shadow d-inline-flex align-items-center gap-1">
+                                    <i class='bx bx-printer fs-5'></i> <strong>Cetak / Unduh Rapor Resmi (PDF / JPG)</strong>
+                                </a>
+                            @else
+                                <span class="badge bg-warning/20 text-warning px-3 py-2 rounded-pill" style="font-size:0.75rem;border:1px solid rgba(245,158,11,0.3);">
+                                    <i class='bx bx-time me-1'></i> Rapor Belum Diterbitkan Ustadz
+                                </span>
+                            @endif
+                            <span class="badge bg-emerald-subtle text-emerald px-3 py-1">
+                                {{ $grade->semester ?? 'Semester Ganjil ' . date('Y') . '/' . (date('Y') + 1) }}
+                            </span>
+                        </div>
                     </div>
 
                     <div class="tpq-card-body">
                         @if($grade)
+                            <!-- Banner Status Penerbitan Rapor Santri -->
+                            @if($grade->is_published)
+                                <div class="p-3 rounded-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3 shadow-sm" style="background:linear-gradient(135deg, rgba(6,78,59,0.2) 0%, rgba(16,185,129,0.1) 100%);border:1px solid rgba(16,185,129,0.35);">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="p-2 rounded-3 text-emerald d-flex align-items-center justify-content-center" style="background:rgba(16,185,129,0.2);width:45px;height:45px;font-size:1.6rem;flex-shrink:0;">
+                                            <i class='bx bxs-check-shield'></i>
+                                        </div>
+                                        <div>
+                                            <strong class="d-block" style="color:var(--tpq-text-primary);">Alhamdulillah, Lapor Hasil Belajar Resmi Telah Diterbitkan!</strong>
+                                            <small class="text-secondary">Anda dan Orang Tua/Wali dapat melihat lembar lapor resmi, mencetak langsung, atau mengunduh dalam bentuk file PDF dan JPG.</small>
+                                        </div>
+                                    </div>
+                                    <a href="{{ route('santri.rapor') }}" target="_blank" class="btn btn-sm btn-tpq-primary px-3 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow">
+                                        <i class='bx bx-printer fs-5'></i> Buka Lembar Rapor Resmi
+                                    </a>
+                                </div>
+                            @else
+                                <div class="p-3 rounded-3 mb-4 d-flex align-items-center gap-3" style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);">
+                                    <div class="p-2 rounded-3 text-warning d-flex align-items-center justify-content-center" style="background:rgba(245,158,11,0.2);width:45px;height:45px;font-size:1.6rem;flex-shrink:0;">
+                                        <i class='bx bx-time'></i>
+                                    </div>
+                                    <div class="small">
+                                        <strong class="d-block text-warning">Pemberitahuan Penerbitan Rapor:</strong>
+                                        <span class="text-secondary">Rapor semester ini sedang dalam tahap perampungan & verifikasi akhir oleh Ustadz/Wali Kelas. Rapor resmi (PDF & JPG) akan dapat dibuka dan diunduh setelah resmi diterbitkan oleh admin TPQ.</span>
+                                    </div>
+                                </div>
+                            @endif
+
                             <!-- Nilai Rata-Rata Highlight Banner -->
                             @php
                                 $avg = $grade->rata_rata;

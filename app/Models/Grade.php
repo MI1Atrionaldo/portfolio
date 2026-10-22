@@ -29,6 +29,18 @@ class Grade extends Model
         'adab_akhlak',
         'capaian_hafalan',
         'catatan_ustadz',
+        // Publikasi & Penilaian Sikap Rapor
+        'is_published',
+        'published_at',
+        'kelakuan',
+        'kerajinan',
+        'kebersihan',
+        'wali_kelas',
+    ];
+
+    protected $casts = [
+        'is_published' => 'boolean',
+        'published_at' => 'datetime',
     ];
 
     public function student()
@@ -36,9 +48,30 @@ class Grade extends Model
         return $this->belongsTo(Student::class);
     }
 
+    /**
+     * Hitung total akumulasi nilai (Jumlah Nilai).
+     */
+    public function getJumlahAttribute(): int
+    {
+        $scores = [
+            $this->tilawah_membaca ?? $this->makharijul_huruf ?? 0,
+            $this->menulis ?? 0,
+            $this->hafalan ?? $this->hafalan_surat ?? 0,
+            $this->aqidah_akhlak ?? $this->adab_akhlak ?? 0,
+            $this->fiqih ?? 0,
+            $this->ski ?? 0,
+            $this->praktek_ibadah ?? 0,
+            $this->didikan_subuh ?? 0,
+        ];
+
+        return (int) array_sum($scores);
+    }
+
+    /**
+     * Hitung nilai rata-rata.
+     */
     public function getRataRataAttribute(): float
     {
-        // If TPA/Iqro 8 subjects are populated, calculate average of the 8 subjects
         $tpaScores = [
             $this->tilawah_membaca,
             $this->menulis,
@@ -76,5 +109,66 @@ class Grade extends Model
         }
 
         return 0.0;
+    }
+
+    /**
+     * Konversi angka ke ucapan digit per digit (seperti pada format rapor resmi TPQ).
+     * Contoh: 95 -> "Sembilan Lima", 80 -> "Delapan Nol", 673 -> "Enam Tujuh Tiga", 84 -> "Delapan Empat".
+     */
+    public static function terbilangDigit($number): string
+    {
+        if ($number === null || $number === '') {
+            return '-';
+        }
+
+        $digitMap = [
+            '0' => 'Nol',
+            '1' => 'Satu',
+            '2' => 'Dua',
+            '3' => 'Tiga',
+            '4' => 'Empat',
+            '5' => 'Lima',
+            '6' => 'Enam',
+            '7' => 'Tujuh',
+            '8' => 'Delapan',
+            '9' => 'Sembilan',
+            '.' => 'Koma',
+            ',' => 'Koma',
+        ];
+
+        $str = (string) $number;
+        $words = [];
+        for ($i = 0; $i < strlen($str); $i++) {
+            $char = $str[$i];
+            if (isset($digitMap[$char])) {
+                $words[] = $digitMap[$char];
+            }
+        }
+
+        return count($words) > 0 ? implode(' ', $words) : '-';
+    }
+
+    /**
+     * Konversi angka ke kalimat terbilang formal bahasa Indonesia.
+     * Contoh: 95 -> "Sembilan Puluh Lima", 100 -> "Seratus".
+     */
+    public static function terbilangFormal($number): string
+    {
+        $number = (int) $number;
+        $huruf = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas'];
+
+        if ($number < 12) {
+            return $huruf[$number];
+        } elseif ($number < 20) {
+            return self::terbilangFormal($number - 10) . ' Belas';
+        } elseif ($number < 100) {
+            return self::terbilangFormal((int) ($number / 10)) . ' Puluh' . ($number % 10 > 0 ? ' ' . $huruf[$number % 10] : '');
+        } elseif ($number < 200) {
+            return 'Seratus' . ($number - 100 > 0 ? ' ' . self::terbilangFormal($number - 100) : '');
+        } elseif ($number < 1000) {
+            return $huruf[(int) ($number / 100)] . ' Ratus' . ($number % 100 > 0 ? ' ' . self::terbilangFormal($number % 100) : '');
+        }
+
+        return (string) $number;
     }
 }

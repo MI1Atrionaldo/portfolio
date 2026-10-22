@@ -227,6 +227,12 @@ class TPQController extends Controller
             'adab_akhlak' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'capaian_hafalan' => ['nullable', 'string', 'max:255'],
             'catatan_ustadz' => ['nullable', 'string', 'max:1000'],
+            // Penilaian Sikap & Wali Kelas
+            'kelakuan' => ['nullable', 'string', 'max:50'],
+            'kerajinan' => ['nullable', 'string', 'max:50'],
+            'kebersihan' => ['nullable', 'string', 'max:50'],
+            'wali_kelas' => ['nullable', 'string', 'max:150'],
+            'is_published' => ['nullable', 'boolean'],
         ]);
 
         Grade::updateOrCreate(
@@ -235,6 +241,46 @@ class TPQController extends Controller
         );
 
         return back()->with('success', 'Data nilai santri ' . $student->name . ' berhasil diperbarui.');
+    }
+
+    /**
+     * Admin: Preview & Cetak Lapor Hasil Belajar (Rapor Santri).
+     */
+    public function rapor(Student $student)
+    {
+        $student->load(['latestGrade', 'latestAttendance']);
+        $grade = $student->latestGrade;
+        $attendance = $student->latestAttendance;
+
+        return view('tpq.rapor_print', [
+            'student' => $student,
+            'grade' => $grade,
+            'attendance' => $attendance,
+            'isAdmin' => true,
+        ]);
+    }
+
+    /**
+     * Admin: Terbitkan / Tarik Publikasi Rapor untuk Santri.
+     */
+    public function togglePublishRapor(Request $request, Student $student)
+    {
+        $grade = $student->latestGrade;
+        if (!$grade) {
+            return back()->with('error', 'Nilai santri belum pernah diinput. Silakan input nilai terlebih dahulu sebelum menerbitkan.');
+        }
+
+        $newState = !$grade->is_published;
+        $grade->update([
+            'is_published' => $newState,
+            'published_at' => $newState ? now() : null,
+        ]);
+
+        $message = $newState 
+            ? 'Alhamdulillah, Rapor santri ' . $student->name . ' berhasil DITERBITKAN! Santri & orang tua sekarang dapat melihat serta mengunduh rapor.' 
+            : 'Penerbitan rapor santri ' . $student->name . ' telah ditarik kembali (status: Draft). Santri belum bisa melihat rapor.';
+
+        return back()->with('success', $message);
     }
 
     /**

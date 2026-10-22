@@ -229,4 +229,39 @@ class SantriController extends Controller
                 'total' => $totalQuestions,
             ]);
     }
+
+    /**
+     * Santri: Lihat & Cetak Lapor Hasil Belajar (Rapor Resmi).
+     * Santri hanya bisa melihat jika sudah ditekan tombol "Terbitkan Rapor" oleh Admin.
+     */
+    public function rapor()
+    {
+        $user = Auth::user();
+        if ($user->isAdmin() && !$user->student_id) {
+            $student = Student::first();
+        } else {
+            $student = $user->student ?? (Student::where('name', $user->name)->first() ?? Student::first());
+        }
+
+        if (!$student) {
+            return redirect()->route('santri.portal')->with('error', 'Data santri tidak ditemukan.');
+        }
+
+        $grade = $student->latestGrade;
+        $attendance = $student->latestAttendance;
+
+        // Cek apakah rapor sudah resmi diterbitkan oleh Admin
+        $isPublished = $grade && $grade->is_published;
+
+        if (!$user->isAdmin() && !$isPublished) {
+            return view('santri.rapor_unpublished', compact('user', 'student', 'grade'));
+        }
+
+        return view('tpq.rapor_print', [
+            'student' => $student,
+            'grade' => $grade,
+            'attendance' => $attendance,
+            'isSantri' => true,
+        ]);
+    }
 }
