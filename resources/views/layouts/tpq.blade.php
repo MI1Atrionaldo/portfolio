@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Sistem Informasi Manajemen Santri - TPQ BKS (Taman Pendidikan Al-Qur'an)">
-    <title>@yield('title', 'Dashboard') • TPQ BKS Mandiri</title>
+    <title>@yield('title', 'Dashboard') • TPQ Mushalla Al-Muttaqin</title>
     
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('assets/images/favicon-32x32.png') }}" type="image/png"/>

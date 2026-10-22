@@ -8,7 +8,7 @@
     <div class="row align-items-center g-4">
         <div class="col-lg-8">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                <span class="brand-badge"><i class='bx bxs-star me-1'></i> TPQ BKS Mandiri</span>
+                <span class="brand-badge"><i class='bx bxs-star me-1'></i> TPQ Mushalla Al-Muttaqin</span>
                 <span class="badge bg-white/10 text-white rounded-pill px-3 py-1" style="background:rgba(255,255,255,0.15);font-size:0.75rem;">
                     <i class='bx bx-check-shield text-emerald me-1'></i> Sistem Aktif & Sinkron
                 </span>
@@ -35,7 +35,7 @@
         <div class="col-lg-4 text-center d-none d-lg-block">
             <div class="position-relative d-inline-block">
                 <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ" class="rounded-circle shadow-lg" style="width:120px;height:120px;object-fit:cover;border:4px solid rgba(255,255,255,0.25);">
-                <div class="mt-3 text-white fw-bold">Badan Kerja Sama TPQ</div>
+                <div class="mt-3 text-white fw-bold">TPQ Mushalla Al-Muttaqin</div>
                 <small class="text-emerald d-block" style="font-weight:600;">TPA • TAHSIN • TAHFIDZ</small>
             </div>
         </div>

@@ -126,7 +126,7 @@ class AuthController extends Controller
             'hafalan_surat' => 85,
             'adab_akhlak' => 90,
             'capaian_hafalan' => 'Santri Baru Terdaftar (' . $student->level . ')',
-            'catatan_ustadz' => 'Selamat bergabung di TPQ BKS Mandiri! Semoga istiqomah dalam menuntut ilmu Al-Qur\'an.',
+            'catatan_ustadz' => 'Selamat bergabung di TPQ Mushalla Al-Muttaqin! Semoga istiqomah dalam menuntut ilmu Al-Qur\'an.',
         ]);
 
         Attendance::create([
