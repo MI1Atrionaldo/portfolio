@@ -7,7 +7,7 @@
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
     <div>
         <h4 class="text-white fw-bold mb-1 d-flex align-items-center gap-2">
-            <i class='bx bxs-user-detail text-emerald'></i> Data Santri TPQ BKS
+            <i class='bx bxs-user-detail text-emerald'></i> Data Santri TPQ Mushalla Al-Muttaqin
         </h4>
         <p class="text-secondary mb-0 small">
             Kelola arsip data santri, identitas wali, jenjang kurikulum, dan status keaktifan.

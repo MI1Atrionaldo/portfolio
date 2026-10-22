@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Masuk ke Sistem TPQ BKS Mandiri - Portal Akses Admin dan Santri">
-    <title>Masuk / Login • TPQ BKS Mandiri</title>
+    <meta name="description" content="Masuk ke Sistem TPQ Mushalla Al-Muttaqin - Portal Akses Admin dan Santri">
+    <title>Masuk / Login • TPQ Mushalla Al-Muttaqin</title>
 
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('assets/images/favicon-32x32.png') }}" type="image/png"/>
@@ -56,8 +56,8 @@
             <!-- Brand Logo Header -->
             <div class="text-center mb-4">
                 <a href="{{ route('home') }}" class="d-inline-flex flex-column align-items-center text-decoration-none">
-                    <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ BKS" style="width:68px;height:68px;border-radius:18px;object-fit:cover;border:3px solid rgba(16,185,129,0.4);box-shadow:0 8px 25px rgba(0,0,0,0.4);">
-                    <h4 class="text-white fw-bold mt-3 mb-0">TPQ BKS Mandiri</h4>
+                    <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ Mushalla Al-Muttaqin" style="width:68px;height:68px;border-radius:18px;object-fit:cover;border:3px solid rgba(16,185,129,0.4);box-shadow:0 8px 25px rgba(0,0,0,0.4);">
+                    <h4 class="text-white fw-bold mt-3 mb-0">TPQ Mushalla Al-Muttaqin</h4>
                     <span class="brand-badge mt-1" style="font-size:0.68rem;">Sistem Informasi & Portal Santri</span>
                 </a>
                 <p class="text-secondary small mt-2 mb-0">Masuk untuk mengakses portal (Admin & Santri)</p>
@@ -130,7 +130,7 @@
 
             <!-- Register Santri First Prompt -->
             <div class="p-3 rounded-3 text-center mb-3" style="background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.25);">
-                <p class="text-secondary small mb-2">Belum terdaftar sebagai santri TPQ BKS?</p>
+                <p class="text-secondary small mb-2">Belum terdaftar sebagai santri TPQ Mushalla Al-Muttaqin?</p>
                 <a href="{{ route('register') }}" class="btn btn-sm btn-tpq-gold w-100">
                     <i class='bx bx-user-plus'></i> Daftar Jadi Santri
                 </a>

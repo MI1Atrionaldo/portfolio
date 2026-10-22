@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Detail Program TPQ • TPQ BKS')
+@section('title', 'Detail Program TPQ • TPQ Mushalla Al-Muttaqin')
 
 @section('content')
 <section class="py-5">

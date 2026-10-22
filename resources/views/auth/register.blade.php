@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Pendaftaran Santri Baru TPQ BKS Mandiri">
-    <title>Daftar Jadi Santri • TPQ BKS Mandiri</title>
+    <meta name="description" content="Pendaftaran Santri Baru TPQ Mushalla Al-Muttaqin">
+    <title>Daftar Jadi Santri • TPQ Mushalla Al-Muttaqin</title>
 
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('assets/images/favicon-32x32.png') }}" type="image/png"/>
@@ -56,7 +56,7 @@
             <!-- Brand Logo Header -->
             <div class="text-center mb-4">
                 <a href="{{ route('home') }}" class="d-inline-flex flex-column align-items-center text-decoration-none">
-                    <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ BKS" style="width:68px;height:68px;border-radius:18px;object-fit:cover;border:3px solid rgba(16,185,129,0.4);box-shadow:0 8px 25px rgba(0,0,0,0.4);">
+                    <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ Mushalla Al-Muttaqin" style="width:68px;height:68px;border-radius:18px;object-fit:cover;border:3px solid rgba(16,185,129,0.4);box-shadow:0 8px 25px rgba(0,0,0,0.4);">
                     <h4 class="text-white fw-bold mt-3 mb-0">Daftar Jadi Santri</h4>
                     <span class="brand-badge mt-1" style="font-size:0.68rem;">Penerimaan Santri Baru Tahun {{ date('Y') }}/{{ date('Y')+1 }}</span>
                 </a>

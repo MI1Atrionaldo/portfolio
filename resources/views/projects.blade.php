@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Program Pembelajaran • TPQ BKS')
+@section('title', 'Program Pembelajaran • TPQ Mushalla Al-Muttaqin')
 
 @section('content')
 <!-- Header Banner -->
@@ -9,7 +9,7 @@
         <div class="text-center max-w-3xl mx-auto">
             <span class="brand-badge mb-2 d-inline-block">Kurikulum & Silabus</span>
             <h1 class="display-6 fw-bold text-white mb-3">
-                Program Pembelajaran Al-Qur'an TPQ BKS
+                Program Pembelajaran Al-Qur'an TPQ Mushalla Al-Muttaqin
             </h1>
             <p class="text-secondary lead" style="font-size:1.05rem;">
                 Kurikulum terstruktur yang memadukan penguasaan makhraj huruf, kaidah tajwid tartil, hafalan Al-Qur'an, serta pembiasaan ibadah praktis.
@@ -79,7 +79,7 @@
                         <i class='bx bx-microphone text-info mb-3' style="font-size:4rem;"></i>
                         <h5 class="text-white fw-bold mb-1">Tartil Sesuai Sunnah</h5>
                         <p class="text-secondary small mb-3">Bimbingan makhraj dan sifat huruf secara detail untuk menghasilkan bacaan merdu dan fasih.</p>
-                        <span class="badge bg-white/10 text-white rounded-pill px-3 py-2">Ujian Kenaikan Berstandar BKS</span>
+                        <span class="badge bg-white/10 text-white rounded-pill px-3 py-2">Ujian Kenaikan Berstandar TPQ</span>
                     </div>
                 </div>
 
@@ -104,7 +104,7 @@
                             <ul class="list-unstyled small text-secondary space-y-1 mb-0">
                                 <li>• Mampu membaca tartil dengan irama teratur</li>
                                 <li>• Mengetahui alasan setiap hukum bacaan</li>
-                                <li>• Sertifikat kelulusan Tahsin BKS TPQ</li>
+                                <li>• Sertifikat kelulusan Tahsin TPQ</li>
                             </ul>
                         </div>
                     </div>
@@ -143,7 +143,7 @@
                         <div class="col-sm-6">
                             <h6 class="text-white fw-semibold small mb-2"><i class='bx bx-star text-warning me-1'></i> Apresiasi & Wisuda:</h6>
                             <ul class="list-unstyled small text-secondary space-y-1 mb-0">
-                                <li>• Wisuda Tahfidz Tahunan BKS</li>
+                                <li>• Wisuda Tahfidz Tahunan TPQ</li>
                                 <li>• Piagam penghargaan & medali santri</li>
                                 <li>• Kesempatan seleksi musabaqah hifdzil qur'an</li>
                             </ul>

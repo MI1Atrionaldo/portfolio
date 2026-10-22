@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kontak & Sekretariat • TPQ BKS Mandiri')
+@section('title', 'Kontak & Sekretariat • TPQ Mushalla Al-Muttaqin')
 
 @section('content')
 <!-- Header Banner -->
@@ -9,7 +9,7 @@
         <div class="text-center max-w-2xl mx-auto">
             <span class="brand-badge mb-2 d-inline-block">Layanan Informasi</span>
             <h1 class="display-6 fw-bold text-white mb-3">
-                Hubungi Sekretariat <span class="text-emerald">TPQ BKS</span>
+                Hubungi Sekretariat <span class="text-emerald">TPQ Mushalla Al-Muttaqin</span>
             </h1>
             <p class="text-secondary lead" style="font-size:1.05rem;">
                 Punya pertanyaan seputar penerimaan santri baru, jadwal halaqah, atau kurikulum pembelajaran? Tim pengurus kami siap melayani Anda.
@@ -46,9 +46,9 @@
                             </div>
                         </div>
                         <p class="text-secondary small mb-3">
-                            Konsultasikan penempatan kelas putra/putri Anda langsung dengan Koordinator Pengajar TPQ BKS.
+                            Konsultasikan penempatan kelas putra/putri Anda langsung dengan Koordinator Pengajar TPQ Mushalla Al-Muttaqin.
                         </p>
-                        <a href="https://wa.me/6281234567890?text=Assalamu'alaikum%20Pengurus%20TPQ%20BKS,%20saya%20ingin%20berkonsultasi%20mengenai%20pendaftaran%20santri%20baru" target="_blank" class="btn btn-tpq-primary w-100">
+                        <a href="https://wa.me/6281234567890?text=Assalamu'alaikum%20Pengurus%20TPQ%20Mushalla%20Al-Muttaqin,%20saya%20ingin%20berkonsultasi%20mengenai%20pendaftaran%20santri%20baru" target="_blank" class="btn btn-tpq-primary w-100">
                             <i class='bx bxl-whatsapp fs-5'></i> Kirim Pesan WhatsApp
                         </a>
                     </div>
@@ -60,7 +60,7 @@
                         <div class="space-y-3 small text-secondary">
                             <div class="d-flex gap-3 mb-3">
                                 <i class='bx bx-building-house text-emerald fs-5 flex-shrink-0'></i>
-                                <span>Jl. Pendidikan No. 12, Komplek Masjid Jami' BKS, Kelurahan Mandiri, Indonesia</span>
+                                <span>Jl. Sisingamangaraja IV No 2 Kel.Simpang Haru  Kec.Padang Timur Kota Padang</span>
                             </div>
 
                             <div class="d-flex gap-3 mb-3">
@@ -96,7 +96,7 @@
 
                             <div class="p-3 rounded-3" style="background:rgba(255,255,255,0.02);border:1px solid var(--tpq-border);">
                                 <strong class="text-white d-block mb-1">Apakah ada seragam resmi santri?</strong>
-                                <span class="text-secondary">Ya, disediakan baju muslim/muslimah khas TPQ BKS bernuansa hijau emerald dan putih.</span>
+                                <span class="text-secondary">Ya, disediakan baju muslim/muslimah khas TPQ Mushalla Al-Muttaqin bernuansa hijau emerald dan putih.</span>
                             </div>
                         </div>
                     </div>

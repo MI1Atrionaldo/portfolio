@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tentang TPQ BKS • Profil, Visi & Misi')
+@section('title', 'Tentang TPQ Mushalla Al-Muttaqin • Profil, Visi & Misi')
 
 @section('content')
 <!-- Page Header Banner -->
@@ -10,10 +10,10 @@
             <div class="col-12 col-lg-8">
                 <span class="brand-badge mb-2 d-inline-block">Profil Lembaga</span>
                 <h1 class="display-6 fw-bold text-white mb-3">
-                    Mengenal Lebih Dekat <span class="text-emerald">TPQ BKS Mandiri</span>
+                    Mengenal Lebih Dekat <span class="text-emerald">TPQ Mushalla Al-Muttaqin</span>
                 </h1>
                 <p class="text-secondary lead mb-0" style="font-size:1.05rem;">
-                    Badan Kerja Sama Taman Pendidikan Al-Qur'an (BKS TPQ) berdedikasi mendidik tunas bangsa dalam mencintai kalamullah, memahami tajwid, dan meneladani akhlak Rasulullah ﷺ.
+                    Taman Pendidikan Al-Qur'an (TPQ) Mushalla Al-Muttaqin berdedikasi mendidik tunas bangsa dalam mencintai kalamullah, memahami tajwid, dan meneladani akhlak Rasulullah ﷺ.
                 </p>
             </div>
             <div class="col-12 col-lg-4 text-lg-end">
@@ -47,7 +47,7 @@
             <div class="col-12 col-lg-7">
                 <div class="tpq-card h-100 p-4 p-md-5">
                     <span class="brand-badge mb-2 d-inline-block">Langkah Strategis</span>
-                    <h3 class="text-white fw-bold mb-4">Misi Pembinaan TPQ BKS</h3>
+                    <h3 class="text-white fw-bold mb-4">Misi Pembinaan TPQ Mushalla Al-Muttaqin</h3>
                     
                     <div class="space-y-4">
                         <div class="d-flex gap-3">
@@ -101,7 +101,7 @@
     <div class="container py-lg-3">
         <div class="text-center max-w-2xl mx-auto mb-5">
             <span class="brand-badge mb-2 d-inline-block">Fondasi Pembinaan</span>
-            <h3 class="text-white fw-bold display-6 mb-2">5 Nilai Luhur TPQ BKS</h3>
+            <h3 class="text-white fw-bold display-6 mb-2">5 Nilai Luhur TPQ Mushalla Al-Muttaqin</h3>
             <p class="text-secondary small">Prinsip dasar yang diinternalisasikan ke dalam jiwa setiap santri dan tenaga pengajar.</p>
         </div>
 
@@ -178,7 +178,7 @@
                 <div class="tpq-card p-4 p-md-5">
                     <h5 class="text-white fw-bold mb-3"><i class='bx bx-calendar text-emerald me-2'></i>Informasi Administrasi Santri</h5>
                     <p class="text-secondary small leading-relaxed mb-4">
-                        Seluruh arsip santri dikelola secara profesional menggunakan Sistem Informasi Manajemen TPQ BKS untuk mempermudah mutasi kelas dan rekapitulasi capaian santri.
+                        Seluruh arsip santri dikelola secara profesional menggunakan Sistem Informasi Manajemen TPQ Mushalla Al-Muttaqin untuk mempermudah mutasi kelas dan rekapitulasi capaian santri.
                     </p>
                     <div class="d-flex flex-wrap gap-2">
                         <a href="{{ route('tpq.students') }}" class="btn btn-tpq-primary">

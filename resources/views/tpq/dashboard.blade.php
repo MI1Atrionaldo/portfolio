@@ -19,7 +19,7 @@
             </h2>
             
             <p class="text-white-50 lead mb-4" style="font-size:1.05rem;max-width:620px;">
-                Pantau perkembangan hafalan, tartil tajwid, serta data administrasi seluruh santri TPQ BKS secara terpadu dan modern.
+                Pantau perkembangan hafalan, tartil tajwid, serta data administrasi seluruh santri TPQ Mushalla Al-Muttaqin secara terpadu dan modern.
             </p>
             
             <div class="d-flex flex-wrap gap-2">
@@ -193,7 +193,7 @@
     <div class="tpq-card-header">
         <div>
             <h6 class="mb-0 text-white fw-bold"><i class='bx bx-user-check text-emerald me-2'></i>Santri Terbaru Terdaftar</h6>
-            <small class="text-secondary">Daftar registrasi santri terbaru di TPQ BKS</small>
+            <small class="text-secondary">Daftar registrasi santri terbaru di TPQ Mushalla Al-Muttaqin</small>
         </div>
         <div class="d-flex gap-2">
             <a href="{{ route('tpq.students') }}" class="btn btn-sm btn-tpq-primary">

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Sistem Informasi Manajemen Santri - TPQ BKS (Taman Pendidikan Al-Qur'an)">
+    <meta name="description" content="Sistem Informasi Manajemen Santri - TPQ Mushalla Al-Muttaqin">
     <title>@yield('title', 'Dashboard') • TPQ Mushalla Al-Muttaqin</title>
     
     <!-- Favicon -->
@@ -33,10 +33,10 @@
         <aside class="portal-sidebar" id="portalSidebar">
             <div class="portal-sidebar-header">
                 <a href="{{ route('tpq.dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none">
-                    <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ BKS" style="width:42px;height:42px;border-radius:12px;object-fit:cover;border:2px solid rgba(16,185,129,0.4);box-shadow:0 4px 15px rgba(0,0,0,0.3);">
+                    <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ Mushalla Al-Muttaqin" style="width:42px;height:42px;border-radius:12px;object-fit:cover;border:2px solid rgba(16,185,129,0.4);box-shadow:0 4px 15px rgba(0,0,0,0.3);">
                     <div>
-                        <h6 class="mb-0 fw-bold text-white letter-spacing-wide">TPQ BKS</h6>
-                        <small class="text-emerald d-block" style="font-size:0.7rem;font-weight:600;">SISTEM SANTRI</small>
+                        <h6 class="mb-0 fw-bold text-white letter-spacing-wide">TPQ Al-Muttaqin</h6>
+                        <small class="text-emerald d-block" style="font-size:0.7rem;font-weight:600;">MUSHALLA AL-MUTTAQIN</small>
                     </div>
                 </a>
                 <button type="button" class="btn btn-sm btn-outline-secondary d-lg-none ms-auto border-0 text-white" id="closeSidebarBtn" aria-label="Tutup Menu">
@@ -111,7 +111,7 @@
                     </div>
                     <div class="overflow-hidden flex-grow-1">
                         <p class="mb-0 text-white fw-semibold text-truncate" style="font-size:0.85rem;">{{ Auth::user()->name ?? 'Admin TPQ' }}</p>
-                        <small class="text-secondary d-block text-truncate" style="font-size:0.7rem;">{{ Auth::user()->email ?? 'Pengurus BKS' }}</small>
+                        <small class="text-secondary d-block text-truncate" style="font-size:0.7rem;">{{ Auth::user()->email ?? 'Pengurus TPQ' }}</small>
                     </div>
                     <form action="{{ route('logout') }}" method="POST" class="d-inline">
                         @csrf
@@ -134,7 +134,7 @@
                 <div class="d-none d-md-flex align-items-center gap-2">
                     <span class="text-white fw-bold">@yield('title', 'Dashboard')</span>
                     <span class="text-secondary">•</span>
-                    <span class="text-secondary small">Sistem Informasi TPQ BKS</span>
+                    <span class="text-secondary small">Sistem Informasi TPQ Mushalla Al-Muttaqin</span>
                 </div>
 
                 <div class="ms-auto d-flex align-items-center gap-3">
@@ -212,7 +212,7 @@
 
             <!-- Portal Footer -->
             <footer class="p-3 px-4 border-top text-center text-md-start d-flex flex-wrap align-items-center justify-content-between gap-2" style="border-color:var(--tpq-border)!important;background:rgba(4,8,16,0.6);">
-                <small class="text-secondary">© {{ date('Y') }} <strong>TPQ BKS (Badan Kerja Sama)</strong>. Seluruh data santri aman & terorganisir.</small>
+                <small class="text-secondary">© {{ date('Y') }} <strong>TPQ Mushalla Al-Muttaqin</strong>. Seluruh data santri aman & terorganisir.</small>
                 <div class="d-flex align-items-center gap-3">
                     <a href="{{ route('home') }}" class="text-secondary small hover-white">Beranda</a>
                     <a href="{{ route('about') }}" class="text-secondary small hover-white">Tentang</a>

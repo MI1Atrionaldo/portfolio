@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Taman Pendidikan Al-Qur'an (TPQ) BKS - Lembaga pembinaan Al-Qur'an dengan metode Tartil, bimbingan Tahfidz, dan pembentukan akhlak karimah santri.">
-    <title>@yield('title', 'TPQ BKS') • Taman Pendidikan Al-Qur'an</title>
+    <meta name="description" content="Taman Pendidikan Al-Qur'an (TPQ) Mushalla Al-Muttaqin - Lembaga pembinaan Al-Qur'an dengan metode Tartil, bimbingan Tahfidz, dan pembentukan akhlak karimah santri.">
+    <title>@yield('title', 'TPQ Mushalla Al-Muttaqin') • Taman Pendidikan Al-Qur'an</title>
 
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('assets/images/favicon-32x32.png') }}" type="image/png"/>
@@ -26,7 +26,7 @@
     <div class="py-2 px-3 border-bottom d-none d-sm-block text-center small" style="background:#040810;border-color:var(--tpq-border)!important;">
         <div class="container d-flex flex-wrap align-items-center justify-content-between">
             <span class="text-secondary">
-                <i class='bx bx-map-pin text-emerald me-1'></i> Jl. Pendidikan No. 12 • Membuka Pendaftaran Santri Baru Tahun Ajaran {{ date('Y') }}/{{ date('Y')+1 }}
+                <i class='bx bx-map-pin text-emerald me-1'></i> Jl. Sisingamangaraja IV No 2 Kel.Simpang Haru  Kec.Padang Timur Kota Padang • Membuka Pendaftaran Santri Baru Tahun Ajaran {{ date('Y') }}/{{ date('Y')+1 }}
             </span>
             <div class="d-flex align-items-center gap-3">
                 <a href="https://wa.me/6281234567890" target="_blank" class="text-emerald text-decoration-none">
@@ -61,10 +61,10 @@
         <div class="container">
             <!-- Brand Logo -->
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-                <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ BKS" style="width:44px;height:44px;border-radius:12px;object-fit:cover;border:2px solid rgba(16,185,129,0.4);box-shadow:0 4px 15px rgba(0,0,0,0.3);">
+                <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ Mushalla Al-Muttaqin" style="width:44px;height:44px;border-radius:12px;object-fit:cover;border:2px solid rgba(16,185,129,0.4);box-shadow:0 4px 15px rgba(0,0,0,0.3);">
                 <div>
-                    <span class="d-block fw-bold text-white fs-5 lh-1 letter-spacing-wide">TPQ BKS</span>
-                    <span class="brand-badge" style="font-size:0.65rem;">Badan Kerja Sama</span>
+                    <span class="d-block fw-bold text-white fs-5 lh-1 letter-spacing-wide">TPQ Mushalla Al-Muttaqin</span>
+                    <span class="brand-badge" style="font-size:0.65rem;">Padang Timur</span>
                 </div>
             </a>
 
@@ -140,10 +140,10 @@
             <div class="row g-4 justify-content-between">
                 <div class="col-12 col-lg-5">
                     <div class="d-flex align-items-center gap-2 mb-3">
-                        <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ BKS" style="width:48px;height:48px;border-radius:12px;object-fit:cover;border:2px solid rgba(16,185,129,0.3);">
+                        <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ Mushalla Al-Muttaqin" style="width:48px;height:48px;border-radius:12px;object-fit:cover;border:2px solid rgba(16,185,129,0.3);">
                         <div>
-                            <h5 class="text-white fw-bold mb-0">TPQ BKS Mandiri</h5>
-                            <small class="text-emerald" style="font-weight:600;">Badan Kerja Sama Taman Pendidikan Al-Qur'an</small>
+                            <h5 class="text-white fw-bold mb-0">TPQ Mushalla Al-Muttaqin</h5>
+                            <small class="text-emerald" style="font-weight:600;">Taman Pendidikan Al-Qur'an</small>
                         </div>
                     </div>
                     <p class="text-secondary small leading-relaxed mb-4">
@@ -184,7 +184,7 @@
                 <div class="col-12 col-md-4 col-lg-3">
                     <h6 class="text-white fw-bold mb-3">Sekretariat TPQ</h6>
                     <div class="small text-secondary space-y-2">
-                        <p class="mb-2"><i class='bx bx-map text-emerald me-2'></i> Jl. Pendidikan No. 12, Komplek Masjid Jami', Indonesia</p>
+                        <p class="mb-2"><i class='bx bx-map text-emerald me-2'></i> Jl. Sisingamangaraja IV No 2 Kel.Simpang Haru  Kec.Padang Timur Kota Padang</p>
                         <p class="mb-2"><i class='bx bx-phone text-emerald me-2'></i> (021) 8899-7766 / 0812-3456-7890</p>
                         <p class="mb-3"><i class='bx bx-time-five text-emerald me-2'></i> Senin - Kamis: 15.30 - 17.30 WIB<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sabtu: 08.00 - 11.00 WIB</p>
                     </div>
@@ -193,10 +193,10 @@
 
             <div class="tpq-footer-bottom d-flex flex-wrap align-items-center justify-content-between gap-3 text-secondary small">
                 <div>
-                    © {{ date('Y') }} <strong>TPQ BKS Mandiri</strong>. Semua Hak Cipta Dilindungi Undang-Undang.
+                    © {{ date('Y') }} <strong>TPQ Mushalla Al-Muttaqin</strong>. Semua Hak Cipta Dilindungi Undang-Undang.
                 </div>
                 <div class="d-flex align-items-center gap-3">
-                    <span class="text-emerald"><i class='bx bx-check-circle me-1'></i>Terakreditasi BKS TPQ</span>
+                    <span class="text-emerald"><i class='bx bx-check-circle me-1'></i>TPQ Mushalla Al-Muttaqin</span>
                     <span>•</span>
                     <a href="{{ route('tpq.dashboard') }}" class="text-secondary hover-white">Akses Portal</a>
                 </div>

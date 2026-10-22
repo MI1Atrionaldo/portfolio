@@ -109,7 +109,7 @@ class TPQController extends Controller
             'hafalan_surat' => 85,
             'adab_akhlak' => 90,
             'capaian_hafalan' => 'Santri Baru Terdaftar',
-            'catatan_ustadz' => 'Alhamdulillah telah terdaftar di TPQ BKS Mandiri.',
+            'catatan_ustadz' => 'Alhamdulillah telah terdaftar di TPQ Mushalla Al-Muttaqin.',
         ]);
 
         Attendance::create([

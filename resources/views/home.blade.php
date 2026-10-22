@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Beranda • TPQ BKS Mandiri')
+@section('title', 'Beranda • TPQ Mushalla Al-Muttaqin')
 
 @section('content')
 <!-- Hero Section -->
@@ -19,7 +19,7 @@
                 </h1>
 
                 <p class="text-secondary lead mb-4" style="font-size:1.05rem;line-height:1.75;">
-                    Taman Pendidikan Al-Qur'an (TPQ) BKS adalah wadah pembinaan baca tulis Al-Qur'an terpadu dengan metode Tartil, bimbingan Tahfidz Juz 'Amma, dan penanaman adab islami sejak usia dini.
+                    Taman Pendidikan Al-Qur'an (TPQ) Mushalla Al-Muttaqin adalah wadah pembinaan baca tulis Al-Qur'an terpadu dengan metode Tartil, bimbingan Tahfidz Juz 'Amma, dan penanaman adab islami sejak usia dini.
                 </p>
 
                 <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
@@ -83,7 +83,7 @@
                 <div class="position-relative">
                     <!-- Main Hero Image Frame -->
                     <div class="rounded-4 overflow-hidden shadow-2xl border" style="border-color:rgba(16,185,129,0.3);box-shadow:0 25px 60px rgba(0,0,0,0.6);">
-                        <img src="{{ asset('assets/images/hero_tpq.jpg') }}" alt="Santri Belajar Al-Qur'an TPQ BKS" class="img-fluid w-100" style="object-fit:cover;max-height:460px;transform:scale(1.01);transition:transform 0.5s ease;">
+                        <img src="{{ asset('assets/images/hero_tpq.jpg') }}" alt="Santri Belajar Al-Qur'an TPQ Mushalla Al-Muttaqin" class="img-fluid w-100" style="object-fit:cover;max-height:460px;transform:scale(1.01);transition:transform 0.5s ease;">
                     </div>
 
                     <!-- Floating Card 1: Kurikulum Tartil -->
@@ -92,7 +92,7 @@
                             <i class='bx bx-check-shield fs-4'></i>
                         </div>
                         <div>
-                            <span class="d-block text-white fw-bold small">Terstandarisasi BKS</span>
+                            <span class="d-block text-white fw-bold small">Terstandarisasi TPQ</span>
                             <small class="text-secondary" style="font-size:0.75rem;">Metode Tartil Tilawati/Qiroati</small>
                         </div>
                     </div>
@@ -133,7 +133,7 @@
     <div class="container py-lg-3">
         <div class="text-center max-w-3xl mx-auto mb-5">
             <span class="brand-badge mb-2 d-inline-block">Kurikulum & Program</span>
-            <h2 class="text-white fw-bold display-6 mb-3">Jenjang Pendidikan di TPQ BKS</h2>
+            <h2 class="text-white fw-bold display-6 mb-3">Jenjang Pendidikan di TPQ Mushalla Al-Muttaqin</h2>
             <p class="text-secondary lead" style="font-size:1.05rem;">
                 Program disusun berjenjang sesuai dengan usia dan kemampuan santri untuk memastikan pemahaman tajwid dan hafalan yang mutqin.
             </p>
@@ -229,7 +229,7 @@
             <!-- Right Content -->
             <div class="col-12 col-lg-6">
                 <span class="brand-badge mb-2 d-inline-block">Mengapa Memilih Kami</span>
-                <h2 class="text-white fw-bold display-6 mb-4">Keunggulan Pendidikan di TPQ BKS</h2>
+                <h2 class="text-white fw-bold display-6 mb-4">Keunggulan Pendidikan di TPQ Mushalla Al-Muttaqin</h2>
                 
                 <div class="row g-4">
                     <div class="col-12 col-sm-6">
@@ -298,7 +298,7 @@
             <div class="row align-items-center g-4">
                 <div class="col-12 col-lg-5">
                     <span class="brand-badge mb-2 d-inline-block">Waktu & Jadwal</span>
-                    <h3 class="text-white fw-bold mb-3">Jadwal Kegiatan Belajar TPQ BKS</h3>
+                    <h3 class="text-white fw-bold mb-3">Jadwal Kegiatan Belajar TPQ Mushalla Al-Muttaqin</h3>
                     <p class="text-secondary small leading-relaxed mb-4">
                         Kegiatan belajar dibagi menjadi beberapa sesi yang disesuaikan dengan jam pulang sekolah santri agar tidak membebani aktivitas harian.
                     </p>
@@ -344,7 +344,7 @@
             <div>
                 <span class="brand-badge mb-2 d-inline-block">Transparansi Data</span>
                 <h3 class="text-white fw-bold mb-1">Santri yang Sedang Aktif Membina Diri</h3>
-                <p class="text-secondary small mb-0">Contoh data santri terdata di sistem informasi TPQ BKS.</p>
+                <p class="text-secondary small mb-0">Contoh data santri terdata di sistem informasi TPQ Mushalla Al-Muttaqin.</p>
             </div>
             <a href="{{ route('tpq.students') }}" class="btn btn-sm btn-tpq-primary">
                 <span>Lihat Seluruh Santri</span> <i class='bx bx-right-arrow-alt'></i>
@@ -399,7 +399,7 @@
         <div class="text-center max-w-2xl mx-auto mb-5">
             <span class="brand-badge mb-2 d-inline-block">Kesan & Pengalaman</span>
             <h3 class="text-white fw-bold display-6 mb-2">Apa Kata Orang Tua Santri?</h3>
-            <p class="text-secondary small">Kisah inspiratif para wali murid setelah menitipkan buah hatinya belajar di TPQ BKS.</p>
+            <p class="text-secondary small">Kisah inspiratif para wali murid setelah menitipkan buah hatinya belajar di TPQ Mushalla Al-Muttaqin.</p>
         </div>
 
         <div class="row g-4">
@@ -468,13 +468,13 @@
                 Mari Tanamkan Cinta Al-Qur'an Sejak Dini
             </h2>
             <p class="text-white-50 lead max-w-2xl mx-auto mb-4" style="font-size:1.05rem;">
-                Daftarkan putra-putri tercinta di TPQ BKS Mandiri untuk mendapatkan bimbingan Al-Qur'an yang tartil, terarah, dan penuh kasih sayang.
+                Daftarkan putra-putri tercinta di TPQ Mushalla Al-Muttaqin untuk mendapatkan bimbingan Al-Qur'an yang tartil, terarah, dan penuh kasih sayang.
             </p>
             <div class="d-flex flex-wrap justify-content-center gap-3">
                 <a href="{{ route('tpq.students.create') }}" class="btn btn-tpq-gold btn-lg px-4 py-3">
                     <i class='bx bx-user-plus'></i> Formulir Pendaftaran Online
                 </a>
-                <a href="https://wa.me/6281234567890?text=Assalamu'alaikum%20Admin%20TPQ%20BKS,%20saya%20ingin%20bertanya%20seputar%20pendaftaran%20santri%20baru" target="_blank" class="btn btn-tpq-outline btn-lg px-4 py-3 text-white">
+                <a href="https://wa.me/6281234567890?text=Assalamu'alaikum%20Admin%20TPQ%20Mushalla%20Al-Muttaqin,%20saya%20ingin%20bertanya%20seputar%20pendaftaran%20santri%20baru" target="_blank" class="btn btn-tpq-outline btn-lg px-4 py-3 text-white">
                     <i class='bx bxl-whatsapp text-emerald'></i> Hubungi via WhatsApp
                 </a>
             </div>

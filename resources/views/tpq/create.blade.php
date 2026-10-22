@@ -49,7 +49,7 @@
 
                 <div class="mt-4 p-3 rounded-3 border" style="border-color:var(--tpq-border)!important;background:rgba(255,255,255,0.02);">
                     <small class="text-warning d-block fw-bold mb-1"><i class='bx bx-shield-quarter me-1'></i>Privasi & Keamanan</small>
-                    <small class="text-secondary d-block">Data santri hanya digunakan untuk kepentingan internal pendidikan TPQ BKS.</small>
+                    <small class="text-secondary d-block">Data santri hanya digunakan untuk kepentingan internal pendidikan TPQ Mushalla Al-Muttaqin.</small>
                 </div>
             </div>
         </div>

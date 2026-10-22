@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portal Santri TPQ BKS Mandiri - Rapor Nilai dan Kehadiran Siswa">
-    <title>Portal Santri • {{ $student->name ?? Auth::user()->name }} • TPQ BKS</title>
+    <meta name="description" content="Portal Santri TPQ Mushalla Al-Muttaqin - Rapor Nilai dan Kehadiran Siswa">
+    <title>Portal Santri • {{ $student->name ?? Auth::user()->name }} • TPQ Mushalla Al-Muttaqin</title>
 
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('assets/images/favicon-32x32.png') }}" type="image/png"/>
@@ -54,9 +54,9 @@
     <nav class="navbar navbar-expand-lg border-bottom py-3" style="background:#091222;border-color:var(--tpq-border)!important;">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-                <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ BKS" style="width:40px;height:40px;border-radius:10px;object-fit:cover;border:2px solid rgba(16,185,129,0.4);">
+                <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ Mushalla Al-Muttaqin" style="width:40px;height:40px;border-radius:10px;object-fit:cover;border:2px solid rgba(16,185,129,0.4);">
                 <div>
-                    <span class="d-block fw-bold text-white fs-6 lh-1">TPQ BKS Mandiri</span>
+                    <span class="d-block fw-bold text-white fs-6 lh-1">TPQ Mushalla Al-Muttaqin</span>
                     <span class="brand-badge" style="font-size:0.62rem;">Portal Khusus Santri & Wali</span>
                 </div>
             </a>
@@ -420,7 +420,7 @@
                     </div>
                     <div class="tpq-card-body">
                         <p class="text-secondary small leading-relaxed mb-3">
-                            Ada pertanyaan terkait nilai, kegiatan TPQ, atau ujian kenaikan tingkat? Hubungi Ustadz/Admin sekretariat TPQ BKS:
+                            Ada pertanyaan terkait nilai, kegiatan TPQ, atau ujian kenaikan tingkat? Hubungi Ustadz/Admin sekretariat TPQ Mushalla Al-Muttaqin:
                         </p>
                         <a href="https://wa.me/6281234567890?text=Assalamu'alaikum%20Admin%20TPQ,%20saya%20wali%20santri%20dari%20{{ urlencode($studentName) }}" target="_blank" class="btn btn-sm btn-tpq-primary w-100 py-2">
                             <i class='bx bxl-whatsapp fs-5'></i> Hubungi Admin via WhatsApp
