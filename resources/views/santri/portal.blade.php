@@ -260,90 +260,56 @@
                                 </div>
                             </div>
 
-                            <!-- Detail Aspek Nilai Rows -->
-                            <div class="space-y-4">
-                                <!-- 1. Makharijul Huruf -->
-                                <div>
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <span class="text-white fw-semibold small">1. Makharijul Huruf & Ketepatan Bunyi</span>
-                                        <span class="grade-score-pill {{ $grade->makharijul_huruf >= 85 ? 'score-excellent' : 'score-good' }}">
-                                            {{ $grade->makharijul_huruf }}
-                                        </span>
-                                    </div>
-                                    <div class="progress" style="height:8px;background:rgba(255,255,255,0.08);">
-                                        <div class="progress-bar bg-emerald" style="width: {{ $grade->makharijul_huruf }}%"></div>
-                                    </div>
-                                </div>
+                            <!-- Detail 8 Aspek Nilai Kurikulum TPA / Iqro' -->
+                            @php
+                                $tpaSubjects = [
+                                    ['name' => '1. Tilawah / Membaca', 'score' => $grade->tilawah_membaca ?? ($grade->makharijul_huruf ?? 85), 'color' => 'bg-emerald', 'icon' => 'bx-book-open', 'accent' => 'text-emerald'],
+                                    ['name' => '2. Menulis Arab & Hijaiyah', 'score' => $grade->menulis ?? 85, 'color' => 'bg-cyan', 'icon' => 'bx-pencil', 'accent' => 'text-cyan'],
+                                    ['name' => '3. Hafalan Doa & Surat', 'score' => $grade->hafalan ?? ($grade->hafalan_surat ?? 88), 'color' => 'bg-warning', 'icon' => 'bx-brain', 'accent' => 'text-warning'],
+                                    ['name' => '4. Aqidah Akhlak Santri', 'score' => $grade->aqidah_akhlak ?? ($grade->adab_akhlak ?? 90), 'color' => 'bg-purple', 'icon' => 'bx-heart', 'accent' => 'text-purple'],
+                                    ['name' => '5. Fiqih & Rukun Islam', 'score' => $grade->fiqih ?? 85, 'color' => 'bg-teal', 'icon' => 'bx-book-content', 'accent' => 'text-teal'],
+                                    ['name' => '6. SKI (Sejarah Islam)', 'score' => $grade->ski ?? 85, 'color' => 'bg-orange', 'icon' => 'bx-landmark', 'accent' => 'text-orange'],
+                                    ['name' => '7. Praktek Ibadah', 'score' => $grade->praktek_ibadah ?? 88, 'color' => 'bg-primary', 'icon' => 'bx-check-double', 'accent' => 'text-primary'],
+                                    ['name' => '8. Didikan Subuh', 'score' => $grade->didikan_subuh ?? 90, 'color' => 'bg-rose', 'icon' => 'bx-sun', 'accent' => 'text-rose'],
+                                ];
+                            @endphp
 
-                                <!-- 2. Kaidah Tajwid -->
-                                <div>
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <span class="text-white fw-semibold small">2. Pemahaman & Kaidah Tajwid</span>
-                                        <span class="grade-score-pill {{ $grade->tajwid >= 85 ? 'score-excellent' : 'score-good' }}">
-                                            {{ $grade->tajwid }}
-                                        </span>
+                            <div class="row g-3">
+                                @foreach($tpaSubjects as $sub)
+                                    <div class="col-12 col-sm-6">
+                                        <div class="p-3 rounded-3 h-100" style="background:rgba(255,255,255,0.025);border:1px solid var(--tpq-border);">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span class="fw-semibold small d-inline-flex align-items-center gap-2" style="color:var(--tpq-text-primary);">
+                                                    <i class='bx {{ $sub["icon"] }} {{ $sub["accent"] }} fs-5'></i> {{ $sub['name'] }}
+                                                </span>
+                                                <span class="grade-score-pill {{ ($sub['score'] ?? 0) >= 85 ? 'score-excellent' : 'score-good' }}">
+                                                    {{ $sub['score'] ?? '-' }}
+                                                </span>
+                                            </div>
+                                            <div class="progress" style="height:8px;background:rgba(255,255,255,0.08);">
+                                                <div class="progress-bar {{ $sub['color'] }}" style="width: {{ $sub['score'] ?? 0 }}%"></div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="progress" style="height:8px;background:rgba(255,255,255,0.08);">
-                                        <div class="progress-bar bg-cyan" style="width: {{ $grade->tajwid }}%"></div>
-                                    </div>
-                                </div>
-
-                                <!-- 3. Kelancaran Tartil -->
-                                <div>
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <span class="text-white fw-semibold small">3. Kelancaran & Adab Tartil Membaca</span>
-                                        <span class="grade-score-pill {{ $grade->kelancaran_tartil >= 85 ? 'score-excellent' : 'score-good' }}">
-                                            {{ $grade->kelancaran_tartil }}
-                                        </span>
-                                    </div>
-                                    <div class="progress" style="height:8px;background:rgba(255,255,255,0.08);">
-                                        <div class="progress-bar bg-warning" style="width: {{ $grade->kelancaran_tartil }}%"></div>
-                                    </div>
-                                </div>
-
-                                <!-- 4. Hafalan Surat -->
-                                <div>
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <span class="text-white fw-semibold small">4. Hafalan Surat Pendek / Juz 'Amma</span>
-                                        <span class="grade-score-pill {{ $grade->hafalan_surat >= 85 ? 'score-excellent' : 'score-good' }}">
-                                            {{ $grade->hafalan_surat }}
-                                        </span>
-                                    </div>
-                                    <div class="progress" style="height:8px;background:rgba(255,255,255,0.08);">
-                                        <div class="progress-bar bg-emerald" style="width: {{ $grade->hafalan_surat }}%"></div>
-                                    </div>
-                                </div>
-
-                                <!-- 5. Adab & Akhlak -->
-                                <div>
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <span class="text-white fw-semibold small">5. Adab, Akhlak & Kedisiplinan Ibadah</span>
-                                        <span class="grade-score-pill {{ $grade->adab_akhlak >= 85 ? 'score-excellent' : 'score-good' }}">
-                                            {{ $grade->adab_akhlak }}
-                                        </span>
-                                    </div>
-                                    <div class="progress" style="height:8px;background:rgba(255,255,255,0.08);">
-                                        <div class="progress-bar bg-purple" style="width: {{ $grade->adab_akhlak }}%"></div>
-                                    </div>
-                                </div>
+                                @endforeach
                             </div>
 
                             <!-- Capaian & Catatan Ustadz -->
                             <div class="mt-4 pt-3 border-top" style="border-color:var(--tpq-border)!important;">
                                 <div class="mb-3">
-                                    <span class="text-secondary small fw-bold d-block mb-1">
+                                    <span class="small fw-bold d-block mb-1" style="color:var(--tpq-text-secondary);">
                                         <i class='bx bx-bookmark-alt text-warning me-1'></i> Capaian Hafalan / Materi Terakhir:
                                     </span>
-                                    <div class="p-3 rounded-2 text-white" style="background:rgba(255,255,255,0.03);border:1px solid var(--tpq-border);">
+                                    <div class="p-3 rounded-2" style="background:rgba(255,255,255,0.03);border:1px solid var(--tpq-border);color:var(--tpq-text-primary);">
                                         {{ $grade->capaian_hafalan ?: 'Surat An-Naba s/d Al-Muthaffifin (Juz 30)' }}
                                     </div>
                                 </div>
 
                                 <div>
-                                    <span class="text-secondary small fw-bold d-block mb-1">
+                                    <span class="small fw-bold d-block mb-1" style="color:var(--tpq-text-secondary);">
                                         <i class='bx bx-message-rounded-dots text-emerald me-1'></i> Catatan & Pesan Ustadz Pembimbing:
                                     </span>
-                                    <div class="p-3 rounded-2 text-secondary fst-italic" style="background:rgba(255,255,255,0.03);border:1px solid var(--tpq-border);">
+                                    <div class="p-3 rounded-2 fst-italic" style="background:rgba(255,255,255,0.03);border:1px solid var(--tpq-border);color:var(--tpq-text-secondary);">
                                         "{{ $grade->catatan_ustadz ?: 'Alhamdulillah santri menunjukkan perkembangan yang sangat memuaskan. Tingkatkan murajaah hafalan secara istiqomah di rumah.' }}"
                                     </div>
                                 </div>

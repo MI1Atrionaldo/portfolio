@@ -41,10 +41,20 @@ class UserSeeder extends Seeder
         // 3. Seed Grades and Attendance for existing students if not already present
         $students = Student::all();
         foreach ($students as $student) {
-            Grade::firstOrCreate(
+            Grade::updateOrCreate(
                 ['student_id' => $student->id],
                 [
                     'semester' => 'Semester Ganjil 2026/2027',
+                    // 8 Mata Pelajaran TPA / Iqro'
+                    'tilawah_membaca' => rand(82, 96),
+                    'menulis' => rand(80, 94),
+                    'hafalan' => rand(85, 98),
+                    'aqidah_akhlak' => rand(88, 98),
+                    'fiqih' => rand(82, 95),
+                    'ski' => rand(80, 94),
+                    'praktek_ibadah' => rand(85, 96),
+                    'didikan_subuh' => rand(85, 98),
+                    // Pelajaran Lanjutan
                     'makharijul_huruf' => rand(82, 95),
                     'tajwid' => rand(80, 94),
                     'kelancaran_tartil' => rand(85, 96),

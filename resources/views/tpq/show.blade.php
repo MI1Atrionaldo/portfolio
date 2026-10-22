@@ -177,7 +177,7 @@
             <div class="tpq-card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div class="d-flex align-items-center gap-2">
                     <i class='bx bx-award text-warning fs-4'></i>
-                    <h6 class="text-white fw-bold mb-0">Data Nilai Santri (Rapor Akademik)</h6>
+                    <h6 class="fw-bold mb-0" style="color:var(--tpq-text-primary);">Data Nilai Santri (Rapor TPA/Iqro')</h6>
                 </div>
                 <button type="button" class="btn btn-sm btn-tpq-primary" data-bs-toggle="modal" data-bs-target="#editGradeModal">
                     <i class='bx bx-edit-alt'></i> Update Nilai
@@ -188,7 +188,7 @@
                     <div class="d-flex justify-content-between align-items-center p-3 rounded-3 mb-3" style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);">
                         <div>
                             <small class="text-secondary d-block">Semester Evaluasi:</small>
-                            <strong class="text-white">{{ $grade->semester }}</strong>
+                            <strong style="color:var(--tpq-text-primary);font-size:0.95rem;">{{ $grade->semester }}</strong>
                         </div>
                         <div class="text-end">
                             <small class="text-secondary d-block">Nilai Rata-Rata:</small>
@@ -196,45 +196,103 @@
                         </div>
                     </div>
 
-                    <div class="row g-3 text-center mb-3">
-                        <div class="col-4">
-                            <div class="p-2 rounded bg-dark border border-secondary-subtle">
-                                <small class="text-secondary d-block" style="font-size:0.7rem;">Makharijul Huruf</small>
-                                <strong class="text-emerald fs-5">{{ $grade->makharijul_huruf }}</strong>
+                    <!-- 8 Mata Pelajaran Kurikulum TPA / Iqro' Grid (100% Responsif & Ramah Tema Terang/Gelap) -->
+                    <div class="row row-cols-2 row-cols-sm-4 g-2 g-sm-3 mb-3 text-center">
+                        <!-- 1. Tilawah / Membaca -->
+                        <div class="col">
+                            <div class="metric-badge-box">
+                                <span class="metric-icon-pill bg-emerald-subtle">
+                                    <i class='bx bx-book-open'></i>
+                                </span>
+                                <span class="metric-label">1. Tilawah / Baca</span>
+                                <span class="metric-value text-emerald">{{ $grade->tilawah_membaca ?? ($grade->makharijul_huruf ?? '-') }}</span>
                             </div>
                         </div>
-                        <div class="col-4">
-                            <div class="p-2 rounded bg-dark border border-secondary-subtle">
-                                <small class="text-secondary d-block" style="font-size:0.7rem;">Tajwid Tartil</small>
-                                <strong class="text-info fs-5">{{ $grade->tajwid }}</strong>
+
+                        <!-- 2. Menulis -->
+                        <div class="col">
+                            <div class="metric-badge-box">
+                                <span class="metric-icon-pill bg-cyan-subtle">
+                                    <i class='bx bx-pencil'></i>
+                                </span>
+                                <span class="metric-label">2. Menulis</span>
+                                <span class="metric-value text-cyan">{{ $grade->menulis ?? '-' }}</span>
                             </div>
                         </div>
-                        <div class="col-4">
-                            <div class="p-2 rounded bg-dark border border-secondary-subtle">
-                                <small class="text-secondary d-block" style="font-size:0.7rem;">Kelancaran</small>
-                                <strong class="text-warning fs-5">{{ $grade->kelancaran_tartil }}</strong>
+
+                        <!-- 3. Hafalan -->
+                        <div class="col">
+                            <div class="metric-badge-box">
+                                <span class="metric-icon-pill" style="background:rgba(245,158,11,0.12);color:#fbbf24;">
+                                    <i class='bx bx-brain'></i>
+                                </span>
+                                <span class="metric-label">3. Hafalan</span>
+                                <span class="metric-value text-warning">{{ $grade->hafalan ?? ($grade->hafalan_surat ?? '-') }}</span>
                             </div>
                         </div>
-                        <div class="col-6">
-                            <div class="p-2 rounded bg-dark border border-secondary-subtle">
-                                <small class="text-secondary d-block" style="font-size:0.7rem;">Hafalan Surat</small>
-                                <strong class="text-emerald fs-5">{{ $grade->hafalan_surat }}</strong>
+
+                        <!-- 4. Aqidah Akhlak -->
+                        <div class="col">
+                            <div class="metric-badge-box">
+                                <span class="metric-icon-pill bg-purple-subtle">
+                                    <i class='bx bx-heart'></i>
+                                </span>
+                                <span class="metric-label">4. Aqidah Akhlak</span>
+                                <span class="metric-value text-purple">{{ $grade->aqidah_akhlak ?? ($grade->adab_akhlak ?? '-') }}</span>
                             </div>
                         </div>
-                        <div class="col-6">
-                            <div class="p-2 rounded bg-dark border border-secondary-subtle">
-                                <small class="text-secondary d-block" style="font-size:0.7rem;">Adab & Akhlak</small>
-                                <strong class="text-purple fs-5">{{ $grade->adab_akhlak }}</strong>
+
+                        <!-- 5. Fiqih -->
+                        <div class="col">
+                            <div class="metric-badge-box">
+                                <span class="metric-icon-pill bg-teal-subtle">
+                                    <i class='bx bx-book-content'></i>
+                                </span>
+                                <span class="metric-label">5. Fiqih</span>
+                                <span class="metric-value text-teal">{{ $grade->fiqih ?? '-' }}</span>
+                            </div>
+                        </div>
+
+                        <!-- 6. SKI -->
+                        <div class="col">
+                            <div class="metric-badge-box">
+                                <span class="metric-icon-pill bg-orange-subtle">
+                                    <i class='bx bx-landmark'></i>
+                                </span>
+                                <span class="metric-label">6. SKI</span>
+                                <span class="metric-value text-orange">{{ $grade->ski ?? '-' }}</span>
+                            </div>
+                        </div>
+
+                        <!-- 7. Praktek Ibadah -->
+                        <div class="col">
+                            <div class="metric-badge-box">
+                                <span class="metric-icon-pill" style="background:rgba(59,130,246,0.12);color:#60a5fa;">
+                                    <i class='bx bx-check-double'></i>
+                                </span>
+                                <span class="metric-label">7. Praktek Ibadah</span>
+                                <span class="metric-value text-primary">{{ $grade->praktek_ibadah ?? '-' }}</span>
+                            </div>
+                        </div>
+
+                        <!-- 8. Didikan Subuh -->
+                        <div class="col">
+                            <div class="metric-badge-box">
+                                <span class="metric-icon-pill bg-rose-subtle">
+                                    <i class='bx bx-sun'></i>
+                                </span>
+                                <span class="metric-label">8. Didikan Subuh</span>
+                                <span class="metric-value text-rose">{{ $grade->didikan_subuh ?? '-' }}</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="p-3 rounded-2 small text-secondary" style="background:rgba(255,255,255,0.02);border:1px solid var(--tpq-border);">
-                        <strong class="text-white d-block mb-1"><i class='bx bx-bookmark me-1 text-warning'></i>Capaian:</strong>
-                        <p class="mb-2 text-white-50">{{ $grade->capaian_hafalan ?: '-' }}</p>
+                    <div class="p-3 rounded-3 small" style="background:rgba(255,255,255,0.02);border:1px solid var(--tpq-border);">
+                        <strong class="d-block mb-1" style="color:var(--tpq-text-primary);"><i class='bx bx-bookmark me-1 text-warning'></i>Capaian Materi / Hafalan:</strong>
+                        <p class="mb-2" style="color:var(--tpq-text-secondary);">{{ $grade->capaian_hafalan ?: '-' }}</p>
 
-                        <strong class="text-white d-block mb-1"><i class='bx bx-message-square-detail me-1 text-emerald'></i>Catatan Ustadz:</strong>
-                        <p class="mb-0 text-white-50 fst-italic">"{{ $grade->catatan_ustadz ?: '-' }}"</p>
+                        <strong class="d-block mb-1" style="color:var(--tpq-text-primary);"><i class='bx bx-message-square-detail me-1 text-emerald'></i>Catatan & Motivasi Ustadz:</strong>
+                        <p class="mb-0 fst-italic" style="color:var(--tpq-text-secondary);">"{{ $grade->catatan_ustadz ?: '-' }}"</p>
                     </div>
                 @else
                     <div class="text-center py-4 text-secondary">
@@ -254,7 +312,7 @@
             <div class="tpq-card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div class="d-flex align-items-center gap-2">
                     <i class='bx bx-calendar-check text-emerald fs-4'></i>
-                    <h6 class="text-white fw-bold mb-0">Data Kehadiran Santri</h6>
+                    <h6 class="fw-bold mb-0" style="color:var(--tpq-text-primary);">Data Kehadiran Santri</h6>
                 </div>
                 <button type="button" class="btn btn-sm btn-tpq-outline text-info" data-bs-toggle="modal" data-bs-target="#editAttendanceModal">
                     <i class='bx bx-edit-alt'></i> Update Absensi
@@ -264,34 +322,51 @@
                 @if($attendance)
                     <div class="mb-3 text-center p-3 rounded-3" style="background:rgba(255,255,255,0.02);border:1px solid var(--tpq-border);">
                         <span class="text-secondary small d-block">Periode Bulan:</span>
-                        <h5 class="text-white fw-bold mb-2">{{ $attendance->bulan }}</h5>
+                        <h5 class="fw-bold mb-2" style="color:var(--tpq-text-primary);">{{ $attendance->bulan }}</h5>
                         <div class="h2 text-emerald fw-bold mb-0">{{ $attendance->persentase_hadir }}%</div>
                         <small class="text-secondary">Tingkat Kehadiran ({{ $attendance->hadir }}/{{ $attendance->total_pertemuan }} Pertemuan)</small>
                     </div>
 
-                    <div class="row g-2 text-center">
-                        <div class="col-6 col-sm-3">
-                            <div class="p-2 rounded bg-dark border border-secondary-subtle">
-                                <small class="text-secondary d-block" style="font-size:0.7rem;">Hadir</small>
-                                <span class="text-emerald fw-bold fs-5">{{ $attendance->hadir }}</span>
+                    <!-- 4 Indikator Absensi Grid (100% Responsif & Tema Terang/Gelap Adaptif) -->
+                    <div class="row row-cols-2 row-cols-sm-4 g-2 g-sm-3 text-center">
+                        <div class="col">
+                            <div class="metric-badge-box">
+                                <span class="metric-icon-pill bg-emerald-subtle">
+                                    <i class='bx bx-check-circle'></i>
+                                </span>
+                                <span class="metric-label">Hadir</span>
+                                <span class="metric-value text-emerald">{{ $attendance->hadir }}</span>
+                                <span class="metric-sub">Pertemuan</span>
                             </div>
                         </div>
-                        <div class="col-6 col-sm-3">
-                            <div class="p-2 rounded bg-dark border border-secondary-subtle">
-                                <small class="text-secondary d-block" style="font-size:0.7rem;">Sakit</small>
-                                <span class="text-info fw-bold fs-5">{{ $attendance->sakit }}</span>
+                        <div class="col">
+                            <div class="metric-badge-box">
+                                <span class="metric-icon-pill bg-cyan-subtle">
+                                    <i class='bx bx-plus-medical'></i>
+                                </span>
+                                <span class="metric-label">Sakit</span>
+                                <span class="metric-value text-cyan">{{ $attendance->sakit }}</span>
+                                <span class="metric-sub">Hari</span>
                             </div>
                         </div>
-                        <div class="col-6 col-sm-3">
-                            <div class="p-2 rounded bg-dark border border-secondary-subtle">
-                                <small class="text-secondary d-block" style="font-size:0.7rem;">Izin</small>
-                                <span class="text-warning fw-bold fs-5">{{ $attendance->izin }}</span>
+                        <div class="col">
+                            <div class="metric-badge-box">
+                                <span class="metric-icon-pill" style="background:rgba(245,158,11,0.12);color:#fbbf24;">
+                                    <i class='bx bx-envelope'></i>
+                                </span>
+                                <span class="metric-label">Izin</span>
+                                <span class="metric-value text-warning">{{ $attendance->izin }}</span>
+                                <span class="metric-sub">Hari</span>
                             </div>
                         </div>
-                        <div class="col-6 col-sm-3">
-                            <div class="p-2 rounded bg-dark border border-secondary-subtle">
-                                <small class="text-secondary d-block" style="font-size:0.7rem;">Alpa</small>
-                                <span class="text-danger fw-bold fs-5">{{ $attendance->alpa }}</span>
+                        <div class="col">
+                            <div class="metric-badge-box">
+                                <span class="metric-icon-pill bg-rose-subtle">
+                                    <i class='bx bx-x-circle'></i>
+                                </span>
+                                <span class="metric-label">Alpa</span>
+                                <span class="metric-value text-danger">{{ $attendance->alpa }}</span>
+                                <span class="metric-sub">Hari</span>
                             </div>
                         </div>
                     </div>
@@ -311,9 +386,9 @@
 <!-- Modal 1: Ubah Program Bimbingan Santri -->
 <div class="modal fade" id="editProgramModal" tabindex="-1" aria-labelledby="editProgramModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="background:#0f1c30;border:1px solid var(--tpq-border-emerald);">
+        <div class="modal-content tpq-modal-content">
             <div class="modal-header border-secondary-subtle" style="border-color:var(--tpq-border)!important;">
-                <h5 class="modal-title text-white fw-bold" id="editProgramModalLabel">
+                <h5 class="modal-title fw-bold" id="editProgramModalLabel" style="color:var(--tpq-text-primary);">
                     <i class='bx bx-transfer-alt text-warning me-2'></i>Ubah Program & Kelas Santri
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -357,12 +432,12 @@
     </div>
 </div>
 
-<!-- Modal 2: Input / Update Nilai Santri (Rapor) -->
+<!-- Modal 2: Input / Update Nilai Santri (Rapor TPA/Iqro) -->
 <div class="modal fade" id="editGradeModal" tabindex="-1" aria-labelledby="editGradeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content" style="background:#0f1c30;border:1px solid var(--tpq-border-emerald);">
+        <div class="modal-content tpq-modal-content">
             <div class="modal-header border-secondary-subtle" style="border-color:var(--tpq-border)!important;">
-                <h5 class="modal-title text-white fw-bold" id="editGradeModalLabel">
+                <h5 class="modal-title fw-bold" id="editGradeModalLabel" style="color:var(--tpq-text-primary);">
                     <i class='bx bx-award text-emerald me-2'></i>Input / Update Nilai Santri ({{ $student->name }})
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -375,36 +450,96 @@
                         <input type="text" name="semester" id="gradeSemester" class="form-control tpq-form-control" value="{{ old('semester', $grade->semester ?? 'Semester Ganjil ' . date('Y') . '/' . (date('Y') + 1)) }}" required placeholder="Contoh: Semester Ganjil 2026/2027">
                     </div>
 
-                    <div class="row g-3 mb-3">
-                        <div class="col-12 col-sm-6 col-md-4">
-                            <label class="tpq-form-label" for="valMakhraj">Makharijul Huruf (0-100) <span class="text-danger">*</span></label>
-                            <input type="number" step="0.5" min="0" max="100" name="makharijul_huruf" id="valMakhraj" class="form-control tpq-form-control" value="{{ old('makharijul_huruf', $grade->makharijul_huruf ?? 85) }}" required>
+                    <!-- 8 Mata Pelajaran Kurikulum TPA / Iqro' -->
+                    <div class="p-3 rounded-3 mb-3" style="background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.2);">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge bg-emerald-subtle text-emerald px-2 py-1"><i class='bx bx-book-open me-1'></i>Kurikulum TPA / Iqro'</span>
+                            <span class="small fw-bold" style="color:var(--tpq-text-primary);">Nilai 8 Mata Pelajaran (Skala 0 - 100)</span>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-md-4">
-                            <label class="tpq-form-label" for="valTajwid">Tajwid (0-100) <span class="text-danger">*</span></label>
-                            <input type="number" step="0.5" min="0" max="100" name="tajwid" id="valTajwid" class="form-control tpq-form-control" value="{{ old('tajwid', $grade->tajwid ?? 85) }}" required>
-                        </div>
+                        <div class="row g-3">
+                            <!-- 1. Tilawah / Membaca -->
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label class="tpq-form-label" for="valTilawah">1. Tilawah / Baca <span class="text-danger">*</span></label>
+                                <input type="number" step="0.5" min="0" max="100" name="tilawah_membaca" id="valTilawah" class="form-control tpq-form-control" value="{{ old('tilawah_membaca', $grade->tilawah_membaca ?? ($grade->makharijul_huruf ?? 85)) }}" required>
+                            </div>
 
-                        <div class="col-12 col-sm-6 col-md-4">
-                            <label class="tpq-form-label" for="valTartil">Kelancaran Tartil (0-100) <span class="text-danger">*</span></label>
-                            <input type="number" step="0.5" min="0" max="100" name="kelancaran_tartil" id="valTartil" class="form-control tpq-form-control" value="{{ old('kelancaran_tartil', $grade->kelancaran_tartil ?? 85) }}" required>
-                        </div>
+                            <!-- 2. Menulis -->
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label class="tpq-form-label" for="valMenulis">2. Menulis <span class="text-danger">*</span></label>
+                                <input type="number" step="0.5" min="0" max="100" name="menulis" id="valMenulis" class="form-control tpq-form-control" value="{{ old('menulis', $grade->menulis ?? 85) }}" required>
+                            </div>
 
-                        <div class="col-12 col-sm-6 col-md-6">
-                            <label class="tpq-form-label" for="valHafalan">Hafalan Surat Pendek (0-100) <span class="text-danger">*</span></label>
-                            <input type="number" step="0.5" min="0" max="100" name="hafalan_surat" id="valHafalan" class="form-control tpq-form-control" value="{{ old('hafalan_surat', $grade->hafalan_surat ?? 85) }}" required>
-                        </div>
+                            <!-- 3. Hafalan -->
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label class="tpq-form-label" for="valHafalanTpa">3. Hafalan <span class="text-danger">*</span></label>
+                                <input type="number" step="0.5" min="0" max="100" name="hafalan" id="valHafalanTpa" class="form-control tpq-form-control" value="{{ old('hafalan', $grade->hafalan ?? ($grade->hafalan_surat ?? 88)) }}" required>
+                            </div>
 
-                        <div class="col-12 col-sm-6 col-md-6">
-                            <label class="tpq-form-label" for="valAdab">Adab & Akhlak Santri (0-100) <span class="text-danger">*</span></label>
-                            <input type="number" step="0.5" min="0" max="100" name="adab_akhlak" id="valAdab" class="form-control tpq-form-control" value="{{ old('adab_akhlak', $grade->adab_akhlak ?? 90) }}" required>
+                            <!-- 4. Aqidah Akhlak -->
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label class="tpq-form-label" for="valAqidah">4. Aqidah Akhlak <span class="text-danger">*</span></label>
+                                <input type="number" step="0.5" min="0" max="100" name="aqidah_akhlak" id="valAqidah" class="form-control tpq-form-control" value="{{ old('aqidah_akhlak', $grade->aqidah_akhlak ?? ($grade->adab_akhlak ?? 90)) }}" required>
+                            </div>
+
+                            <!-- 5. Fiqih -->
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label class="tpq-form-label" for="valFiqih">5. Fiqih <span class="text-danger">*</span></label>
+                                <input type="number" step="0.5" min="0" max="100" name="fiqih" id="valFiqih" class="form-control tpq-form-control" value="{{ old('fiqih', $grade->fiqih ?? 85) }}" required>
+                            </div>
+
+                            <!-- 6. SKI -->
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label class="tpq-form-label" for="valSki">6. SKI (Sejarah Islam) <span class="text-danger">*</span></label>
+                                <input type="number" step="0.5" min="0" max="100" name="ski" id="valSki" class="form-control tpq-form-control" value="{{ old('ski', $grade->ski ?? 85) }}" required>
+                            </div>
+
+                            <!-- 7. Praktek Ibadah -->
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label class="tpq-form-label" for="valPraktek">7. Praktek Ibadah <span class="text-danger">*</span></label>
+                                <input type="number" step="0.5" min="0" max="100" name="praktek_ibadah" id="valPraktek" class="form-control tpq-form-control" value="{{ old('praktek_ibadah', $grade->praktek_ibadah ?? 88) }}" required>
+                            </div>
+
+                            <!-- 8. Didikan Subuh -->
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label class="tpq-form-label" for="valSubuh">8. Didikan Subuh <span class="text-danger">*</span></label>
+                                <input type="number" step="0.5" min="0" max="100" name="didikan_subuh" id="valSubuh" class="form-control tpq-form-control" value="{{ old('didikan_subuh', $grade->didikan_subuh ?? 90) }}" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Indikator Tambahan Tartil/Tahsin -->
+                    <div class="accordion mb-3" id="accordionExtraGrades">
+                        <div class="accordion-item" style="background:transparent;border:1px solid var(--tpq-border);border-radius:12px;overflow:hidden;">
+                            <h2 class="accordion-header" id="headingExtra">
+                                <button class="accordion-button collapsed py-2 px-3 small" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExtra" aria-expanded="false" aria-controls="collapseExtra" style="background:rgba(255,255,255,0.02);color:var(--tpq-text-secondary);font-weight:600;">
+                                    <i class='bx bx-slider-alt text-info me-2'></i> Indikator Lanjutan Tartil / Tahfidz (Opsional)
+                                </button>
+                            </h2>
+                            <div id="collapseExtra" class="accordion-collapse collapse" aria-labelledby="headingExtra" data-bs-parent="#accordionExtraGrades">
+                                <div class="accordion-body p-3">
+                                    <div class="row g-3">
+                                        <div class="col-12 col-sm-4">
+                                            <label class="tpq-form-label" for="valMakhraj">Makharijul Huruf</label>
+                                            <input type="number" step="0.5" min="0" max="100" name="makharijul_huruf" id="valMakhraj" class="form-control tpq-form-control" value="{{ old('makharijul_huruf', $grade->makharijul_huruf ?? '') }}">
+                                        </div>
+                                        <div class="col-12 col-sm-4">
+                                            <label class="tpq-form-label" for="valTajwid">Tajwid Tartil</label>
+                                            <input type="number" step="0.5" min="0" max="100" name="tajwid" id="valTajwid" class="form-control tpq-form-control" value="{{ old('tajwid', $grade->tajwid ?? '') }}">
+                                        </div>
+                                        <div class="col-12 col-sm-4">
+                                            <label class="tpq-form-label" for="valTartil">Kelancaran Tartil</label>
+                                            <input type="number" step="0.5" min="0" max="100" name="kelancaran_tartil" id="valTartil" class="form-control tpq-form-control" value="{{ old('kelancaran_tartil', $grade->kelancaran_tartil ?? '') }}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
                     <div class="mb-3">
                         <label class="tpq-form-label" for="gradeCapaian">Capaian Hafalan / Jilid Terakhir</label>
-                        <input type="text" name="capaian_hafalan" id="gradeCapaian" class="form-control tpq-form-control" value="{{ old('capaian_hafalan', $grade->capaian_hafalan ?? '') }}" placeholder="Contoh: Juz 30 (An-Naba' s/d Al-Muthaffifin)">
+                        <input type="text" name="capaian_hafalan" id="gradeCapaian" class="form-control tpq-form-control" value="{{ old('capaian_hafalan', $grade->capaian_hafalan ?? '') }}" placeholder="Contoh: Juz 30 / Iqro Jilid 4">
                     </div>
 
                     <div class="mb-3">
@@ -426,9 +561,9 @@
 <!-- Modal 3: Update Kehadiran Santri -->
 <div class="modal fade" id="editAttendanceModal" tabindex="-1" aria-labelledby="editAttendanceModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="background:#0f1c30;border:1px solid var(--tpq-border-emerald);">
+        <div class="modal-content tpq-modal-content">
             <div class="modal-header border-secondary-subtle" style="border-color:var(--tpq-border)!important;">
-                <h5 class="modal-title text-white fw-bold" id="editAttendanceModalLabel">
+                <h5 class="modal-title fw-bold" id="editAttendanceModalLabel" style="color:var(--tpq-text-primary);">
                     <i class='bx bx-calendar-edit text-info me-2'></i>Update Rekap Kehadiran
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -477,9 +612,9 @@
 <!-- Modal 4: Upload / Ganti Foto Profil Santri -->
 <div class="modal fade" id="editPhotoModal" tabindex="-1" aria-labelledby="editPhotoModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="background:#0f1c30;border:1px solid var(--tpq-border-emerald);">
+        <div class="modal-content tpq-modal-content">
             <div class="modal-header border-secondary-subtle" style="border-color:var(--tpq-border)!important;">
-                <h5 class="modal-title text-white fw-bold" id="editPhotoModalLabel">
+                <h5 class="modal-title fw-bold" id="editPhotoModalLabel" style="color:var(--tpq-text-primary);">
                     <i class='bx bx-camera text-emerald me-2'></i>Upload / Ganti Foto Santri
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
