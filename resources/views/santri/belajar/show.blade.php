@@ -20,6 +20,15 @@
     <link href="{{ asset('assets/css/icons.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/tpq-design.css') }}" rel="stylesheet">
 
+    <!-- Anti-flicker Theme Init -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('tpq_theme') || 'dark';
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
     <style>
         .kid-font {
             font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
@@ -46,10 +55,10 @@
         }
     </style>
 </head>
-<body style="background:#060d19;color:#e2e8f0;">
+<body>
 
     <!-- Top Navigation -->
-    <nav class="navbar navbar-expand-lg border-bottom py-3" style="background:#091222;border-color:var(--tpq-border)!important;">
+    <nav class="navbar navbar-expand-lg border-bottom py-3 sticky-top" style="background:var(--tpq-surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--tpq-border)!important;">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('santri.belajar') }}">
                 <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ" style="width:40px;height:40px;border-radius:10px;object-fit:cover;border:2px solid rgba(16,185,129,0.4);">
@@ -60,6 +69,12 @@
             </a>
 
             <div class="d-flex align-items-center gap-2">
+                <!-- Theme Toggle Switcher -->
+                <button type="button" class="theme-toggle-btn" onclick="toggleTpqTheme()" title="Ubah Tema Terang / Gelap" aria-label="Ubah Tema Terang / Gelap">
+                    <i class='bx bx-sun theme-toggle-icon'></i>
+                    <span class="d-none d-md-inline theme-toggle-text">Mode Terang</span>
+                </button>
+
                 <a href="{{ route('santri.belajar') }}" class="btn btn-sm btn-tpq-outline d-inline-flex align-items-center gap-1">
                     <i class='bx bx-arrow-back'></i> Semua Materi
                 </a>
@@ -265,5 +280,9 @@
             <p class="mb-0">TPQ Mushalla Al-Muttaqin • Pusat Pendidikan Al-Qur'an & Pembinaan Karakter Santri</p>
         </div>
     </footer>
+
+    <!-- Bootstrap Bundle JS & Theme Switcher -->
+    <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/js/tpq-theme.js') }}"></script>
 </body>
 </html>

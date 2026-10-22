@@ -43,7 +43,31 @@
     --tpq-radius-lg: 20px;
     --tpq-radius-xl: 28px;
     --tpq-glow-emerald: 0 0 25px rgba(16, 185, 129, 0.18);
-    --tpq-glow-gold: 0 0 25px rgba(245, 158, 11, 0.18);
+    --tpq-gold-glow: 0 0 25px rgba(245, 158, 11, 0.18);
+}
+
+/* ==========================================================================
+   Light Mode System Tokens (Warm, Soft on Eyes, Kid-Friendly)
+   ========================================================================== */
+[data-bs-theme="light"],
+[data-theme="light"] {
+    color-scheme: light;
+    --tpq-bg-main: #f8fafc;
+    --tpq-bg-secondary: #f1f5f9;
+    --tpq-surface: rgba(255, 255, 255, 0.95);
+    --tpq-surface-card: #ffffff;
+    --tpq-surface-card-hover: #f8fafc;
+    --tpq-border: #e2e8f0;
+    --tpq-border-emerald: rgba(16, 185, 129, 0.35);
+
+    /* Text Hierarchy */
+    --tpq-text-primary: #0f172a;
+    --tpq-text-secondary: #475569;
+    --tpq-text-muted: #64748b;
+
+    /* Soft Glows */
+    --tpq-glow-emerald: 0 4px 20px rgba(16, 185, 129, 0.12);
+    --tpq-glow-gold: 0 4px 20px rgba(245, 158, 11, 0.12);
 }
 
 /* ==========================================================================
@@ -52,6 +76,11 @@
 html {
     scroll-behavior: smooth;
     color-scheme: dark;
+}
+
+[data-bs-theme="light"] html,
+[data-theme="light"] html {
+    color-scheme: light;
 }
 
 body {
@@ -861,3 +890,363 @@ img.student-avatar {
         width: 100% !important;
     }
 }
+
+/* ==========================================================================
+   THEME TOGGLE BUTTON STYLES
+   ========================================================================== */
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--tpq-border);
+    color: var(--tpq-text-primary);
+    cursor: pointer;
+    font-size: 0.825rem;
+    font-weight: 600;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.4);
+    color: #fbbf24;
+    transform: translateY(-1px);
+}
+
+.theme-toggle-btn .theme-toggle-icon {
+    font-size: 1.15rem;
+    color: #fbbf24;
+    transition: transform 0.4s ease;
+}
+
+.theme-toggle-btn:hover .theme-toggle-icon {
+    transform: rotate(25deg) scale(1.15);
+}
+
+/* ==========================================================================
+   COMPREHENSIVE LIGHT THEME RULES (Enak, Adem & Nyaman di Mata & Ramah Anak)
+   ========================================================================== */
+[data-bs-theme="light"],
+[data-theme="light"] {
+    /* Ambient Glow for Light Mode */
+    body::before {
+        background: 
+            radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+            radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
+            radial-gradient(circle at 50% 50%, rgba(241, 245, 249, 0.9) 0%, transparent 60%) !important;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: rgba(16, 185, 129, 0.4);
+    }
+
+    /* Navbar Public */
+    .tpq-navbar-public {
+        background: rgba(255, 255, 255, 0.92) !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04) !important;
+    }
+    .tpq-navbar-public .navbar-brand .text-white {
+        color: #0f172a !important;
+    }
+    .tpq-navbar-public .nav-link {
+        color: #475569 !important;
+    }
+    .tpq-navbar-public .nav-link:hover,
+    .tpq-navbar-public .nav-link.active {
+        color: #059669 !important;
+        background: #ecfdf5 !important;
+    }
+
+    /* Sidebar Admin */
+    .portal-sidebar {
+        background: #ffffff !important;
+        border-right: 1px solid #e2e8f0 !important;
+        box-shadow: 4px 0 25px rgba(15, 23, 42, 0.03) !important;
+    }
+    .portal-sidebar-header {
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+    .portal-sidebar-header .text-white {
+        color: #0f172a !important;
+    }
+    .portal-nav-label {
+        color: #94a3b8 !important;
+    }
+    .portal-nav-link {
+        color: #475569 !important;
+    }
+    .portal-nav-link i {
+        color: #64748b !important;
+    }
+    .portal-nav-link:hover {
+        color: #0f172a !important;
+        background: #f1f5f9 !important;
+    }
+    .portal-nav-link:hover i {
+        color: #059669 !important;
+    }
+    .portal-nav-link.active {
+        background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+        color: #065f46 !important;
+        border-color: #a7f3d0 !important;
+    }
+    .portal-nav-link.active i {
+        color: #059669 !important;
+    }
+
+    /* Topbar Admin */
+    .portal-topbar {
+        background: rgba(255, 255, 255, 0.92) !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+    .portal-topbar .text-white {
+        color: #0f172a !important;
+    }
+
+    /* Cards & Widgets */
+    .tpq-card {
+        background: #ffffff !important;
+        border-color: #e2e8f0 !important;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03) !important;
+    }
+    .tpq-card-header {
+        background: #f8fafc !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+    .tpq-card-footer {
+        background: #f8fafc !important;
+        border-top: 1px solid #e2e8f0 !important;
+    }
+    .stat-widget {
+        background: #ffffff !important;
+        border-color: #e2e8f0 !important;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+    }
+    .stat-widget .stat-value {
+        color: #0f172a !important;
+    }
+    .stat-widget .stat-label {
+        color: #64748b !important;
+    }
+
+    /* Automatic text adaptation inside cards */
+    .tpq-card .text-white:not(.btn):not(.btn *):not(.badge):not(.badge *):not(.avatar):not(.student-avatar),
+    .stat-widget .text-white:not(.btn):not(.btn *):not(.badge):not(.badge *),
+    .content-card .text-white:not(.btn):not(.btn *):not(.badge):not(.badge *) {
+        color: #0f172a !important;
+    }
+    .tpq-card .text-light,
+    .content-card .text-light {
+        color: #334155 !important;
+    }
+    .tpq-card .text-secondary,
+    .content-card .text-secondary {
+        color: #64748b !important;
+    }
+
+    /* Tables */
+    .tpq-table {
+        color: #1e293b !important;
+    }
+    .tpq-table thead th {
+        background: #f1f5f9 !important;
+        color: #475569 !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+    .tpq-table tbody tr {
+        border-bottom: 1px solid #f1f5f9;
+    }
+    .tpq-table tbody tr:hover {
+        background: #f0fdf4 !important;
+    }
+    .tpq-table td {
+        border-bottom: 1px solid #f1f5f9 !important;
+        color: #1e293b !important;
+    }
+
+    /* Form Inputs */
+    .tpq-form-control, .tpq-form-select {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+    }
+    .tpq-form-control:focus, .tpq-form-select:focus {
+        background: #ffffff !important;
+        border-color: #10b981 !important;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15) !important;
+    }
+    .tpq-form-control::placeholder {
+        color: #94a3b8 !important;
+    }
+    .tpq-form-label {
+        color: #334155 !important;
+    }
+
+    /* Outline Button */
+    .btn-tpq-outline {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #334155 !important;
+    }
+    .btn-tpq-outline:hover {
+        background: #f1f5f9 !important;
+        border-color: #94a3b8 !important;
+        color: #0f172a !important;
+    }
+
+    /* Theme Toggle Button in Light Mode */
+    .theme-toggle-btn {
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+        color: #334155 !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+    }
+    .theme-toggle-btn:hover {
+        background: #fffbeb !important;
+        border-color: #f59e0b !important;
+        color: #d97706 !important;
+    }
+    .theme-toggle-btn .theme-toggle-icon {
+        color: #d97706 !important;
+    }
+
+    /* Santri Learning & Kuis Kid-Friendly Light Adjustments */
+    .santri-header {
+        background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 50%, #ffffff 100%) !important;
+        border-bottom: 1px solid #a7f3d0 !important;
+    }
+    .question-card {
+        background: #ffffff !important;
+        border: 2px solid #e2e8f0 !important;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04) !important;
+    }
+    .question-card:hover {
+        border-color: #34d399 !important;
+        box-shadow: 0 10px 25px rgba(16, 185, 129, 0.1) !important;
+    }
+    .option-label {
+        background: #f8fafc !important;
+        border: 2px solid #e2e8f0 !important;
+    }
+    .option-label:hover {
+        background: #ecfdf5 !important;
+        border-color: #34d399 !important;
+    }
+    .option-radio:checked + .option-label {
+        background: #ecfdf5 !important;
+        border-color: #10b981 !important;
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.18) !important;
+    }
+    .opt-key {
+        background: #e2e8f0 !important;
+        color: #475569 !important;
+    }
+    .option-radio:checked + .option-label .opt-key {
+        background: #10b981 !important;
+        color: #ffffff !important;
+    }
+    .opt-text {
+        color: #1e293b !important;
+    }
+    .content-card {
+        background: #ffffff !important;
+        border-color: #e2e8f0 !important;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+    }
+    .sticky-progress-bar {
+        background: rgba(255, 255, 255, 0.94) !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+    .hero-quiz-card {
+        background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 100%) !important;
+        border-color: #a7f3d0 !important;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05) !important;
+    }
+    .hero-quiz-card .text-white {
+        color: #0f172a !important;
+    }
+    .category-pill {
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+        color: #475569 !important;
+    }
+    .category-pill:hover,
+    .category-pill.active {
+        background: #10b981 !important;
+        border-color: #059669 !important;
+        color: #ffffff !important;
+    }
+
+    /* Modals & Dialogs */
+    .tpq-modal-dialog {
+        background: #ffffff !important;
+        border-color: #fecaca !important;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15) !important;
+    }
+    .tpq-modal-dialog .text-white {
+        color: #0f172a !important;
+    }
+
+    /* Landing Page Floating Badges & Quran Cards */
+    .position-absolute[style*="background:rgba(9,15,26"] {
+        background: rgba(255, 255, 255, 0.95) !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+    }
+    .position-absolute[style*="background:rgba(9,15,26"] .text-white {
+        color: #0f172a !important;
+    }
+    .quran-verse-card {
+        background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 100%) !important;
+        border-color: #a7f3d0 !important;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05) !important;
+    }
+    .quran-arabic-text {
+        color: #047857 !important;
+        text-shadow: none !important;
+    }
+    .quran-translation {
+        color: #334155 !important;
+    }
+
+    /* Headings */
+    h1.text-white:not(.btn *):not(.badge *):not(.tpq-hero-panel *),
+    h2.text-white:not(.btn *):not(.badge *):not(.tpq-hero-panel *),
+    h3.text-white:not(.btn *):not(.badge *):not(.tpq-hero-panel *),
+    h4.text-white:not(.btn *):not(.badge *):not(.tpq-hero-panel *),
+    h5.text-white:not(.btn *):not(.badge *):not(.tpq-hero-panel *),
+    h6.text-white:not(.btn *):not(.badge *):not(.tpq-hero-panel *) {
+        color: #0f172a !important;
+    }
+
+    /* Auth Pages (Login & Register) */
+    .auth-card {
+        background: #ffffff !important;
+        border-color: #e2e8f0 !important;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08) !important;
+    }
+    .auth-card .text-white {
+        color: #0f172a !important;
+    }
+
+    /* Footers */
+    .tpq-footer {
+        background: #f1f5f9 !important;
+        border-top: 1px solid #e2e8f0 !important;
+        color: #64748b !important;
+    }
+    .tpq-footer-bottom {
+        border-top: 1px solid #e2e8f0 !important;
+    }
+}
+

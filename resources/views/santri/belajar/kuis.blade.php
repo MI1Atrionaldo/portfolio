@@ -20,6 +20,15 @@
     <link href="{{ asset('assets/css/icons.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/tpq-design.css') }}" rel="stylesheet">
 
+    <!-- Anti-flicker Theme Init -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('tpq_theme') || 'dark';
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
     <style>
         .kid-font {
             font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
@@ -121,7 +130,7 @@
         }
     </style>
 </head>
-<body style="background:#060d19;color:#e2e8f0;">
+<body>
 
     <!-- Top Sticky Progress & Nav -->
     <header class="sticky-progress-bar py-3 shadow-sm">
@@ -142,6 +151,11 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-2">
+                    <!-- Theme Toggle Switcher -->
+                    <button type="button" class="theme-toggle-btn" onclick="toggleTpqTheme()" title="Ubah Tema Terang / Gelap" aria-label="Ubah Tema Terang / Gelap">
+                        <i class='bx bx-sun theme-toggle-icon'></i>
+                    </button>
+
                     <div class="d-inline-flex align-items-center gap-1 px-3 py-1 rounded-pill" style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.4);color:#fbbf24;font-weight:700;">
                         <span>⭐</span> <span class="small d-none d-md-inline">{{ $student ? $student->totalStarsEarned() : 0 }} Bintang</span>
                     </div>
@@ -347,5 +361,6 @@
         // Initialize progress on load
         document.addEventListener('DOMContentLoaded', updateLiveProgress);
     </script>
+    <script src="{{ asset('assets/js/tpq-theme.js') }}"></script>
 </body>
 </html>

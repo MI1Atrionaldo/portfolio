@@ -20,10 +20,20 @@
     <link href="{{ asset('assets/css/icons.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/tpq-design.css') }}" rel="stylesheet">
 
+    <!-- Anti-flicker Theme Init -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('tpq_theme') || 'dark';
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
     <style>
         .auth-container {
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             padding: 2.5rem 1rem;
@@ -53,6 +63,17 @@
 </head>
 <body>
     <div class="auth-container">
+        <!-- Top Auth Controls (Home & Theme Toggle) -->
+        <div class="d-flex align-items-center justify-content-between mb-4 w-100" style="max-width: 440px;">
+            <a href="{{ route('home') }}" class="btn btn-sm btn-tpq-outline d-inline-flex align-items-center gap-1">
+                <i class='bx bx-arrow-back'></i> Beranda
+            </a>
+            <button type="button" class="theme-toggle-btn" onclick="toggleTpqTheme()" title="Ubah Tema Terang / Gelap" aria-label="Ubah Tema Terang / Gelap">
+                <i class='bx bx-sun theme-toggle-icon'></i>
+                <span class="theme-toggle-text">Mode Terang</span>
+            </button>
+        </div>
+
         <div class="auth-card">
             <!-- Brand Logo Header -->
             <div class="text-center mb-4">
@@ -166,5 +187,6 @@
             }
         });
     </script>
+    <script src="{{ asset('assets/js/tpq-theme.js') }}"></script>
 </body>
 </html>

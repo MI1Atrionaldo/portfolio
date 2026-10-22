@@ -20,6 +20,15 @@
     <link href="{{ asset('assets/css/icons.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/tpq-design.css') }}" rel="stylesheet">
 
+    <!-- Anti-flicker Theme Init -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('tpq_theme') || 'dark';
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
     @stack('styles')
 </head>
 <body>
@@ -110,6 +119,12 @@
 
                 <!-- Right Action Buttons -->
                 <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0">
+                    <!-- Theme Toggle Switcher (Terang / Gelap) -->
+                    <button type="button" class="theme-toggle-btn" onclick="toggleTpqTheme()" title="Ubah Tema Terang / Gelap" aria-label="Ubah Tema Terang / Gelap">
+                        <i class='bx bx-sun theme-toggle-icon'></i>
+                        <span class="d-none d-xl-inline theme-toggle-text">Mode Terang</span>
+                    </button>
+
                     @auth
                         @if(Auth::user()->isAdmin())
                             <a href="{{ route('tpq.dashboard') }}" class="btn btn-sm btn-tpq-primary">
@@ -217,8 +232,9 @@
         </div>
     </footer>
 
-    <!-- Bootstrap Bundle JS -->
+    <!-- Bootstrap Bundle JS & Theme Switcher -->
     <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/js/tpq-theme.js') }}"></script>
     @stack('scripts')
 </body>
 </html>

@@ -20,6 +20,15 @@
     <link href="{{ asset('assets/css/icons.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/tpq-design.css') }}" rel="stylesheet">
     
+    <!-- Anti-flicker Theme Init -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('tpq_theme') || 'dark';
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     
@@ -147,7 +156,13 @@
                     <span class="text-secondary small">Sistem Informasi TPQ Mushalla Al-Muttaqin</span>
                 </div>
 
-                <div class="ms-auto d-flex align-items-center gap-3">
+                <div class="ms-auto d-flex align-items-center gap-2 gap-sm-3">
+                    <!-- Theme Toggle Switcher -->
+                    <button type="button" class="theme-toggle-btn" onclick="toggleTpqTheme()" title="Ubah Tema Terang / Gelap" aria-label="Ubah Tema Terang / Gelap">
+                        <i class='bx bx-sun theme-toggle-icon'></i>
+                        <span class="d-none d-lg-inline theme-toggle-text">Mode Terang</span>
+                    </button>
+
                     <a href="{{ route('home') }}" class="btn btn-sm btn-tpq-outline d-none d-sm-inline-flex" target="_blank">
                         <i class='bx bx-globe'></i>
                         <span>Web Publik</span>
@@ -351,6 +366,7 @@
             }
         });
     </script>
+    <script src="{{ asset('assets/js/tpq-theme.js') }}"></script>
     @stack('scripts')
 </body>
 </html>
