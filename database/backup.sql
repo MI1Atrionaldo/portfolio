@@ -16,6 +16,102 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
+ALTER TABLE IF EXISTS ONLY public.users DROP CONSTRAINT IF EXISTS users_student_id_foreign;
+ALTER TABLE IF EXISTS ONLY public.student_quiz_attempts DROP CONSTRAINT IF EXISTS student_quiz_attempts_student_id_foreign;
+ALTER TABLE IF EXISTS ONLY public.student_quiz_attempts DROP CONSTRAINT IF EXISTS student_quiz_attempts_quiz_id_foreign;
+ALTER TABLE IF EXISTS ONLY public.spp_payments DROP CONSTRAINT IF EXISTS spp_payments_student_id_foreign;
+ALTER TABLE IF EXISTS ONLY public.quizzes DROP CONSTRAINT IF EXISTS quizzes_learning_material_id_foreign;
+ALTER TABLE IF EXISTS ONLY public.quiz_questions DROP CONSTRAINT IF EXISTS quiz_questions_quiz_id_foreign;
+ALTER TABLE IF EXISTS ONLY public.grades DROP CONSTRAINT IF EXISTS grades_student_id_foreign;
+ALTER TABLE IF EXISTS ONLY public.daily_attendances DROP CONSTRAINT IF EXISTS daily_attendances_student_id_foreign;
+ALTER TABLE IF EXISTS ONLY public.attendances DROP CONSTRAINT IF EXISTS attendances_student_id_foreign;
+DROP INDEX IF EXISTS public.spp_payments_year_month_index;
+DROP INDEX IF EXISTS public.sessions_user_id_index;
+DROP INDEX IF EXISTS public.sessions_last_activity_index;
+DROP INDEX IF EXISTS public.jobs_queue_index;
+DROP INDEX IF EXISTS public.failed_jobs_connection_queue_failed_at_index;
+DROP INDEX IF EXISTS public.daily_attendances_attendance_date_status_index;
+DROP INDEX IF EXISTS public.cash_transactions_type_transaction_date_index;
+DROP INDEX IF EXISTS public.cash_transactions_transaction_date_index;
+DROP INDEX IF EXISTS public.cache_locks_expiration_index;
+DROP INDEX IF EXISTS public.cache_expiration_index;
+ALTER TABLE IF EXISTS ONLY public.users DROP CONSTRAINT IF EXISTS users_pkey;
+ALTER TABLE IF EXISTS ONLY public.users DROP CONSTRAINT IF EXISTS users_email_unique;
+ALTER TABLE IF EXISTS ONLY public.students DROP CONSTRAINT IF EXISTS students_pkey;
+ALTER TABLE IF EXISTS ONLY public.students DROP CONSTRAINT IF EXISTS students_nis_unique;
+ALTER TABLE IF EXISTS ONLY public.student_quiz_attempts DROP CONSTRAINT IF EXISTS student_quiz_attempts_pkey;
+ALTER TABLE IF EXISTS ONLY public.spp_payments DROP CONSTRAINT IF EXISTS spp_payments_student_id_month_year_unique;
+ALTER TABLE IF EXISTS ONLY public.spp_payments DROP CONSTRAINT IF EXISTS spp_payments_pkey;
+ALTER TABLE IF EXISTS ONLY public.spp_payments DROP CONSTRAINT IF EXISTS spp_payments_invoice_number_unique;
+ALTER TABLE IF EXISTS ONLY public.sessions DROP CONSTRAINT IF EXISTS sessions_pkey;
+ALTER TABLE IF EXISTS ONLY public.quizzes DROP CONSTRAINT IF EXISTS quizzes_pkey;
+ALTER TABLE IF EXISTS ONLY public.quiz_questions DROP CONSTRAINT IF EXISTS quiz_questions_pkey;
+ALTER TABLE IF EXISTS ONLY public.projects DROP CONSTRAINT IF EXISTS projects_pkey;
+ALTER TABLE IF EXISTS ONLY public.password_reset_tokens DROP CONSTRAINT IF EXISTS password_reset_tokens_pkey;
+ALTER TABLE IF EXISTS ONLY public.migrations DROP CONSTRAINT IF EXISTS migrations_pkey;
+ALTER TABLE IF EXISTS ONLY public.learning_materials DROP CONSTRAINT IF EXISTS learning_materials_pkey;
+ALTER TABLE IF EXISTS ONLY public.jobs DROP CONSTRAINT IF EXISTS jobs_pkey;
+ALTER TABLE IF EXISTS ONLY public.job_batches DROP CONSTRAINT IF EXISTS job_batches_pkey;
+ALTER TABLE IF EXISTS ONLY public.grades DROP CONSTRAINT IF EXISTS grades_pkey;
+ALTER TABLE IF EXISTS ONLY public.failed_jobs DROP CONSTRAINT IF EXISTS failed_jobs_uuid_unique;
+ALTER TABLE IF EXISTS ONLY public.failed_jobs DROP CONSTRAINT IF EXISTS failed_jobs_pkey;
+ALTER TABLE IF EXISTS ONLY public.daily_attendances DROP CONSTRAINT IF EXISTS daily_attendances_student_id_attendance_date_unique;
+ALTER TABLE IF EXISTS ONLY public.daily_attendances DROP CONSTRAINT IF EXISTS daily_attendances_pkey;
+ALTER TABLE IF EXISTS ONLY public.cash_transactions DROP CONSTRAINT IF EXISTS cash_transactions_transaction_code_unique;
+ALTER TABLE IF EXISTS ONLY public.cash_transactions DROP CONSTRAINT IF EXISTS cash_transactions_pkey;
+ALTER TABLE IF EXISTS ONLY public.cache DROP CONSTRAINT IF EXISTS cache_pkey;
+ALTER TABLE IF EXISTS ONLY public.cache_locks DROP CONSTRAINT IF EXISTS cache_locks_pkey;
+ALTER TABLE IF EXISTS ONLY public.attendances DROP CONSTRAINT IF EXISTS attendances_pkey;
+ALTER TABLE IF EXISTS public.users ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.students ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.student_quiz_attempts ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.spp_payments ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.quizzes ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.quiz_questions ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.projects ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.migrations ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.learning_materials ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.jobs ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.grades ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.failed_jobs ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.daily_attendances ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.cash_transactions ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.attendances ALTER COLUMN id DROP DEFAULT;
+DROP SEQUENCE IF EXISTS public.users_id_seq;
+DROP TABLE IF EXISTS public.users;
+DROP SEQUENCE IF EXISTS public.students_id_seq;
+DROP TABLE IF EXISTS public.students;
+DROP SEQUENCE IF EXISTS public.student_quiz_attempts_id_seq;
+DROP TABLE IF EXISTS public.student_quiz_attempts;
+DROP SEQUENCE IF EXISTS public.spp_payments_id_seq;
+DROP TABLE IF EXISTS public.spp_payments;
+DROP TABLE IF EXISTS public.sessions;
+DROP SEQUENCE IF EXISTS public.quizzes_id_seq;
+DROP TABLE IF EXISTS public.quizzes;
+DROP SEQUENCE IF EXISTS public.quiz_questions_id_seq;
+DROP TABLE IF EXISTS public.quiz_questions;
+DROP SEQUENCE IF EXISTS public.projects_id_seq;
+DROP TABLE IF EXISTS public.projects;
+DROP TABLE IF EXISTS public.password_reset_tokens;
+DROP SEQUENCE IF EXISTS public.migrations_id_seq;
+DROP TABLE IF EXISTS public.migrations;
+DROP SEQUENCE IF EXISTS public.learning_materials_id_seq;
+DROP TABLE IF EXISTS public.learning_materials;
+DROP SEQUENCE IF EXISTS public.jobs_id_seq;
+DROP TABLE IF EXISTS public.jobs;
+DROP TABLE IF EXISTS public.job_batches;
+DROP SEQUENCE IF EXISTS public.grades_id_seq;
+DROP TABLE IF EXISTS public.grades;
+DROP SEQUENCE IF EXISTS public.failed_jobs_id_seq;
+DROP TABLE IF EXISTS public.failed_jobs;
+DROP SEQUENCE IF EXISTS public.daily_attendances_id_seq;
+DROP TABLE IF EXISTS public.daily_attendances;
+DROP SEQUENCE IF EXISTS public.cash_transactions_id_seq;
+DROP TABLE IF EXISTS public.cash_transactions;
+DROP TABLE IF EXISTS public.cache_locks;
+DROP TABLE IF EXISTS public.cache;
+DROP SEQUENCE IF EXISTS public.attendances_id_seq;
+DROP TABLE IF EXISTS public.attendances;
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
@@ -76,6 +172,46 @@ CREATE TABLE public.cache_locks (
     owner character varying(255) NOT NULL,
     expiration bigint NOT NULL
 );
+
+
+--
+-- Name: cash_transactions; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.cash_transactions (
+    id bigint NOT NULL,
+    transaction_code character varying(50) NOT NULL,
+    type character varying(20) NOT NULL,
+    category character varying(100) NOT NULL,
+    amount bigint NOT NULL,
+    transaction_date date NOT NULL,
+    description text NOT NULL,
+    receipt_photo character varying(255),
+    pic_name character varying(150),
+    recorded_by character varying(150),
+    notes text,
+    created_at timestamp(0) without time zone,
+    updated_at timestamp(0) without time zone
+);
+
+
+--
+-- Name: cash_transactions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.cash_transactions_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: cash_transactions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.cash_transactions_id_seq OWNED BY public.cash_transactions.id;
 
 
 --
@@ -466,6 +602,46 @@ CREATE TABLE public.sessions (
 
 
 --
+-- Name: spp_payments; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.spp_payments (
+    id bigint NOT NULL,
+    student_id bigint NOT NULL,
+    invoice_number character varying(50) NOT NULL,
+    month smallint NOT NULL,
+    year smallint NOT NULL,
+    amount integer DEFAULT 15000 NOT NULL,
+    status character varying(20) DEFAULT 'Lunas'::character varying NOT NULL,
+    payment_date date,
+    payment_method character varying(30) DEFAULT 'Tunai'::character varying NOT NULL,
+    receiver_name character varying(100),
+    notes text,
+    created_at timestamp(0) without time zone,
+    updated_at timestamp(0) without time zone
+);
+
+
+--
+-- Name: spp_payments_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.spp_payments_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: spp_payments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.spp_payments_id_seq OWNED BY public.spp_payments.id;
+
+
+--
 -- Name: student_quiz_attempts; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -558,7 +734,8 @@ CREATE TABLE public.users (
     created_at timestamp(0) without time zone,
     updated_at timestamp(0) without time zone,
     role character varying(255) DEFAULT 'santri'::character varying NOT NULL,
-    student_id bigint
+    student_id bigint,
+    avatar character varying(255)
 );
 
 
@@ -586,6 +763,13 @@ ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
 --
 
 ALTER TABLE ONLY public.attendances ALTER COLUMN id SET DEFAULT nextval('public.attendances_id_seq'::regclass);
+
+
+--
+-- Name: cash_transactions id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.cash_transactions ALTER COLUMN id SET DEFAULT nextval('public.cash_transactions_id_seq'::regclass);
 
 
 --
@@ -649,6 +833,13 @@ ALTER TABLE ONLY public.quiz_questions ALTER COLUMN id SET DEFAULT nextval('publ
 --
 
 ALTER TABLE ONLY public.quizzes ALTER COLUMN id SET DEFAULT nextval('public.quizzes_id_seq'::regclass);
+
+
+--
+-- Name: spp_payments id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.spp_payments ALTER COLUMN id SET DEFAULT nextval('public.spp_payments_id_seq'::regclass);
 
 
 --
@@ -719,6 +910,15 @@ COPY public.cache (key, value, expiration) FROM stdin;
 --
 
 COPY public.cache_locks (key, owner, expiration) FROM stdin;
+\.
+
+
+--
+-- Data for Name: cash_transactions; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.cash_transactions (id, transaction_code, type, category, amount, transaction_date, description, receipt_photo, pic_name, recorded_by, notes, created_at, updated_at) FROM stdin;
+1	KAS-IN-202610-CF62	masuk	Saldo Awal Kas	300000	2026-10-22	Saldo Awal	\N	-	Ustadz Admin TPQ	\N	2026-10-22 16:16:33	2026-10-22 16:16:33
 \.
 
 
@@ -795,9 +995,9 @@ COPY public.jobs (id, queue, payload, attempts, reserved_at, available_at, creat
 COPY public.learning_materials (id, title, category, level, summary, content, media_type, file_path, external_url, badge_icon, color_theme, views_count, is_active, created_at, updated_at) FROM stdin;
 1	Mengenal 28 Huruf Hijaiyah & Cara Pengucapannya yang Benar	Tahsin/Tajwid	TPA	Belajar mengenal bentuk huruf hijaiyah mulai dari Alif sampai Ya serta tempat keluarnya bunyi huruf (makharijul huruf) secara ceria dan mudah diingat anak-anak.	Assalamu'alaikum adik-adik santri yang sholeh dan sholehah! ✨\n\nAl-Qur'an diturunkan dalam bahasa Arab yang mulia. Agar kita fasih membaca firman Allah SWT, langkah pertama yang paling utama adalah mengenal 28 huruf hijaiyah:\n\nا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي\n\nSetiap huruf memiliki tempat keluar bunyi yang disebut **Makharijul Huruf**, seperti:\n1. **Al-Jauf (Rongga Mulut & Tenggorokan):** Huruf mad (panjang) seperti Alif, Wawu, Ya.\n2. **Al-Halq (Tenggorokan):** Huruf hamzah (ء), ha (هـ), 'ain (ع), ha (ح), ghoin (غ), kho (خ).\n3. **Al-Lisan (Lidah):** Huruf qof (ق), kaf (ك), jim (ج), syin (ش), dan lainnya.\n4. **Asy-Syafatain (Dua Bibir):** Huruf ba (ب), mim (م), wawu (و), fa (ف).\n\nYuk hafalkan bersama Ustadz dan Ustadzah di kelas halaqah TPQ Mushalla Al-Muttaqin!	article	\N	https://www.youtube.com/watch?v=kYV3Vl6n0qI	bx-font-family	emerald	45	t	2026-10-22 03:36:20	2026-10-22 03:36:20
 2	Panduan Tajwid Cilik: Mengenal 4 Hukum Nun Mati & Tanwin	Tahsin/Tajwid	Tahsin	Memahami hukum bacaan Idzhar, Idgham, Iqlab, dan Ikhfa ketika bertemu huruf-huruf hijaiyah dengan contoh bacaan yang jelas dan merdu.	Tahukah adik-adik? Ilmu Tajwid adalah ilmu yang mempelajari tata cara membaca Al-Qur'an dengan benar, tartil, dan indah sebagaimana dicontohkan Rasulullah SAW.\n\nSalah satu hukum dasar terpenting adalah **Hukum Nun Sukun (نْ) atau Tanwin (ً ٍ ٌ)** yang terbagi menjadi 4 hukum:\n\n1. **Idzhar Halqi (Jelas & Terang):**\nBila Nun Mati/Tanwin bertemu 6 huruf tenggorokan: ء هـ ع ح غ خ. Dibaca jelas tanpa mendengung.\n\n2. **Idgham (Melebur/Memasukkan):**\nTerbagi dua: Idgham Bighunnah (dengung: ي ن م و) dan Idgham Bilaghunnah (tanpa dengung: ل ر).\n\n3. **Iqlab (Mengganti):**\nBila bertemu huruf Ba (ب), bunyi Nun/Tanwin berubah menjadi bunyi Mim samar (م) disertai dengung.\n\n4. **Ikhfa Haqiqi (Menyamarkan):**\nBila bertemu 15 huruf sisa (seperti ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك). Dibaca samar dengan dengung yang indah.\n\nMari kita latih bacaan ayat kita setiap hari!	article	\N	https://www.youtube.com/watch?v=kYV3Vl6n0qI	bx-microphone	sky	64	t	2026-10-22 03:36:20	2026-10-22 04:46:56
+5	Kisah Lahir nya Nabi Muhammad SAW	Kisah Islami	Semua	Penjelasan tentang Kisah Lahir Nabi Muhammad SAW	Nabi Muhammad SAW lahir pada hari Senin, 12 Rabiul Awal Tahun Gajah (bertepatan dengan tahun 570–571 Masehi) di Mekkah.\r\n\r\nRingkasan Kelahiran Nabi Muhammad SAW:\r\n\r\n• Waktu dan Tempat Lahir: Lahir pada hari Senin, 12 Rabiul Awal di rumah Abu Thalib, Mekkah Al-Mukarramah.\r\n• Tahun Gajah: Dinamakan Tahun Gajah karena pada tahun tersebut terjadi peristiwa gagalnya pasukan gajah pimpinan Raja Abrahah yang ingin menghancurkan Ka'bah, dihancurkan oleh burung Ababil.\r\n• Orang Tua:\r\n\t• Ayah: Abdullah bin Abdul Muthalib (meninggal dunia saat Nabi masih dalam kandungan ibunya yang berusia sekitar 2 bulan).\r\n\t• Ibu: Aminah binti Wahab.\r\n• Keluarga dan Suku: Berasal dari suku Quraisy, dari garis keturunan Bani Hasyim yang sangat dihormati di Mekkah.\r\n• Pengasuh Masa Kecil:\r\n\t• Setelah lahir, beliau dirawat oleh kakeknya, Abdul Muthalib.\r\n\t• Disusui oleh ibu susu Halimah Sa'diyah (serta Suwaibah).\r\n• Menjadi Yatim: Beliau lahir dalam keadaan yatim, kemudian ibunya (Sayyidah Aminah) wafat saat beliau berusia 6 tahun, lalu diasuh oleh kakeknya dan kemudian pamannya, Abu Thalib.	video_link	\N	https://www.youtube.com/watch?v=j5AwiRHX5BE&pp=ygUfa2lzYWggbmFiaSBtdWhhbW1hZCBzYXcgc2luZ2thdA%3D%3D	bxs-book-heart	emerald	4	t	2026-10-22 03:55:20	2026-10-22 15:48:36
 3	Adab Mulia Santri Sholeh: Sebelum & Sesudah Mengaji Al-Qur'an	Adab & Doa	Semua	Panduan akhlak santri: berwudhu sebelum menyentuh mushaf, membaca taawudz dan basmalah, serta doa pembuka belajar agar ilmu berkah.	Al-Qur'an adalah kalamullah (firman Allah) yang suci. Sebelum kita membukanya, ada adab-adab mulia yang harus kita jaga:\n\n1. **Berwudhu & Bersuci:** Memastikan badan, pakaian, dan tempat belajar bersih dari hadats dan najis.\n2. **Duduk yang Rapi & Sopan:** Menghadap kiblat dengan penuh takzim di hadapan ustadz/ustadzah.\n3. **Membaca Ta'awudz & Basmalah:** Memohon perlindungan Allah dari godaan setan yang terkutuk.\n4. **Menyimak dengan Khusyuk:** Tidak bercanda atau bersuara keras yang mengganggu teman lain.\n5. **Berdoa Sebelum Belajar:**\n\nرَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا\n*"Robbi zidnii 'ilman warzuqnii fahman"*\n(Ya Allah, tambahkanlah kepadaku ilmu dan berilah aku pemahaman yang baik).\n\nSemoga adik-adik menjadi anak yang sholeh, berbakti kepada orang tua, dan cinta Al-Qur'an!	article	\N	\N	bx-heart	rose	90	t	2026-10-22 03:36:20	2026-10-22 03:46:21
 4	Kisah Menakjubkan Nabi Yunus AS & Doa di Dalam Perut Ikan Paus	Kisah Islami	Semua	Belajar kesabaran, taubat, dan mukjizat pertolongan Allah SWT ketika Nabi Yunus AS diselamatkan dari kegelapan samudra dan perut ikan nun.	Nabi Yunus AS diutus oleh Allah SWT kepada kaum Ninawa untuk mengajak mereka menyembah Allah semata.\n\nNamun kaumnya keras kepala, hingga Nabi Yunus AS berlayar menaiki kapal. Di tengah laut, terjadi badai dahsyat. Atas kehendak Allah, Nabi Yunus AS melompat ke laut dan seketika ditelan oleh ikan paus besar (ikan Nun).\n\nDi dalam kegelapan perut ikan, kegelapan malam, dan kegelapan lautan, Nabi Yunus AS tidak putus asa. Beliau terus bertasbih dan berdoa kepada Allah:\n\nلَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ\n*"Laa ilaaha illaa anta subhaanaka innii kuntu minadh-dhoolimiin"*\n(Tidak ada Tuhan selain Engkau. Maha Suci Engkau, sungguh aku termasuk orang-orang yang zalim).\n\nAllah mendengar doa tulus beliau! Ikan paus tersebut memuntahkan Nabi Yunus AS ke tepi pantai dengan selamat. Kisah ini mengajarkan kita untuk selalu berdzikir dan memohon pertolongan kepada Allah saat menghadapi kesulitan.	article	\N	\N	bxs-compass	gold	113	t	2026-10-22 03:36:20	2026-10-22 03:44:49
-5	Kisah Lahir nya Nabi Muhammad SAW	Kisah Islami	Semua	Penjelasan tentang Kisah Lahir Nabi Muhammad SAW	Nabi Muhammad SAW lahir pada hari Senin, 12 Rabiul Awal Tahun Gajah (bertepatan dengan tahun 570–571 Masehi) di Mekkah.\r\n\r\nRingkasan Kelahiran Nabi Muhammad SAW:\r\n\r\n• Waktu dan Tempat Lahir: Lahir pada hari Senin, 12 Rabiul Awal di rumah Abu Thalib, Mekkah Al-Mukarramah.\r\n• Tahun Gajah: Dinamakan Tahun Gajah karena pada tahun tersebut terjadi peristiwa gagalnya pasukan gajah pimpinan Raja Abrahah yang ingin menghancurkan Ka'bah, dihancurkan oleh burung Ababil.\r\n• Orang Tua:\r\n\t• Ayah: Abdullah bin Abdul Muthalib (meninggal dunia saat Nabi masih dalam kandungan ibunya yang berusia sekitar 2 bulan).\r\n\t• Ibu: Aminah binti Wahab.\r\n• Keluarga dan Suku: Berasal dari suku Quraisy, dari garis keturunan Bani Hasyim yang sangat dihormati di Mekkah.\r\n• Pengasuh Masa Kecil:\r\n\t• Setelah lahir, beliau dirawat oleh kakeknya, Abdul Muthalib.\r\n\t• Disusui oleh ibu susu Halimah Sa'diyah (serta Suwaibah).\r\n• Menjadi Yatim: Beliau lahir dalam keadaan yatim, kemudian ibunya (Sayyidah Aminah) wafat saat beliau berusia 6 tahun, lalu diasuh oleh kakeknya dan kemudian pamannya, Abu Thalib.	video_link	\N	https://www.youtube.com/watch?v=j5AwiRHX5BE&pp=ygUfa2lzYWggbmFiaSBtdWhhbW1hZCBzYXcgc2luZ2thdA%3D%3D	bxs-book-heart	emerald	3	t	2026-10-22 03:55:20	2026-10-22 04:00:03
 \.
 
 
@@ -818,6 +1018,9 @@ COPY public.migrations (id, migration, batch) FROM stdin;
 10	2026_10_22_000003_add_tpa_subjects_to_grades_table	5
 11	2026_10_22_000004_add_publication_and_behavior_to_grades_table	6
 12	2026_10_22_050053_create_daily_attendances_table	7
+13	2026_10_22_145615_create_spp_payments_table	8
+14	2026_10_22_153255_create_cash_transactions_table	9
+15	2026_10_22_162500_add_avatar_to_users_table	10
 \.
 
 
@@ -883,6 +1086,17 @@ COPY public.sessions (id, user_id, ip_address, user_agent, payload, last_activit
 
 
 --
+-- Data for Name: spp_payments; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.spp_payments (id, student_id, invoice_number, month, year, amount, status, payment_date, payment_method, receiver_name, notes, created_at, updated_at) FROM stdin;
+1	5	SPP-202610-0005-A0D0	10	2026	15000	Lunas	2026-10-22	Tunai	Admin TPQ	Pembayaran SPP tunai awal percontohan	2026-10-22 15:04:03	2026-10-22 15:04:03
+2	9	SPP-202610-0009-98A4	10	2026	15000	Lunas	2026-10-22	Tunai	Ustadz Admin TPQ	\N	2026-10-22 15:12:32	2026-10-22 15:12:32
+3	10	SPP-202610-0010-958C	10	2026	15000	Lunas	2026-10-22	Tunai	Ustadz Admin TPQ	\N	2026-10-22 16:17:17	2026-10-22 16:17:17
+\.
+
+
+--
 -- Data for Name: student_quiz_attempts; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -924,13 +1138,13 @@ COPY public.students (id, nis, name, gender, birthdate, join_date, level, class,
 -- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.users (id, name, email, email_verified_at, password, remember_token, created_at, updated_at, role, student_id) FROM stdin;
-2	Ustadz Baru	ustadz.1792574838@tpq-bks.sch.id	\N	$2y$12$/c7pw0Edrs5FrNmJoCZjyODnikEXrPxVvowELN/.afUWyW12m9O1G	\N	2026-10-21 09:27:19	2026-10-21 09:27:19	santri	\N
-4	Fathurrahman Al-Ayyubi	santribaru1792576034@tpq-bks.sch.id	\N	$2y$12$Ecl0WdXIHESCtaa9.c8ElOk0ezlZgWzj8ylOnlfOKCIXEaLmRVum6	\N	2026-10-21 09:47:14	2026-10-21 09:47:14	santri	21
-5	Fathurrahman Al-Ayyubi	santribaru1792576067@tpq-bks.sch.id	\N	$2y$12$1JMAI0bR5OjqX4OHmyTx7ewFN5zAm/2dnofsZ4RZQce6BarLpJxpG	\N	2026-10-21 09:47:47	2026-10-21 09:47:47	santri	22
-6	Nofaldi Nanda	naldo2@gmail.com	\N	$2y$12$QAfzJy4Zho99FPJlgLcdT.mKFYUeGRbu4k8wvlNsmBZk8sfquF37i	\N	2026-10-22 02:03:09	2026-10-22 02:03:09	santri	23
-3	Muhammad Rizky	santri@tpq-bks.sch.id	\N	$2y$12$PwuZbzWL7O5U4lwatizDMOsHyFDbiI9meiERbJkxQsPj5CxTMRL2e	\N	2026-10-21 09:34:02	2026-10-22 04:10:40	santri	5
-1	Ustadz Admin TPQ	admin@tpq-bks.sch.id	\N	$2y$12$IiYEIfvuDenglCk2WB/ROeurJcuLZVfhV7FvkS4mz2IA9KojcbwgO	\N	2026-10-21 09:14:03	2026-10-22 05:31:16	admin	\N
+COPY public.users (id, name, email, email_verified_at, password, remember_token, created_at, updated_at, role, student_id, avatar) FROM stdin;
+2	Ustadz Baru	ustadz.1792574838@tpq-bks.sch.id	\N	$2y$12$/c7pw0Edrs5FrNmJoCZjyODnikEXrPxVvowELN/.afUWyW12m9O1G	\N	2026-10-21 09:27:19	2026-10-21 09:27:19	santri	\N	\N
+4	Fathurrahman Al-Ayyubi	santribaru1792576034@tpq-bks.sch.id	\N	$2y$12$Ecl0WdXIHESCtaa9.c8ElOk0ezlZgWzj8ylOnlfOKCIXEaLmRVum6	\N	2026-10-21 09:47:14	2026-10-21 09:47:14	santri	21	\N
+5	Fathurrahman Al-Ayyubi	santribaru1792576067@tpq-bks.sch.id	\N	$2y$12$1JMAI0bR5OjqX4OHmyTx7ewFN5zAm/2dnofsZ4RZQce6BarLpJxpG	\N	2026-10-21 09:47:47	2026-10-21 09:47:47	santri	22	\N
+6	Nofaldi Nanda	naldo2@gmail.com	\N	$2y$12$QAfzJy4Zho99FPJlgLcdT.mKFYUeGRbu4k8wvlNsmBZk8sfquF37i	\N	2026-10-22 02:03:09	2026-10-22 02:03:09	santri	23	\N
+3	Muhammad Rizky	santri@tpq-bks.sch.id	\N	$2y$12$PwuZbzWL7O5U4lwatizDMOsHyFDbiI9meiERbJkxQsPj5CxTMRL2e	\N	2026-10-21 09:34:02	2026-10-22 04:10:40	santri	5	\N
+1	Trio Naldo	admin@tpq-bks.sch.id	\N	$2y$12$yC.Xx1IvmleNBQX.CBcWxufrtDiiJ5J6nNQs2HI0S5zBWfGdFe1kC	\N	2026-10-21 09:14:03	2026-10-22 16:32:09	admin	\N	\N
 \.
 
 
@@ -939,6 +1153,13 @@ COPY public.users (id, name, email, email_verified_at, password, remember_token,
 --
 
 SELECT pg_catalog.setval('public.attendances_id_seq', 31, true);
+
+
+--
+-- Name: cash_transactions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.cash_transactions_id_seq', 1, true);
 
 
 --
@@ -980,7 +1201,7 @@ SELECT pg_catalog.setval('public.learning_materials_id_seq', 5, true);
 -- Name: migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.migrations_id_seq', 12, true);
+SELECT pg_catalog.setval('public.migrations_id_seq', 15, true);
 
 
 --
@@ -1002,6 +1223,13 @@ SELECT pg_catalog.setval('public.quiz_questions_id_seq', 16, true);
 --
 
 SELECT pg_catalog.setval('public.quizzes_id_seq', 5, true);
+
+
+--
+-- Name: spp_payments_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.spp_payments_id_seq', 3, true);
 
 
 --
@@ -1047,6 +1275,22 @@ ALTER TABLE ONLY public.cache_locks
 
 ALTER TABLE ONLY public.cache
     ADD CONSTRAINT cache_pkey PRIMARY KEY (key);
+
+
+--
+-- Name: cash_transactions cash_transactions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.cash_transactions
+    ADD CONSTRAINT cash_transactions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: cash_transactions cash_transactions_transaction_code_unique; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.cash_transactions
+    ADD CONSTRAINT cash_transactions_transaction_code_unique UNIQUE (transaction_code);
 
 
 --
@@ -1162,6 +1406,30 @@ ALTER TABLE ONLY public.sessions
 
 
 --
+-- Name: spp_payments spp_payments_invoice_number_unique; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.spp_payments
+    ADD CONSTRAINT spp_payments_invoice_number_unique UNIQUE (invoice_number);
+
+
+--
+-- Name: spp_payments spp_payments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.spp_payments
+    ADD CONSTRAINT spp_payments_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: spp_payments spp_payments_student_id_month_year_unique; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.spp_payments
+    ADD CONSTRAINT spp_payments_student_id_month_year_unique UNIQUE (student_id, month, year);
+
+
+--
 -- Name: student_quiz_attempts student_quiz_attempts_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1216,6 +1484,20 @@ CREATE INDEX cache_locks_expiration_index ON public.cache_locks USING btree (exp
 
 
 --
+-- Name: cash_transactions_transaction_date_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX cash_transactions_transaction_date_index ON public.cash_transactions USING btree (transaction_date);
+
+
+--
+-- Name: cash_transactions_type_transaction_date_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX cash_transactions_type_transaction_date_index ON public.cash_transactions USING btree (type, transaction_date);
+
+
+--
 -- Name: daily_attendances_attendance_date_status_index; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1248,6 +1530,13 @@ CREATE INDEX sessions_last_activity_index ON public.sessions USING btree (last_a
 --
 
 CREATE INDEX sessions_user_id_index ON public.sessions USING btree (user_id);
+
+
+--
+-- Name: spp_payments_year_month_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX spp_payments_year_month_index ON public.spp_payments USING btree (year, month);
 
 
 --
@@ -1288,6 +1577,14 @@ ALTER TABLE ONLY public.quiz_questions
 
 ALTER TABLE ONLY public.quizzes
     ADD CONSTRAINT quizzes_learning_material_id_foreign FOREIGN KEY (learning_material_id) REFERENCES public.learning_materials(id) ON DELETE CASCADE;
+
+
+--
+-- Name: spp_payments spp_payments_student_id_foreign; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.spp_payments
+    ADD CONSTRAINT spp_payments_student_id_foreign FOREIGN KEY (student_id) REFERENCES public.students(id) ON DELETE CASCADE;
 
 
 --
