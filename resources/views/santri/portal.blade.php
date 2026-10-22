@@ -7,7 +7,8 @@
     <title>Portal Santri • {{ $student->name ?? Auth::user()->name }} • TPQ Mushalla Al-Muttaqin</title>
 
     <!-- Favicon -->
-    <link rel="icon" href="{{ asset('assets/images/favicon-32x32.png') }}" type="image/png"/>
+    <link rel="icon" href="{{ asset('assets/images/logobkstpq.jpg') }}" type="image/jpeg"/>
+    <link rel="apple-touch-icon" href="{{ asset('assets/images/logobkstpq.jpg') }}"/>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
