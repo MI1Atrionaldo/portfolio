@@ -229,7 +229,7 @@
                         <td>
                             <div class="d-flex align-items-center gap-3">
                                 @if($student->photo)
-                                    <img src="{{ asset('storage/' . $student->photo) }}" alt="{{ $student->name }}" class="student-avatar object-fit-cover shadow-sm">
+                                    <img src="{{ asset('storage/' . $student->photo) }}" alt="{{ $student->name }}" class="student-avatar object-fit-cover shadow-sm" style="width:40px;height:40px;border-radius:12px;">
                                 @else
                                     <div class="student-avatar" style="background: {{ $avatarGradient }};">
                                         {{ $initials }}
