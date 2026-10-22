@@ -10,6 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class AuthController extends Controller
 {
@@ -88,6 +89,7 @@ class AuthController extends Controller
             'phone' => ['nullable', 'string', 'max:25'],
             'guardian_name' => ['nullable', 'string', 'max:255'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
+            'photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ], [
             'name.required' => 'Nama lengkap santri wajib diisi.',
             'email.required' => 'Alamat email wajib diisi.',
@@ -97,7 +99,15 @@ class AuthController extends Controller
             'password.required' => 'Kata sandi wajib diisi.',
             'password.min' => 'Kata sandi minimal 6 karakter.',
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
+            'photo.image' => 'File foto harus berupa gambar.',
+            'photo.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+            'photo.max' => 'Ukuran foto maksimal 2MB.',
         ]);
+
+        $photoPath = null;
+        if ($request->hasFile('photo')) {
+            $photoPath = $request->file('photo')->store('students', 'public');
+        }
 
         // Generate next NIS format: TPQ-YYYY-XXX
         $nextId = (Student::max('id') ?? 0) + 1;
@@ -114,6 +124,7 @@ class AuthController extends Controller
             'phone' => $data['phone'] ?? null,
             'guardian_name' => !empty($data['guardian_name']) ? trim($data['guardian_name']) : 'Wali dari ' . trim($data['name']),
             'status' => 'Aktif',
+            'photo' => $photoPath,
         ]);
 
         // 2. Initialize initial grade & attendance report

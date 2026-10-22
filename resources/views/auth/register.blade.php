@@ -79,7 +79,7 @@
             @endif
 
             <!-- Registration Form -->
-            <form action="{{ route('register.post') }}" method="POST">
+            <form action="{{ route('register.post') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 
                 <!-- Nama Lengkap Santri -->
@@ -148,6 +148,25 @@
                             <input type="text" id="regGuardian" name="guardian_name" class="form-control tpq-form-control @error('guardian_name') is-invalid @enderror" placeholder="Nama Orang Tua" value="{{ old('guardian_name') }}">
                         </div>
                     </div>
+                </div>
+
+                <!-- Foto Profil Santri (Opsional) -->
+                <div class="mb-3">
+                    <label class="tpq-form-label" for="regPhoto">
+                        Foto Profil Santri <span class="badge bg-secondary-subtle text-light ms-1" style="font-size:0.7rem;">Opsional</span>
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark border-secondary-subtle text-secondary" style="border-color:var(--tpq-border)!important;">
+                            <i class='bx bx-camera'></i>
+                        </span>
+                        <input type="file" id="regPhoto" name="photo" class="form-control tpq-form-control @error('photo') is-invalid @enderror" accept="image/png,image/jpeg,image/jpg,image/webp">
+                    </div>
+                    <small class="text-secondary d-block mt-1" style="font-size:0.75rem;">
+                        <i class='bx bx-info-circle me-1'></i>Format: JPG, JPEG, PNG, WEBP (maks. 2MB). Foto bisa di-upload saat pendaftaran atau nanti di-update oleh admin.
+                    </small>
+                    @error('photo')
+                        <div class="invalid-feedback d-block">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <!-- Password -->

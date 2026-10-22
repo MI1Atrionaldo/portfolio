@@ -228,9 +228,13 @@
                     <tr>
                         <td>
                             <div class="d-flex align-items-center gap-3">
-                                <div class="student-avatar" style="background: {{ $avatarGradient }};">
-                                    {{ $initials }}
-                                </div>
+                                @if($student->photo)
+                                    <img src="{{ asset('storage/' . $student->photo) }}" alt="{{ $student->name }}" class="student-avatar object-fit-cover shadow-sm">
+                                @else
+                                    <div class="student-avatar" style="background: {{ $avatarGradient }};">
+                                        {{ $initials }}
+                                    </div>
+                                @endif
                                 <div>
                                     <span class="fw-bold text-white d-block">{{ $student->name }}</span>
                                     <small class="text-secondary">{{ $student->gender }}</small>

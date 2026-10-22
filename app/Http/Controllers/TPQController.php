@@ -6,6 +6,7 @@ use App\Models\Attendance;
 use App\Models\Grade;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class TPQController extends Controller
 {
@@ -60,11 +61,11 @@ class TPQController extends Controller
         if ($search = $request->input('search')) {
             $search = trim($search);
             $query->where(function ($q) use ($search) {
-                $q->where('name', 'ilike', "%{$search}%")
-                  ->orWhere('nis', 'ilike', "%{$search}%")
-                  ->orWhere('guardian_name', 'ilike', "%{$search}%")
-                  ->orWhere('phone', 'ilike', "%{$search}%")
-                  ->orWhere('class', 'ilike', "%{$search}%");
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('nis', 'like', "%{$search}%")
+                  ->orWhere('guardian_name', 'like', "%{$search}%")
+                  ->orWhere('phone', 'like', "%{$search}%")
+                  ->orWhere('class', 'like', "%{$search}%");
             });
         }
 
@@ -96,6 +97,10 @@ class TPQController extends Controller
     public function store(Request $request)
     {
         $data = $this->validateStudent($request);
+
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $request->file('photo')->store('students', 'public');
+        }
 
         $student = Student::create($data);
 
@@ -142,13 +147,49 @@ class TPQController extends Controller
     {
         $data = $this->validateStudent($request, $student->id);
 
+        if ($request->hasFile('photo')) {
+            // Remove old photo if exists
+            if ($student->photo && Storage::disk('public')->exists($student->photo)) {
+                Storage::disk('public')->delete($student->photo);
+            }
+            $data['photo'] = $request->file('photo')->store('students', 'public');
+        }
+
         $student->update($data);
 
         return redirect()->route('tpq.students')->with('success', 'Data siswa berhasil diperbarui.');
     }
 
+    /**
+     * Admin: Update or upload student profile photo directly.
+     */
+    public function updatePhoto(Request $request, Student $student)
+    {
+        $request->validate([
+            'photo' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+        ], [
+            'photo.required' => 'Pilih file foto terlebih dahulu.',
+            'photo.image' => 'File harus berupa gambar.',
+            'photo.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+            'photo.max' => 'Ukuran foto maksimal 2MB.',
+        ]);
+
+        if ($student->photo && Storage::disk('public')->exists($student->photo)) {
+            Storage::disk('public')->delete($student->photo);
+        }
+
+        $photoPath = $request->file('photo')->store('students', 'public');
+        $student->update(['photo' => $photoPath]);
+
+        return back()->with('success', 'Foto profil santri ' . $student->name . ' berhasil diperbarui.');
+    }
+
     public function destroy(Student $student)
     {
+        if ($student->photo && Storage::disk('public')->exists($student->photo)) {
+            Storage::disk('public')->delete($student->photo);
+        }
+
         $student->delete();
 
         return redirect()->route('tpq.students')->with('success', 'Data siswa berhasil dihapus.');
@@ -229,6 +270,11 @@ class TPQController extends Controller
             'phone' => ['nullable', 'string', 'max:20'],
             'address' => ['nullable', 'string', 'max:1000'],
             'status' => ['required', 'string', 'max:30'],
+            'photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+        ], [
+            'photo.image' => 'File harus berupa gambar.',
+            'photo.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
+            'photo.max' => 'Ukuran foto maksimal 2MB.',
         ]);
     }
 }

@@ -63,7 +63,7 @@
                 <span class="text-danger small">* Wajib diisi</span>
             </div>
             <div class="tpq-card-body p-4">
-                <form action="{{ route('tpq.students.store') }}" method="POST" class="row g-3">
+                <form action="{{ route('tpq.students.store') }}" method="POST" enctype="multipart/form-data" class="row g-3">
                     @csrf
                     
                     <!-- NIS -->
@@ -152,6 +152,18 @@
                     <div class="col-md-6">
                         <label class="tpq-form-label">Nomor HP / WhatsApp Wali</label>
                         <input type="text" name="phone" class="form-control tpq-form-control" value="{{ old('phone') }}" placeholder="Contoh: 081234567890">
+                    </div>
+
+                    <!-- Upload Foto Profil Santri -->
+                    <div class="col-12">
+                        <label class="tpq-form-label">Foto Profil Santri <span class="badge bg-secondary-subtle text-light ms-1" style="font-size:0.7rem;">Opsional</span></label>
+                        <input type="file" name="photo" class="form-control tpq-form-control @error('photo') is-invalid @enderror" accept="image/png,image/jpeg,image/jpg,image/webp">
+                        <small class="text-secondary d-block mt-1" style="font-size:0.75rem;">
+                            <i class='bx bx-info-circle me-1'></i>Format: JPG, JPEG, PNG, WEBP (maks. 2MB). Foto akan ditampilkan di rapor portal santri & data master TPQ.
+                        </small>
+                        @error('photo')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     <!-- Alamat Lengkap -->

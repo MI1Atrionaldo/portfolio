@@ -38,8 +38,9 @@ Route::prefix('tpq')->middleware(['auth', 'admin'])->group(function () {
     Route::delete('/students/{student}', [TPQController::class, 'destroy'])->name('tpq.students.destroy');
     Route::get('/students/{student}', [TPQController::class, 'show'])->name('tpq.students.show');
 
-    // Admin updates for student grades, attendance, and program
+    // Admin updates for student grades, attendance, program, and profile photo
     Route::post('/students/{student}/grade', [TPQController::class, 'updateGrade'])->name('tpq.students.grade');
     Route::post('/students/{student}/attendance', [TPQController::class, 'updateAttendance'])->name('tpq.students.attendance');
     Route::post('/students/{student}/program', [TPQController::class, 'updateProgram'])->name('tpq.students.program');
+    Route::post('/students/{student}/photo', [TPQController::class, 'updatePhoto'])->name('tpq.students.photo');
 });

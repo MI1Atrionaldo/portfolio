@@ -30,9 +30,13 @@
                         ? 'linear-gradient(135deg, #f59e0b, #d97706)' 
                         : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' : 'linear-gradient(135deg, #10b981, #059669)');
                 @endphp
-                <div class="student-avatar mx-auto mb-3 shadow" style="width:72px;height:72px;font-size:1.6rem;background:{{ $avatarGradient }};border-radius:20px;">
-                    {{ $initials }}
-                </div>
+                @if($student->photo)
+                    <img src="{{ asset('storage/' . $student->photo) }}" alt="{{ $student->name }}" class="student-avatar mx-auto mb-3 shadow object-fit-cover" style="width:72px;height:72px;border-radius:20px;border:2px solid var(--tpq-emerald);">
+                @else
+                    <div class="student-avatar mx-auto mb-3 shadow" style="width:72px;height:72px;font-size:1.6rem;background:{{ $avatarGradient }};border-radius:20px;">
+                        {{ $initials }}
+                    </div>
+                @endif
                 <h5 class="text-white fw-bold mb-1">{{ $student->name }}</h5>
                 <p class="text-secondary small font-monospace mb-3">NIS: {{ $student->nis }}</p>
 
@@ -78,7 +82,7 @@
                 <span class="text-secondary small">ID: #{{ $student->id }}</span>
             </div>
             <div class="tpq-card-body p-4">
-                <form action="{{ route('tpq.students.update', $student) }}" method="POST" class="row g-3">
+                <form action="{{ route('tpq.students.update', $student) }}" method="POST" enctype="multipart/form-data" class="row g-3">
                     @csrf
                     @method('PUT')
                     
@@ -166,6 +170,24 @@
                     <div class="col-md-6">
                         <label class="tpq-form-label">Nomor HP / WhatsApp Wali</label>
                         <input type="text" name="phone" class="form-control tpq-form-control" value="{{ old('phone', $student->phone) }}">
+                    </div>
+
+                    <!-- Upload / Ganti Foto Profil Santri -->
+                    <div class="col-12">
+                        <label class="tpq-form-label">Ganti Foto Profil Santri <span class="badge bg-secondary-subtle text-light ms-1" style="font-size:0.7rem;">Opsional</span></label>
+                        @if($student->photo)
+                            <div class="d-flex align-items-center gap-3 mb-2 p-2 rounded-3" style="background:rgba(255,255,255,0.02);border:1px solid var(--tpq-border);">
+                                <img src="{{ asset('storage/' . $student->photo) }}" alt="{{ $student->name }}" class="rounded-circle object-fit-cover" style="width:45px;height:45px;border:2px solid var(--tpq-emerald);">
+                                <small class="text-secondary">Foto profil saat ini sudah tersimpan. Unggah file baru di bawah ini jika ingin menggantinya.</small>
+                            </div>
+                        @endif
+                        <input type="file" name="photo" class="form-control tpq-form-control @error('photo') is-invalid @enderror" accept="image/png,image/jpeg,image/jpg,image/webp">
+                        <small class="text-secondary d-block mt-1" style="font-size:0.75rem;">
+                            <i class='bx bx-info-circle me-1'></i>Format: JPG, JPEG, PNG, WEBP (maks. 2MB). Kosongkan jika tidak ingin mengubah foto.
+                        </small>
+                        @error('photo')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     <!-- Alamat Lengkap -->

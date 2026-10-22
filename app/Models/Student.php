@@ -21,12 +21,21 @@ class Student extends Model
         'phone',
         'address',
         'status',
+        'photo',
     ];
 
     protected $casts = [
         'birthdate' => 'date',
         'join_date' => 'date',
     ];
+
+    /**
+     * Get the student's photo URL or null.
+     */
+    public function getPhotoUrlAttribute(): ?string
+    {
+        return $this->photo ? asset('storage/' . $this->photo) : null;
+    }
 
     public function user()
     {
