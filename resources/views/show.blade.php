@@ -66,7 +66,8 @@
                 <div class="tpq-card p-4 p-md-5">
                     <h5 class="text-white fw-bold mb-3"><i class='bx bx-layer text-warning me-2'></i>Program yang Tersedia</h5>
                     <div class="d-flex flex-wrap gap-2 mb-4">
-                        <span class="badge-program-tpa py-2 px-3 fs-6">TPA / Iqro'</span>
+                        <span class="badge-program-tpa py-2 px-3 fs-6">Khusus Iqro'</span>
+                        <span class="badge-program-quran py-2 px-3 fs-6">Khusus Al-Qur'an</span>
                         <span class="badge-program-tahsin py-2 px-3 fs-6">Tahsin Tartil</span>
                         <span class="badge-program-tahfidz py-2 px-3 fs-6">Tahfidz Santri</span>
                     </div>

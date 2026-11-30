@@ -25,8 +25,12 @@ class SppController extends Controller
         // Query active students
         $studentQuery = Student::where('status', 'Aktif');
 
-        if ($selectedLevel && in_array($selectedLevel, ['TPA', 'Tahsin', 'Tahfidz'])) {
-            $studentQuery->where('level', $selectedLevel);
+        if ($selectedLevel && in_array($selectedLevel, ['TPA', 'Quran', 'Al-Qur\'an', 'Tahsin', 'Tahfidz'])) {
+            if ($selectedLevel === 'Quran' || $selectedLevel === "Al-Qur'an") {
+                $studentQuery->whereIn('level', ['Quran', "Al-Qur'an"]);
+            } else {
+                $studentQuery->where('level', $selectedLevel);
+            }
         }
 
         if ($search !== '') {
@@ -201,12 +205,31 @@ class SppController extends Controller
      */
     public function destroy(SppPayment $payment)
     {
-        $studentName = $payment->student->name ?? 'Santri';
-        $period = $payment->period_label;
+        try {
+            $studentName = $payment->student->name ?? 'Santri';
+            $period = $payment->period_label;
 
-        $payment->delete();
+            $payment->delete();
 
-        return redirect()->back()->with('success', "Pembayaran SPP {$period} untuk santri {$studentName} telah dibatalkan.");
+            return redirect()->back()->with('success', "Pembayaran SPP {$period} untuk santri {$studentName} telah dibatalkan.");
+        } catch (\Throwable $e) {
+            return redirect()->back()->withErrors(['Gagal membatalkan pembayaran SPP: ' . $e->getMessage()]);
+        }
+    }
+
+    /**
+     * Fallback jika request DELETE dikirim ke /tpq/spp dengan form payload payment_id.
+     */
+    public function destroyFallback(Request $request)
+    {
+        $paymentId = $request->input('payment_id');
+        if ($paymentId) {
+            $payment = SppPayment::find($paymentId);
+            if ($payment) {
+                return $this->destroy($payment);
+            }
+        }
+        return redirect()->route('tpq.spp.index')->withErrors(['Pilih data pembayaran SPP yang ingin dibatalkan terlebih dahulu.']);
     }
 
     /**
@@ -232,8 +255,12 @@ class SppController extends Controller
         $selectedLevel = $request->input('level');
 
         $studentQuery = Student::where('status', 'Aktif');
-        if ($selectedLevel && in_array($selectedLevel, ['TPA', 'Tahsin', 'Tahfidz'])) {
-            $studentQuery->where('level', $selectedLevel);
+        if ($selectedLevel && in_array($selectedLevel, ['TPA', 'Quran', 'Al-Qur\'an', 'Tahsin', 'Tahfidz'])) {
+            if ($selectedLevel === 'Quran' || $selectedLevel === "Al-Qur'an") {
+                $studentQuery->whereIn('level', ['Quran', "Al-Qur'an"]);
+            } else {
+                $studentQuery->where('level', $selectedLevel);
+            }
         }
 
         $students = $studentQuery->orderBy('name')->get();

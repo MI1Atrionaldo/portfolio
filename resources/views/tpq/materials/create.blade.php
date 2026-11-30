@@ -81,8 +81,9 @@
                     <div class="col-md-6">
                         <label class="tpq-form-label" for="matLevel">Sasaran Program Santri <span class="text-danger">*</span></label>
                         <select name="level" id="matLevel" class="form-select tpq-form-select @error('level') is-invalid @enderror" required>
-                            <option value="Semua" {{ old('level', 'Semua') === 'Semua' ? 'selected' : '' }}>Semua Program (TPA, Tahsin, Tahfidz)</option>
-                            <option value="TPA" {{ old('level') === 'TPA' ? 'selected' : '' }}>Khusus TPA / Iqro' Dasar</option>
+                            <option value="Semua" {{ old('level', 'Semua') === 'Semua' ? 'selected' : '' }}>Semua Program (Iqro', Al-Qur'an, Tahsin, Tahfidz)</option>
+                            <option value="TPA" {{ old('level') === 'TPA' ? 'selected' : '' }}>Khusus Iqro'</option>
+                            <option value="Quran" {{ in_array(old('level'), ['Quran', "Al-Qur'an"]) ? 'selected' : '' }}>Khusus Al-Qur'an</option>
                             <option value="Tahsin" {{ old('level') === 'Tahsin' ? 'selected' : '' }}>Khusus Tahsin & Tartil</option>
                             <option value="Tahfidz" {{ old('level') === 'Tahfidz' ? 'selected' : '' }}>Khusus Tahfidz Qur'an</option>
                         </select>

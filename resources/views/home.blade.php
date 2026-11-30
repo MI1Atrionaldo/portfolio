@@ -357,9 +357,11 @@
                     $initials = strtoupper(substr($student->name, 0, 2));
                     $isTahfidz = $student->level === 'Tahfidz';
                     $isTahsin = $student->level === 'Tahsin';
+                    $isQuran = in_array($student->level, ['Quran', "Al-Qur'an"]);
                     $avatarGradient = $isTahfidz 
                         ? 'linear-gradient(135deg, #f59e0b, #d97706)' 
-                        : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' : 'linear-gradient(135deg, #10b981, #059669)');
+                        : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' 
+                        : ($isQuran ? 'linear-gradient(135deg, #a855f7, #7c3aed)' : 'linear-gradient(135deg, #10b981, #059669)'));
                 @endphp
                 <div class="col-12 col-sm-6 col-lg-3">
                     <div class="tpq-card p-3 h-100">
@@ -382,8 +384,10 @@
                                 <span class="badge-program-tahfidz" style="font-size:0.7rem;padding:0.2rem 0.5rem;">Tahfidz</span>
                             @elseif($student->level === 'Tahsin')
                                 <span class="badge-program-tahsin" style="font-size:0.7rem;padding:0.2rem 0.5rem;">Tahsin</span>
+                            @elseif(in_array($student->level, ['Quran', "Al-Qur'an"]))
+                                <span class="badge-program-quran" style="font-size:0.7rem;padding:0.2rem 0.5rem;">Al-Qur'an</span>
                             @else
-                                <span class="badge-program-tpa" style="font-size:0.7rem;padding:0.2rem 0.5rem;">TPA</span>
+                                <span class="badge-program-tpa" style="font-size:0.7rem;padding:0.2rem 0.5rem;">Iqro'</span>
                             @endif
                         </div>
                     </div>
@@ -396,6 +400,63 @@
         </div>
     </div>
 </section>
+
+<!-- Kabar, Cerita Sejarah & Dokumentasi Terkini TPQ Section -->
+@if(isset($recentArticles) && $recentArticles->count() > 0)
+<section class="py-5 position-relative overflow-hidden">
+    <div class="container py-lg-3">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5">
+            <div>
+                <span class="brand-badge mb-2 d-inline-block">Kilas Balik & Dokumentasi</span>
+                <h2 class="text-white fw-bold display-6 mb-2">Kabar, Cerita & Sejarah TPQ</h2>
+                <p class="text-secondary small mb-0">Catatan sejarah berdirinya mushalla, dokumentasi kegiatan santri, dan kisah inspiratif seputar pembinaan Al-Qur'an.</p>
+            </div>
+            <a href="{{ route('articles.index') }}" class="btn btn-tpq-primary d-inline-flex align-items-center gap-2">
+                <span>Lihat Seluruh Cerita</span> <i class='bx bx-right-arrow-alt'></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @foreach($recentArticles as $article)
+                <div class="col-12 col-md-4">
+                    <article class="article-card h-100">
+                        <div class="article-cover-wrapper">
+                            <img src="{{ $article->cover_image_url }}" alt="{{ $article->title }}" class="article-cover-img" loading="lazy">
+                            <div class="position-absolute top-0 start-0 m-3">
+                                <span class="{{ $article->category_badge_class }}">
+                                    {{ $article->category }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="article-card-body">
+                            <div class="d-flex align-items-center justify-content-between small text-secondary mb-2">
+                                <span><i class='bx bx-calendar me-1'></i> {{ $article->formatted_date }}</span>
+                                <span><i class='bx bx-time me-1'></i> {{ $article->reading_time }}</span>
+                            </div>
+                            <h5 class="fw-bold mb-2 flex-grow-0" style="line-height:1.4;">
+                                <a href="{{ route('articles.show', $article->slug) }}" class="article-title-link">
+                                    {{ $article->title }}
+                                </a>
+                            </h5>
+                            <p class="text-secondary small leading-relaxed flex-grow-1 mb-3">
+                                {{ $article->clean_excerpt }}
+                            </p>
+                            <div class="d-flex align-items-center justify-content-between pt-3 border-top mt-auto" style="border-color:var(--tpq-border)!important;">
+                                <small class="text-secondary d-flex align-items-center gap-1">
+                                    <i class='bx bx-show'></i> {{ number_format($article->views_count, 0, ',', '.') }} dibaca
+                                </small>
+                                <a href="{{ route('articles.show', $article->slug) }}" class="btn btn-sm btn-tpq-outline d-inline-flex align-items-center gap-1">
+                                    Baca Cerita <i class='bx bx-right-arrow-alt'></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 <!-- Testimoni Wali Santri -->
 <section class="py-5">

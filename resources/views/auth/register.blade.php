@@ -130,7 +130,8 @@
                         <label class="tpq-form-label" for="regLevel">Program Pilihan <span class="text-danger">*</span></label>
                         <select id="regLevel" name="level" class="form-select tpq-form-control @error('level') is-invalid @enderror" required>
                             <option value="">-- Pilih Program --</option>
-                            <option value="TPA" {{ old('level') === 'TPA' ? 'selected' : '' }}>TPA / Iqro' Dasar</option>
+                            <option value="TPA" {{ old('level') === 'TPA' ? 'selected' : '' }}>Iqro' (Khusus Membaca Iqro')</option>
+                            <option value="Quran" {{ in_array(old('level'), ['Quran', "Al-Qur'an"]) ? 'selected' : '' }}>Al-Qur'an (Khusus Membaca Al-Qur'an)</option>
                             <option value="Tahsin" {{ old('level') === 'Tahsin' ? 'selected' : '' }}>Tahsin Tilawah</option>
                             <option value="Tahfidz" {{ old('level') === 'Tahfidz' ? 'selected' : '' }}>Tahfidz Juz 'Amma</option>
                         </select>

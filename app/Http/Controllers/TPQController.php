@@ -6,6 +6,7 @@ use App\Models\Attendance;
 use App\Models\DailyAttendance;
 use App\Models\Grade;
 use App\Models\Student;
+use App\Services\StudentPhotoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -13,13 +14,26 @@ class TPQController extends Controller
 {
     public function dashboard()
     {
-        $totalStudents = Student::count();
-        $activeStudents = Student::where('status', 'Aktif')->count();
-        $tahfidzStudents = Student::where('level', 'Tahfidz')->count();
-        $tahsinStudents = Student::where('level', 'Tahsin')->count();
-        $tpaStudents = Student::where('level', 'TPA')->count();
-        $maleStudents = Student::where('gender', 'Laki-laki')->count();
-        $femaleStudents = Student::where('gender', 'Perempuan')->count();
+        // Consolidated student counts in a single query for maximum speed
+        $studentCounts = Student::selectRaw("
+            COUNT(*) as total,
+            COUNT(CASE WHEN status = 'Aktif' THEN 1 END) as active,
+            COUNT(CASE WHEN level = 'Tahfidz' THEN 1 END) as tahfidz,
+            COUNT(CASE WHEN level = 'Tahsin' THEN 1 END) as tahsin,
+            COUNT(CASE WHEN level = 'TPA' THEN 1 END) as tpa,
+            COUNT(CASE WHEN level = 'Quran' OR level LIKE 'Al-Qur%' THEN 1 END) as quran,
+            COUNT(CASE WHEN gender = 'Laki-laki' THEN 1 END) as male,
+            COUNT(CASE WHEN gender = 'Perempuan' THEN 1 END) as female
+        ")->first();
+
+        $totalStudents = (int) ($studentCounts->total ?? 0);
+        $activeStudents = (int) ($studentCounts->active ?? 0);
+        $tahfidzStudents = (int) ($studentCounts->tahfidz ?? 0);
+        $tahsinStudents = (int) ($studentCounts->tahsin ?? 0);
+        $tpaStudents = (int) ($studentCounts->tpa ?? 0);
+        $quranStudents = (int) ($studentCounts->quran ?? 0);
+        $maleStudents = (int) ($studentCounts->male ?? 0);
+        $femaleStudents = (int) ($studentCounts->female ?? 0);
         
         $newStudents = Student::orderByDesc('id')->take(6)->get();
         
@@ -29,7 +43,7 @@ class TPQController extends Controller
             ->toArray();
 
         // Ensure default levels exist
-        foreach (['TPA', 'Tahsin', 'Tahfidz'] as $lvl) {
+        foreach (['TPA', 'Quran', 'Tahsin', 'Tahfidz'] as $lvl) {
             if (!isset($levels[$lvl])) {
                 $levels[$lvl] = 0;
             }
@@ -43,8 +57,16 @@ class TPQController extends Controller
 
         $currentMonth = now('Asia/Jakarta')->month;
         $currentYear = now('Asia/Jakarta')->year;
-        $sppPaidThisMonth = \App\Models\SppPayment::where('year', $currentYear)->where('month', $currentMonth)->where('status', 'Lunas')->count();
-        $sppCollectedThisMonth = (int) \App\Models\SppPayment::where('year', $currentYear)->where('month', $currentMonth)->where('status', 'Lunas')->sum('amount');
+
+        // Single query for SPP this month
+        $sppStatsThisMonth = \App\Models\SppPayment::where('year', $currentYear)
+            ->where('month', $currentMonth)
+            ->where('status', 'Lunas')
+            ->selectRaw('COUNT(*) as paid_count, COALESCE(SUM(amount), 0) as total_amount')
+            ->first();
+
+        $sppPaidThisMonth = (int) ($sppStatsThisMonth->paid_count ?? 0);
+        $sppCollectedThisMonth = (int) ($sppStatsThisMonth->total_amount ?? 0);
         $sppTargetThisMonth = $activeStudents * 15000;
         $generalCashBalance = \App\Models\CashTransaction::currentBalance();
 
@@ -54,6 +76,7 @@ class TPQController extends Controller
             'tahfidzStudents', 
             'tahsinStudents', 
             'tpaStudents',
+            'quranStudents',
             'maleStudents',
             'femaleStudents',
             'newStudents', 
@@ -84,7 +107,11 @@ class TPQController extends Controller
         }
 
         if ($level = $request->input('level')) {
-            $query->where('level', $level);
+            if ($level === 'Quran' || $level === "Al-Qur'an") {
+                $query->whereIn('level', ['Quran', "Al-Qur'an"]);
+            } else {
+                $query->where('level', $level);
+            }
         }
 
         if ($gender = $request->input('gender')) {
@@ -98,7 +125,7 @@ class TPQController extends Controller
         $students = $query->orderBy('name')->paginate(10)->withQueryString();
         $totalCount = Student::count();
         $activeCount = Student::where('status', 'Aktif')->count();
-        $allLevels = ['TPA', 'Tahsin', 'Tahfidz'];
+        $allLevels = ['TPA', 'Quran', 'Tahsin', 'Tahfidz'];
 
         return view('tpq.students', compact('students', 'totalCount', 'activeCount', 'allLevels'));
     }
@@ -113,42 +140,49 @@ class TPQController extends Controller
         $data = $this->validateStudent($request);
 
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('students', 'public');
+            $data['photo'] = StudentPhotoService::processAndStore($request->file('photo'));
+        } else {
+            unset($data['photo']);
         }
 
         $student = Student::create($data);
 
-        // Seed initial grade and attendance for new student
+        // Data nilai otomatis dikosongkan (null) dan kehadiran 0 untuk santri baru
         Grade::create([
             'student_id' => $student->id,
             'semester' => 'Semester Ganjil ' . date('Y') . '/' . (date('Y') + 1),
-            'tilawah_membaca' => 85,
-            'menulis' => 85,
-            'hafalan' => 88,
-            'aqidah_akhlak' => 90,
-            'fiqih' => 85,
-            'ski' => 85,
-            'praktek_ibadah' => 88,
-            'didikan_subuh' => 90,
-            'makharijul_huruf' => 85,
-            'tajwid' => 85,
-            'kelancaran_tartil' => 85,
-            'hafalan_surat' => 88,
-            'adab_akhlak' => 90,
-            'capaian_hafalan' => 'Santri Baru Terdaftar',
-            'catatan_ustadz' => 'Alhamdulillah telah terdaftar di TPQ Mushalla Al-Muttaqin.',
+            'tilawah_membaca' => null,
+            'menulis' => null,
+            'hafalan' => null,
+            'aqidah_akhlak' => null,
+            'fiqih' => null,
+            'ski' => null,
+            'praktek_ibadah' => null,
+            'didikan_subuh' => null,
+            'makharijul_huruf' => null,
+            'tajwid' => null,
+            'kelancaran_tartil' => null,
+            'hafalan_surat' => null,
+            'adab_akhlak' => null,
+            'capaian_hafalan' => null,
+            'catatan_ustadz' => null,
+            'is_published' => false,
+            'kelakuan' => null,
+            'kerajinan' => null,
+            'kebersihan' => null,
+            'wali_kelas' => null,
         ]);
 
         Attendance::create([
             'student_id' => $student->id,
             'bulan' => now()->translatedFormat('F Y'),
-            'hadir' => 1,
+            'hadir' => 0,
             'sakit' => 0,
             'izin' => 0,
             'alpa' => 0,
         ]);
 
-        return redirect()->route('tpq.students')->with('success', 'Data siswa berhasil ditambahkan.');
+        return redirect()->route('tpq.students')->with('success', 'Data santri berhasil ditambahkan.');
     }
 
     public function show(Student $student)
@@ -179,7 +213,10 @@ class TPQController extends Controller
             if ($student->photo && Storage::disk('public')->exists($student->photo)) {
                 Storage::disk('public')->delete($student->photo);
             }
-            $data['photo'] = $request->file('photo')->store('students', 'public');
+            $data['photo'] = StudentPhotoService::processAndStore($request->file('photo'));
+        } else {
+            // Jangan hapus foto lama jika user tidak memilih foto baru saat edit
+            unset($data['photo']);
         }
 
         $student->update($data);
@@ -205,21 +242,41 @@ class TPQController extends Controller
             Storage::disk('public')->delete($student->photo);
         }
 
-        $photoPath = $request->file('photo')->store('students', 'public');
+        $photoPath = StudentPhotoService::processAndStore($request->file('photo'));
         $student->update(['photo' => $photoPath]);
 
-        return back()->with('success', 'Foto profil santri ' . $student->name . ' berhasil diperbarui.');
+        return back()->with('success', 'Foto profil santri ' . $student->name . ' berhasil diperbarui dengan latar biru resmi.');
     }
 
     public function destroy(Student $student)
     {
-        if ($student->photo && Storage::disk('public')->exists($student->photo)) {
-            Storage::disk('public')->delete($student->photo);
+        try {
+            $name = $student->name;
+            if ($student->photo && Storage::disk('public')->exists($student->photo)) {
+                Storage::disk('public')->delete($student->photo);
+            }
+
+            $student->delete();
+
+            return redirect()->route('tpq.students')->with('success', "Data santri {$name} berhasil dihapus.");
+        } catch (\Throwable $e) {
+            return redirect()->route('tpq.students')->withErrors(['Gagal menghapus data santri: ' . $e->getMessage()]);
         }
+    }
 
-        $student->delete();
-
-        return redirect()->route('tpq.students')->with('success', 'Data siswa berhasil dihapus.');
+    /**
+     * Fallback jika request DELETE dikirim ke /tpq/students tanpa parameter ID pada URL.
+     */
+    public function destroyFallback(Request $request)
+    {
+        $studentId = $request->input('student_id');
+        if ($studentId) {
+            $student = Student::find($studentId);
+            if ($student) {
+                return $this->destroy($student);
+            }
+        }
+        return redirect()->route('tpq.students')->withErrors(['Pilih santri yang ingin dihapus terlebih dahulu.']);
     }
 
     /**
@@ -329,7 +386,7 @@ class TPQController extends Controller
     public function updateProgram(Request $request, Student $student)
     {
         $validated = $request->validate([
-            'level' => ['required', 'string', 'in:TPA,Tahsin,Tahfidz'],
+            'level' => ['required', 'string', 'in:TPA,Quran,Al-Qur\'an,Tahsin,Tahfidz'],
             'class' => ['nullable', 'string', 'max:50'],
             'status' => ['required', 'string', 'in:Aktif,Tidak Aktif,Lulus'],
         ]);
@@ -339,7 +396,7 @@ class TPQController extends Controller
         return back()->with('success', 'Program bimbingan & status santri ' . $student->name . ' berhasil diperbarui.');
     }
 
-    protected function validateStudent(Request $request, int $studentId = null): array
+    protected function validateStudent(Request $request, ?int $studentId = null): array
     {
         return $request->validate([
             'nis' => ['required', 'string', 'max:20', 'unique:students,nis' . ($studentId ? ",$studentId" : '')],
@@ -512,11 +569,11 @@ class TPQController extends Controller
             ->map(function ($log) {
                 return [
                     'id' => $log->id,
-                    'name' => $log->student->name,
-                    'nis' => $log->student->nis,
-                    'level' => $log->student->level,
-                    'class' => $log->student->class ?? 'Kelas 1',
-                    'photo' => $log->student->photo_url ?? asset('assets/images/avatars/avatar-1.png'),
+                    'name' => $log->student?->name ?? 'Santri',
+                    'nis' => $log->student?->nis ?? '-',
+                    'level' => $log->student?->level ?? '-',
+                    'class' => $log->student?->class ?? 'Kelas 1',
+                    'photo' => $log->student?->photo_url ?? asset('assets/images/avatars/avatar-1.png'),
                     'time' => $log->scanned_at ? $log->scanned_at->timezone('Asia/Jakarta')->format('H:i') . ' WIB' : '-',
                     'status' => $log->status,
                 ];

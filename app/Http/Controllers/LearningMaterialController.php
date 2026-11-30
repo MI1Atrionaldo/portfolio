@@ -80,7 +80,7 @@ class LearningMaterialController extends Controller
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'category' => ['required', 'string', 'max:100'],
-            'level' => ['required', 'string', 'in:Semua,TPA,Tahsin,Tahfidz'],
+            'level' => ['required', 'string', 'in:Semua,TPA,Quran,Al-Qur\'an,Tahsin,Tahfidz'],
             'summary' => ['required', 'string', 'max:1000'],
             'content' => ['nullable', 'string'],
             'media_type' => ['required', 'string', 'in:article,document,image,video_link,audio'],
@@ -167,7 +167,7 @@ class LearningMaterialController extends Controller
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'category' => ['required', 'string', 'max:100'],
-            'level' => ['required', 'string', 'in:Semua,TPA,Tahsin,Tahfidz'],
+            'level' => ['required', 'string', 'in:Semua,TPA,Quran,Al-Qur\'an,Tahsin,Tahfidz'],
             'summary' => ['required', 'string', 'max:1000'],
             'content' => ['nullable', 'string'],
             'media_type' => ['required', 'string', 'in:article,document,image,video_link,audio'],
@@ -216,15 +216,35 @@ class LearningMaterialController extends Controller
      */
     public function destroy(LearningMaterial $material)
     {
-        if ($material->file_path && Storage::disk('public')->exists($material->file_path)) {
-            Storage::disk('public')->delete($material->file_path);
+        try {
+            if ($material->file_path && Storage::disk('public')->exists($material->file_path)) {
+                Storage::disk('public')->delete($material->file_path);
+            }
+
+            $title = $material->title;
+            $material->delete();
+
+            return redirect()->route('tpq.materials.index')
+                ->with('success', 'Materi pembelajaran "' . $title . '" beserta kuisnya berhasil dihapus.');
+        } catch (\Throwable $e) {
+            return redirect()->route('tpq.materials.index')
+                ->withErrors(['Gagal menghapus materi: ' . $e->getMessage()]);
         }
+    }
 
-        $title = $material->title;
-        $material->delete();
-
-        return redirect()->route('tpq.materials.index')
-            ->with('success', 'Materi pembelajaran "' . $title . '" beserta kuisnya berhasil dihapus.');
+    /**
+     * Fallback jika request DELETE dikirim ke /tpq/materials tanpa ID pada URL.
+     */
+    public function destroyFallback(Request $request)
+    {
+        $materialId = $request->input('material_id');
+        if ($materialId) {
+            $material = LearningMaterial::find($materialId);
+            if ($material) {
+                return $this->destroy($material);
+            }
+        }
+        return redirect()->route('tpq.materials.index')->withErrors(['Pilih materi yang ingin dihapus terlebih dahulu.']);
     }
 
     /**

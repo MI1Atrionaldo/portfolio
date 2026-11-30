@@ -151,6 +151,23 @@
         box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
         outline: none;
     }
+    .modal-delete-danger {
+        border: 1px solid rgba(239, 68, 68, 0.4) !important;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 35px rgba(239, 68, 68, 0.2) !important;
+    }
+    .delete-icon-pulse {
+        animation: pulseDanger 2s infinite ease-in-out;
+    }
+    @keyframes pulseDanger {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .cash-filter-card .form-select,
+    .cash-filter-card .form-control {
+        min-height: 38px;
+        font-size: 0.85rem;
+    }
 </style>
 @endpush
 
@@ -491,6 +508,9 @@
                                         class="btn btn-sm btn-tpq-outline d-inline-flex align-items-center justify-content-center p-0 open-edit-modal" 
                                         style="width:31px;height:31px;border-radius:8px;" 
                                         title="Ubah Transaksi"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#editCashModal"
+                                        onclick="openEditCashModal(this)"
                                         data-id="{{ $t->id }}"
                                         data-code="{{ $t->transaction_code }}"
                                         data-type="{{ $t->type }}"
@@ -500,17 +520,28 @@
                                         data-description="{{ $t->description }}"
                                         data-pic="{{ $t->pic_name }}"
                                         data-notes="{{ $t->notes }}">
-                                    <i class='bx bx-edit-alt fs-6 text-info'></i>
+                                    <i class='bx bx-edit-alt fs-6 text-info' style="pointer-events: none;"></i>
                                 </button>
 
-                                <!-- Hapus Form -->
-                                <form action="{{ route('tpq.cash.destroy', $t) }}" method="POST" class="d-inline m-0 p-0" onsubmit="return confirm('Apakah Anda yakin ingin menghapus transaksi {{ $t->transaction_code }} ({{ $t->description }})?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center justify-content-center p-0" style="width:31px;height:31px;border-radius:8px;" title="Hapus Transaksi">
-                                        <i class='bx bx-trash fs-6'></i>
-                                    </button>
-                                </form>
+                                <!-- Tombol Hapus (Membuka Modal Konfirmasi Modern) -->
+                                <button type="button" 
+                                        class="btn btn-sm btn-outline-danger d-inline-flex align-items-center justify-content-center p-0 open-delete-cash-modal" 
+                                        style="width:31px;height:31px;border-radius:8px;" 
+                                        title="Hapus Transaksi"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteCashModal"
+                                        onclick="openDeleteCashModal(this)"
+                                        data-action="{{ route('tpq.cash.destroy', $t) }}"
+                                        data-id="{{ $t->id }}"
+                                        data-code="{{ $t->transaction_code }}"
+                                        data-type="{{ $t->type }}"
+                                        data-category="{{ $t->category }}"
+                                        data-amount="Rp {{ number_format($t->amount, 0, ',', '.') }}"
+                                        data-date="{{ $t->transaction_date ? $t->transaction_date->translatedFormat('d F Y') : '-' }}"
+                                        data-description="{{ $t->description }}"
+                                        data-pic="{{ $t->pic_name ?? '-' }}">
+                                    <i class='bx bx-trash fs-6' style="pointer-events: none;"></i>
+                                </button>
                             </div>
                         </td>
                     </tr>
@@ -738,14 +769,229 @@
     </div>
 </div>
 
+<!-- MODAL HAPUS TRANSAKSI KAS (MODERN & RESPONSIF) -->
+<div class="modal fade" id="deleteCashModal" tabindex="-1" aria-labelledby="deleteCashModalLabel" aria-hidden="true" style="backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 480px;">
+        <div class="modal-content tpq-modal-content modal-delete-danger">
+            <!-- Modal Header -->
+            <div class="modal-header border-bottom p-4 pb-3" style="border-color:rgba(239,68,68,0.25)!important; background:linear-gradient(135deg, rgba(239,68,68,0.15) 0%, rgba(15,28,48,0.6) 100%);">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="delete-icon-pulse flex-shrink-0" style="width:46px;height:46px;border-radius:14px;background:rgba(239,68,68,0.18);border:1px solid rgba(239,68,68,0.4);display:flex;align-items:center;justify-content:center;color:#ef4444;font-size:1.5rem;">
+                        <i class='bx bx-trash'></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title fw-bold text-white mb-0" id="deleteCashModalLabel">
+                            Hapus Transaksi Kas?
+                        </h5>
+                        <small class="text-danger-emphasis d-block" style="font-size:0.78rem;">Tindakan permanen & membatalkan catatan kas</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+
+            <!-- Form Deletion -->
+            <form id="deleteCashForm" method="POST" onsubmit="return validateDeleteCashSubmit(this)">
+                @csrf
+                @method('DELETE')
+                <input type="hidden" name="cash_id" id="deleteCashIdInput" value="">
+                
+                <div class="modal-body p-4 pt-3">
+                    <p class="text-secondary small mb-3">
+                        Apakah Anda yakin ingin menghapus data catatan transaksi kas berikut dari buku kas TPQ?
+                    </p>
+
+                    <!-- Detail Card Transaksi -->
+                    <div class="p-3 rounded-3 mb-3" style="background:rgba(15,23,42,0.65);border:1px solid rgba(255,255,255,0.08);">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="badge font-monospace px-2 py-1 text-white" id="delCashCode" style="background:rgba(255,255,255,0.1);font-size:0.75rem;">-</span>
+                            <span id="delCashTypeBadge" class="badge px-2 py-1">-</span>
+                        </div>
+                        
+                        <div class="d-flex align-items-baseline justify-content-between mb-2">
+                            <small class="text-secondary" style="font-size:0.8rem;">Nominal Transaksi:</small>
+                            <span class="fw-bold font-monospace fs-5" id="delCashAmount" style="letter-spacing:0.3px;">Rp 0</span>
+                        </div>
+
+                        <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                            <small class="text-secondary" style="font-size:0.8rem;">Uraian / Deskripsi:</small>
+                            <span class="fw-semibold text-white text-end small" id="delCashDesc">-</span>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between mb-1">
+                            <small class="text-secondary" style="font-size:0.8rem;">Kategori:</small>
+                            <span class="text-white-50 small text-end" id="delCashCategory">-</span>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between">
+                            <small class="text-secondary" style="font-size:0.8rem;">Tanggal & Pihak:</small>
+                            <span class="text-secondary small text-end" id="delCashDatePic">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Warning Alert -->
+                    <div class="alert alert-danger d-flex align-items-center gap-2 mb-0 py-2 px-3" style="background:rgba(239,68,68,0.12);border:1px dashed rgba(239,68,68,0.35);border-radius:10px;font-size:0.8rem;color:#fca5a5;">
+                        <i class='bx bx-error-circle fs-5 flex-shrink-0'></i>
+                        <span>Data yang dihapus tidak dapat dipulihkan dan saldo kas akan otomatis dihitung ulang.</span>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top p-3" style="background:rgba(0,0,0,0.3);border-color:rgba(255,255,255,0.08)!important;">
+                    <button type="button" class="btn btn-outline-secondary px-4 py-2" data-bs-dismiss="modal">
+                        <i class='bx bx-x me-1'></i> Batal
+                    </button>
+                    <button type="submit" id="btnConfirmDeleteCash" class="btn btn-danger px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow">
+                        <i class='bx bx-trash'></i> Ya, Hapus Transaksi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 @push('scripts')
 <script>
+    // Global functions defined IMMEDIATELY so onclick works without waiting for DOMContentLoaded
+    function openDeleteCashModal(btn) {
+        if (!btn) return;
+        try {
+            const action = btn.getAttribute('data-action') || '';
+            const id = btn.getAttribute('data-id') || '';
+            const code = btn.getAttribute('data-code') || '-';
+            const desc = btn.getAttribute('data-description') || '-';
+            const amount = btn.getAttribute('data-amount') || 'Rp 0';
+            const type = btn.getAttribute('data-type') || 'masuk';
+            const category = btn.getAttribute('data-category') || '-';
+            const date = btn.getAttribute('data-date') || '-';
+            const pic = btn.getAttribute('data-pic') || '-';
+
+            const form = document.getElementById('deleteCashForm');
+            if (form) {
+                if (action) {
+                    form.action = action;
+                } else if (id) {
+                    form.action = '/tpq/cash/' + id;
+                }
+            }
+
+            const idInput = document.getElementById('deleteCashIdInput');
+            if (idInput && id) {
+                idInput.value = id;
+            }
+
+            const codeEl = document.getElementById('delCashCode');
+            if (codeEl) codeEl.textContent = code;
+
+            const descEl = document.getElementById('delCashDesc');
+            if (descEl) descEl.textContent = desc;
+
+            const amountEl = document.getElementById('delCashAmount');
+            if (amountEl) {
+                amountEl.textContent = amount;
+                amountEl.style.color = (type === 'masuk') ? '#34d399' : '#f87171';
+            }
+
+            const typeBadgeEl = document.getElementById('delCashTypeBadge');
+            if (typeBadgeEl) {
+                if (type === 'masuk') {
+                    typeBadgeEl.className = 'badge bg-success-subtle text-success border border-success-subtle px-2 py-1';
+                    typeBadgeEl.innerHTML = "<i class='bx bx-down-arrow-circle me-1'></i>Kas Masuk";
+                } else {
+                    typeBadgeEl.className = 'badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1';
+                    typeBadgeEl.innerHTML = "<i class='bx bx-up-arrow-circle me-1'></i>Kas Keluar";
+                }
+            }
+
+            const catEl = document.getElementById('delCashCategory');
+            if (catEl) catEl.textContent = category;
+
+            const datePicEl = document.getElementById('delCashDatePic');
+            if (datePicEl) {
+                const picText = (pic && pic !== '-') ? ` • PIC: ${pic}` : '';
+                datePicEl.textContent = `${date}${picText}`;
+            }
+
+            const btnConfirm = document.getElementById('btnConfirmDeleteCash');
+            if (btnConfirm) {
+                btnConfirm.disabled = false;
+                btnConfirm.innerHTML = "<i class='bx bx-trash'></i> Ya, Hapus Transaksi";
+            }
+        } catch (err) {
+            console.error('Error in openDeleteCashModal:', err);
+        }
+    }
+    window.openDeleteCashModal = openDeleteCashModal;
+
+    function validateDeleteCashSubmit(form) {
+        if (!form) return false;
+        const idInput = document.getElementById('deleteCashIdInput');
+        const hasId = idInput && idInput.value;
+        const hasValidAction = form.action && !form.action.endsWith('/cash') && !form.action.endsWith('/cash/');
+        
+        if (!hasId && !hasValidAction) {
+            alert('ID transaksi kas belum terdeteksi. Silakan tutup jendela modal dan klik tombol hapus sekali lagi.');
+            return false;
+        }
+
+        const btnConfirm = document.getElementById('btnConfirmDeleteCash');
+        if (btnConfirm) {
+            btnConfirm.disabled = true;
+            btnConfirm.innerHTML = "<i class='bx bx-loader-alt bx-spin me-1'></i> Menghapus...";
+        }
+        return true;
+    }
+    window.validateDeleteCashSubmit = validateDeleteCashSubmit;
+
+    function openEditCashModal(btn) {
+        if (!btn) return;
+        try {
+            const id = btn.getAttribute('data-id');
+            const code = btn.getAttribute('data-code');
+            const category = btn.getAttribute('data-category');
+            const amount = btn.getAttribute('data-amount');
+            const date = btn.getAttribute('data-date');
+            const desc = btn.getAttribute('data-description');
+            const pic = btn.getAttribute('data-pic');
+            const notes = btn.getAttribute('data-notes');
+
+            const editForm = document.getElementById('editCashForm');
+            if (editForm && id) editForm.action = '/tpq/cash/' + id;
+
+            const editCodePreview = document.getElementById('editCodePreview');
+            if (editCodePreview) editCodePreview.textContent = code || '';
+
+            const editCat = document.getElementById('editCategorySelect');
+            if (editCat) editCat.value = category || '';
+
+            const cleanAmount = (amount || '').toString().replace(/\D/g, '');
+            const editDisplay = document.getElementById('editAmountDisplay');
+            const editHidden = document.getElementById('editAmountInput');
+            if (editDisplay) {
+                editDisplay.value = cleanAmount ? cleanAmount.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
+            }
+            if (editHidden) {
+                editHidden.value = cleanAmount;
+            }
+
+            const dateEl = document.getElementById('editDateInput');
+            if (dateEl) dateEl.value = date || '';
+
+            const descEl = document.getElementById('editDescInput');
+            if (descEl) descEl.value = desc || '';
+
+            const picEl = document.getElementById('editPicInput');
+            if (picEl) picEl.value = pic || '';
+
+            const notesEl = document.getElementById('editNotesInput');
+            if (notesEl) notesEl.value = notes || '';
+        } catch (err) {
+            console.error('Error in openEditCashModal:', err);
+        }
+    }
+    window.openEditCashModal = openEditCashModal;
+
     document.addEventListener('DOMContentLoaded', function () {
         const incomeCats = @json(array_values($incomeCategories));
         const expenseCats = @json(array_values($expenseCategories));
-
-        const createModal = new bootstrap.Modal(document.getElementById('createCashModal'));
-        const editModal = new bootstrap.Modal(document.getElementById('editCashModal'));
 
         const categorySelect = document.getElementById('modalCategorySelect');
         const headerIcon = document.getElementById('modalHeaderIcon');
@@ -845,6 +1091,7 @@
         });
 
         function updateCategoryOptions(type) {
+            if (!categorySelect) return;
             categorySelect.innerHTML = '';
             const list = (type === 'masuk') ? incomeCats : expenseCats;
 
@@ -856,21 +1103,23 @@
             });
 
             if (type === 'masuk') {
-                headerIcon.style.background = 'rgba(16,185,129,0.2)';
-                headerIcon.style.color = '#34d399';
-                headerSubtitle.textContent = 'Pencatatan kas masuk / saldo / infaq baru';
-                labelPic.textContent = 'Nama Donatur / Penyetor';
+                if (headerIcon) {
+                    headerIcon.style.background = 'rgba(16,185,129,0.2)';
+                    headerIcon.style.color = '#34d399';
+                }
+                if (headerSubtitle) headerSubtitle.textContent = 'Pencatatan kas masuk / saldo / infaq baru';
+                if (labelPic) labelPic.textContent = 'Nama Donatur / Penyetor';
             } else {
-                headerIcon.style.background = 'rgba(239,68,68,0.2)';
-                headerIcon.style.color = '#f87171';
-                headerSubtitle.textContent = 'Pencatatan pengeluaran / belanja barang operasional';
-                labelPic.textContent = 'Nama Toko / Penerima Dana / PIC';
+                if (headerIcon) {
+                    headerIcon.style.background = 'rgba(239,68,68,0.2)';
+                    headerIcon.style.color = '#f87171';
+                }
+                if (headerSubtitle) headerSubtitle.textContent = 'Pencatatan pengeluaran / belanja barang operasional';
+                if (labelPic) labelPic.textContent = 'Nama Toko / Penerima Dana / PIC';
             }
         }
 
         const createModalEl = document.getElementById('createCashModal');
-        
-        // Handle trigger when modal is about to show
         if (createModalEl) {
             createModalEl.addEventListener('show.bs.modal', function (event) {
                 const triggerBtn = event.relatedTarget;
@@ -908,58 +1157,54 @@
         });
 
         // Radio change
-        document.getElementById('typeMasuk').addEventListener('change', function() {
-            if (this.checked) updateCategoryOptions('masuk');
-        });
-        document.getElementById('typeKeluar').addEventListener('change', function() {
-            if (this.checked) updateCategoryOptions('keluar');
-        });
+        const typeMasuk = document.getElementById('typeMasuk');
+        if (typeMasuk) {
+            typeMasuk.addEventListener('change', function() {
+                if (this.checked) updateCategoryOptions('masuk');
+            });
+        }
+        const typeKeluar = document.getElementById('typeKeluar');
+        if (typeKeluar) {
+            typeKeluar.addEventListener('change', function() {
+                if (this.checked) updateCategoryOptions('keluar');
+            });
+        }
 
         // Initialize default
         updateCategoryOptions('masuk');
 
-        // Trigger edit modal
-        document.querySelectorAll('.open-edit-modal').forEach(function(button) {
-            button.addEventListener('click', function () {
-                const id = this.getAttribute('data-id');
-                const code = this.getAttribute('data-code');
-                const category = this.getAttribute('data-category');
-                const amount = this.getAttribute('data-amount');
-                const date = this.getAttribute('data-date');
-                const desc = this.getAttribute('data-description');
-                const pic = this.getAttribute('data-pic');
-                const notes = this.getAttribute('data-notes');
-
-                document.getElementById('editCashForm').action = '/tpq/cash/' + id;
-                document.getElementById('editCodePreview').textContent = code;
-                document.getElementById('editCategorySelect').value = category;
-
-                const cleanAmount = (amount || '').toString().replace(/\D/g, '');
-                if (editDisplay) {
-                    editDisplay.value = cleanAmount ? cleanAmount.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
-                }
-                if (editHidden) {
-                    editHidden.value = cleanAmount;
-                }
-                if (editHelper) {
-                    const num = parseInt(cleanAmount, 10);
-                    if (num > 0) {
-                        editHelper.innerHTML = `<i class='bx bx-check-double me-1'></i>${angkaTerbilang(num)}`;
-                        editHelper.style.display = 'block';
-                    } else {
-                        editHelper.style.display = 'none';
-                        editHelper.textContent = '';
-                    }
-                }
-
-                document.getElementById('editDateInput').value = date;
-                document.getElementById('editDescInput').value = desc;
-                document.getElementById('editPicInput').value = pic;
-                document.getElementById('editNotesInput').value = notes;
-
-                editModal.show();
-            });
+        // Event delegation for both edit and delete buttons
+        document.addEventListener('click', function(e) {
+            const delBtn = e.target.closest('.open-delete-cash-modal');
+            if (delBtn) {
+                openDeleteCashModal(delBtn);
+                return;
+            }
+            const editBtn = e.target.closest('.open-edit-modal');
+            if (editBtn) {
+                openEditCashModal(editBtn);
+                return;
+            }
         });
+
+        // Bootstrap show.bs.modal event listener fallback
+        const deleteCashModalEl = document.getElementById('deleteCashModal');
+        if (deleteCashModalEl) {
+            deleteCashModalEl.addEventListener('show.bs.modal', function(event) {
+                if (event.relatedTarget) {
+                    openDeleteCashModal(event.relatedTarget);
+                }
+            });
+        }
+
+        const editCashModalEl = document.getElementById('editCashModal');
+        if (editCashModalEl) {
+            editCashModalEl.addEventListener('show.bs.modal', function(event) {
+                if (event.relatedTarget) {
+                    openEditCashModal(event.relatedTarget);
+                }
+            });
+        }
     });
 </script>
 @endpush

@@ -163,6 +163,18 @@
         box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
         outline: none;
     }
+    .modal-delete-danger {
+        border: 1px solid rgba(239, 68, 68, 0.4) !important;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 35px rgba(239, 68, 68, 0.2) !important;
+    }
+    .delete-icon-pulse {
+        animation: pulseDanger 2s infinite ease-in-out;
+    }
+    @keyframes pulseDanger {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
 </style>
 @endpush
 
@@ -321,7 +333,8 @@
             </label>
             <select name="level" class="form-select form-select-sm" onchange="this.form.submit()">
                 <option value="">Semua Program</option>
-                <option value="TPA" {{ $selectedLevel == 'TPA' ? 'selected' : '' }}>TPA / Iqro'</option>
+                <option value="TPA" {{ $selectedLevel == 'TPA' ? 'selected' : '' }}>Iqro'</option>
+                <option value="Quran" {{ in_array($selectedLevel, ['Quran', "Al-Qur'an"]) ? 'selected' : '' }}>Al-Qur'an</option>
                 <option value="Tahsin" {{ $selectedLevel == 'Tahsin' ? 'selected' : '' }}>Tahsin</option>
                 <option value="Tahfidz" {{ $selectedLevel == 'Tahfidz' ? 'selected' : '' }}>Tahfidz</option>
             </select>
@@ -423,11 +436,16 @@
                             "Pembayaran dapat disalurkan secara tunai saat jam bimbingan TPQ.\n" .
                             "Jazakumullah Khairan Katsiran atas perhatian dan dukungannya."
                         );
+                        $paymentDateFormatted = ($isPaid && $payment && $payment->payment_date) 
+                            ? $payment->payment_date->translatedFormat('d F Y') 
+                            : ($payment ? now('Asia/Jakarta')->translatedFormat('d F Y') : '-');
+                        $invoiceNum = ($isPaid && $payment) ? $payment->invoice_number : '-';
+
                         $waReceiptText = $isPaid ? rawurlencode(
                             "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\n" .
                             "Yth. Bapak/Ibu Wali dari ananda *{$std->name}*.\n" .
-                            "Alhamdulillah, pembayaran iuran syahriah/SPP TPQ Mushalla Al-Muttaqin untuk *Bulan {$monthNames[$selectedMonth]} {$selectedYear}* sebesar *Rp 15.000,-* telah kami terima pada tanggal {$payment->payment_date->translatedFormat('d F Y')}.\n" .
-                            "No. Kuitansi: *{$payment->invoice_number}*\n\n" .
+                            "Alhamdulillah, pembayaran iuran syahriah/SPP TPQ Mushalla Al-Muttaqin untuk *Bulan {$monthNames[$selectedMonth]} {$selectedYear}* sebesar *Rp 15.000,-* telah kami terima pada tanggal {$paymentDateFormatted}.\n" .
+                            "No. Kuitansi: *{$invoiceNum}*\n\n" .
                             "Terima kasih banyak atas kerjasamanya. Semoga ananda senantiasa bersemangat belajar Al-Qur'an."
                         ) : '';
                     @endphp
@@ -455,8 +473,10 @@
                                 <span class="badge" style="background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.3);font-size:0.72rem;">Tahfidz</span>
                             @elseif($std->level === 'Tahsin')
                                 <span class="badge" style="background:rgba(14,165,233,0.15);color:#38bdf8;border:1px solid rgba(14,165,233,0.3);font-size:0.72rem;">Tahsin</span>
+                            @elseif(in_array($std->level, ['Quran', "Al-Qur'an"]))
+                                <span class="badge" style="background:rgba(168,85,247,0.15);color:#c084fc;border:1px solid rgba(168,85,247,0.3);font-size:0.72rem;">Al-Qur'an</span>
                             @else
-                                <span class="badge" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);font-size:0.72rem;">TPA</span>
+                                <span class="badge" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);font-size:0.72rem;">Iqro'</span>
                             @endif
                             <small class="text-secondary d-block">{{ $std->class ?? 'Kelas 1' }}</small>
                         </td>
@@ -501,14 +521,22 @@
                                         </a>
                                     @endif
 
-                                    <!-- Batalkan Pembayaran -->
-                                    <form action="{{ route('tpq.spp.destroy', $payment) }}" method="POST" class="d-inline m-0 p-0" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan status pembayaran SPP bulan ini untuk {{ $std->name }}?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center justify-content-center p-0" style="width:31px;height:31px;border-radius:8px;" title="Batalkan Pembayaran">
-                                            <i class='bx bx-trash fs-6'></i>
-                                        </button>
-                                    </form>
+                                    <!-- Batalkan Pembayaran (Modal Konfirmasi Modern) -->
+                                    <button type="button" 
+                                            class="btn btn-sm btn-outline-danger d-inline-flex align-items-center justify-content-center p-0 open-delete-spp-modal" 
+                                            style="width:31px;height:31px;border-radius:8px;" 
+                                            title="Batalkan Pembayaran"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#deleteSppModal"
+                                            onclick="openDeleteSppModal(this)"
+                                            data-id="{{ $payment->id }}"
+                                            data-action="{{ route('tpq.spp.destroy', $payment) }}"
+                                            data-title="Batalkan Pembayaran SPP?"
+                                            data-student="{{ $std->name }}"
+                                            data-info="SPP Bulan {{ \Carbon\Carbon::createFromDate($selectedYear, $selectedMonth, 1)->translatedFormat('F Y') }}"
+                                            data-amount="Rp {{ number_format($payment->amount, 0, ',', '.') }}">
+                                        <i class='bx bx-trash fs-6' style="pointer-events: none;"></i>
+                                    </button>
                                 @else
                                     <!-- Tombol Bayar Cepat Rp 15.000 -->
                                     <button type="button" 
@@ -693,13 +721,20 @@
                                 <a href="{{ route('tpq.spp.receipt', $pay) }}" target="_blank" class="btn btn-sm btn-tpq-primary d-inline-flex align-items-center gap-1 shadow-sm px-2 py-1 text-nowrap" title="Cetak Kuitansi Resmi">
                                     <i class='bx bx-printer'></i> <span>Kuitansi</span>
                                 </a>
-                                <form action="{{ route('tpq.spp.destroy', $pay) }}" method="POST" class="d-inline m-0 p-0" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan transaksi kuitansi {{ $pay->invoice_number }} untuk {{ $pay->student->name ?? 'santri' }}?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center justify-content-center p-0" style="width:31px;height:31px;border-radius:8px;" title="Batalkan / Hapus Transaksi">
-                                        <i class='bx bx-trash fs-6'></i>
-                                    </button>
-                                </form>
+                                <button type="button" 
+                                        class="btn btn-sm btn-outline-danger d-inline-flex align-items-center justify-content-center p-0 open-delete-spp-modal" 
+                                        style="width:31px;height:31px;border-radius:8px;" 
+                                        title="Batalkan / Hapus Transaksi"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteSppModal"
+                                        onclick="openDeleteSppModal(this)"
+                                        data-action="{{ route('tpq.spp.destroy', $pay) }}"
+                                        data-title="Batalkan Kuitansi SPP?"
+                                        data-student="{{ $pay->student->name ?? 'Santri' }}"
+                                        data-info="No. Kuitansi: {{ $pay->invoice_number }} (Periode {{ $pay->month_name }} {{ $pay->year }})"
+                                        data-amount="Rp {{ number_format($pay->amount, 0, ',', '.') }}">
+                                    <i class='bx bx-trash fs-6' style="pointer-events: none;"></i>
+                                </button>
                             </div>
                         </td>
                     </tr>
@@ -844,8 +879,139 @@
     </div>
 </div>
 
+<!-- MODAL KONFIRMASI BATALKAN / HAPUS PEMBAYARAN SPP -->
+<div class="modal fade" id="deleteSppModal" tabindex="-1" aria-labelledby="deleteSppModalLabel" aria-hidden="true" style="backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 480px;">
+        <div class="modal-content tpq-modal-content modal-delete-danger" style="background:#0f1c30 !important; background-color:#0f1c30 !important; border-radius:20px; overflow:hidden;">
+            <div class="modal-header border-bottom p-4 pb-3" style="border-color:rgba(239,68,68,0.25)!important; background:linear-gradient(135deg, rgba(239,68,68,0.15) 0%, rgba(15,28,48,0.6) 100%);">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="delete-icon-pulse flex-shrink-0" style="width:46px;height:46px;border-radius:14px;background:rgba(239,68,68,0.18);border:1px solid rgba(239,68,68,0.4);display:flex;align-items:center;justify-content:center;color:#ef4444;font-size:1.5rem;">
+                        <i class='bx bx-trash'></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title fw-bold text-white mb-0" id="deleteSppModalTitle">
+                            Batalkan Pembayaran SPP?
+                        </h5>
+                        <small class="text-danger-emphasis d-block" style="font-size:0.78rem;">Status santri akan kembali menjadi Belum Lunas</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+
+            <form id="deleteSppForm" method="POST" onsubmit="return validateDeleteSppSubmit(this)">
+                @csrf
+                @method('DELETE')
+                <input type="hidden" name="payment_id" id="deleteSppIdInput" value="">
+                
+                <div class="modal-body p-4 pt-3">
+                    <p class="text-secondary small mb-3">
+                        Apakah Anda yakin ingin membatalkan transaksi pembayaran SPP ini?
+                    </p>
+
+                    <div class="p-3 rounded-3 mb-3" style="background:rgba(15,23,42,0.65);border:1px solid rgba(255,255,255,0.08);">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <small class="text-secondary" style="font-size:0.8rem;">Nama Santri:</small>
+                            <strong class="text-white small" id="delSppStudentName">-</strong>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <small class="text-secondary" style="font-size:0.8rem;">Periode / Kuitansi:</small>
+                            <span class="text-white-50 small text-end" id="delSppInfo">-</span>
+                        </div>
+                        <div class="d-flex align-items-baseline justify-content-between">
+                            <small class="text-secondary" style="font-size:0.8rem;">Nominal:</small>
+                            <span class="fw-bold font-monospace text-emerald fs-5" id="delSppAmount">Rp 15.000</span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-danger d-flex align-items-center gap-2 mb-0 py-2 px-3" style="background:rgba(239,68,68,0.12);border:1px dashed rgba(239,68,68,0.35);border-radius:10px;font-size:0.8rem;color:#fca5a5;">
+                        <i class='bx bx-error-circle fs-5 flex-shrink-0'></i>
+                        <span>Kuitansi akan dibatalkan dan catatan penerimaan kas SPP ini akan dihapus.</span>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top p-3" style="background:rgba(0,0,0,0.3);border-color:rgba(255,255,255,0.08)!important;">
+                    <button type="button" class="btn btn-outline-secondary px-4 py-2" data-bs-dismiss="modal">
+                        <i class='bx bx-x me-1'></i> Batal
+                    </button>
+                    <button type="submit" id="btnConfirmDeleteSpp" class="btn btn-danger px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow">
+                        <i class='bx bx-trash'></i> Ya, Batalkan Pembayaran
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 @push('scripts')
 <script>
+    // Global functions defined IMMEDIATELY so onclick works without waiting for DOMContentLoaded
+    function openDeleteSppModal(button) {
+        if (!button) return;
+        try {
+            const action = button.getAttribute('data-action') || '';
+            const id = button.getAttribute('data-id') || '';
+            const title = button.getAttribute('data-title') || 'Batalkan Pembayaran SPP?';
+            const student = button.getAttribute('data-student') || '-';
+            const info = button.getAttribute('data-info') || '-';
+            const amount = button.getAttribute('data-amount') || 'Rp 15.000';
+
+            const form = document.getElementById('deleteSppForm');
+            if (form) {
+                if (action) {
+                    form.action = action;
+                } else if (id) {
+                    form.action = '/tpq/spp/' + id;
+                }
+            }
+
+            const idInput = document.getElementById('deleteSppIdInput');
+            if (idInput && id) {
+                idInput.value = id;
+            }
+
+            const titleEl = document.getElementById('deleteSppModalTitle');
+            if (titleEl) titleEl.textContent = title;
+
+            const studentEl = document.getElementById('delSppStudentName');
+            if (studentEl) studentEl.textContent = student;
+
+            const infoEl = document.getElementById('delSppInfo');
+            if (infoEl) infoEl.textContent = info;
+
+            const amountEl = document.getElementById('delSppAmount');
+            if (amountEl) amountEl.textContent = amount;
+
+            const btnConfirm = document.getElementById('btnConfirmDeleteSpp');
+            if (btnConfirm) {
+                btnConfirm.disabled = false;
+                btnConfirm.innerHTML = "<i class='bx bx-trash'></i> Ya, Batalkan Pembayaran";
+            }
+        } catch (err) {
+            console.error('Error in openDeleteSppModal:', err);
+        }
+    }
+    window.openDeleteSppModal = openDeleteSppModal;
+
+    function validateDeleteSppSubmit(form) {
+        if (!form) return false;
+        const idInput = document.getElementById('deleteSppIdInput');
+        const hasId = idInput && idInput.value;
+        const hasValidAction = form.action && !form.action.endsWith('/spp') && !form.action.endsWith('/spp/');
+
+        if (!hasId && !hasValidAction) {
+            alert('ID transaksi SPP belum terdeteksi. Silakan tutup jendela modal dan klik tombol batalkan sekali lagi.');
+            return false;
+        }
+
+        const btnConfirm = document.getElementById('btnConfirmDeleteSpp');
+        if (btnConfirm) {
+            btnConfirm.disabled = true;
+            btnConfirm.innerHTML = "<i class='bx bx-loader-alt bx-spin me-1'></i> Membatalkan...";
+        }
+        return true;
+    }
+    window.validateDeleteSppSubmit = validateDeleteSppSubmit;
+
     document.addEventListener('DOMContentLoaded', function () {
         const payModal = new bootstrap.Modal(document.getElementById('quickPayModal'));
         const modalStudentSelect = document.getElementById('modalStudentSelect');
@@ -980,6 +1146,70 @@
                 updatePreview(name, nis);
             });
         }
+
+        // Function to populate and show delete SPP modal
+        window.openDeleteSppModal = function(button) {
+            if (!button) return;
+            const action = button.getAttribute('data-action') || '';
+            const title = button.getAttribute('data-title') || 'Batalkan Pembayaran SPP?';
+            const student = button.getAttribute('data-student') || '-';
+            const info = button.getAttribute('data-info') || '-';
+            const amount = button.getAttribute('data-amount') || 'Rp 15.000';
+
+            const form = document.getElementById('deleteSppForm');
+            if (form && action) form.action = action;
+
+            const titleEl = document.getElementById('deleteSppModalTitle');
+            if (titleEl) titleEl.textContent = title;
+
+            const studentEl = document.getElementById('delSppStudentName');
+            if (studentEl) studentEl.textContent = student;
+
+            const infoEl = document.getElementById('delSppInfo');
+            if (infoEl) infoEl.textContent = info;
+
+            const amountEl = document.getElementById('delSppAmount');
+            if (amountEl) amountEl.textContent = amount;
+
+            const btnConfirm = document.getElementById('btnConfirmDeleteSpp');
+            if (btnConfirm) {
+                btnConfirm.disabled = false;
+                btnConfirm.innerHTML = "<i class='bx bx-trash'></i> Ya, Batalkan Pembayaran";
+            }
+
+            const modalEl = document.getElementById('deleteSppModal');
+            if (modalEl && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            }
+        };
+
+        // Event delegation for delete SPP
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.open-delete-spp-modal');
+            if (btn) {
+                window.openDeleteSppModal(btn);
+            }
+        });
+
+        const deleteSppModalEl = document.getElementById('deleteSppModal');
+        if (deleteSppModalEl) {
+            deleteSppModalEl.addEventListener('show.bs.modal', function(event) {
+                if (event.relatedTarget) {
+                    window.openDeleteSppModal(event.relatedTarget);
+                }
+            });
+        }
+
+        const deleteSppForm = document.getElementById('deleteSppForm');
+        const btnConfirmDeleteSpp = document.getElementById('btnConfirmDeleteSpp');
+        if (deleteSppForm) {
+            deleteSppForm.addEventListener('submit', function() {
+                if (btnConfirmDeleteSpp) {
+                    btnConfirmDeleteSpp.disabled = true;
+                    btnConfirmDeleteSpp.innerHTML = "<i class='bx bx-loader-alt bx-spin me-1'></i> Membatalkan...";
+                }
+            });
+        });
     });
 </script>
 @endpush

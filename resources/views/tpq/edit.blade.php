@@ -26,9 +26,11 @@
                     $initials = strtoupper(substr($student->name, 0, 2));
                     $isTahfidz = $student->level === 'Tahfidz';
                     $isTahsin = $student->level === 'Tahsin';
+                    $isQuran = in_array($student->level, ['Quran', "Al-Qur'an"]);
                     $avatarGradient = $isTahfidz 
                         ? 'linear-gradient(135deg, #f59e0b, #d97706)' 
-                        : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' : 'linear-gradient(135deg, #10b981, #059669)');
+                        : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' 
+                        : ($isQuran ? 'linear-gradient(135deg, #a855f7, #7c3aed)' : 'linear-gradient(135deg, #10b981, #059669)'));
                 @endphp
                 @if($student->photo)
                     <img src="{{ asset('storage/' . $student->photo) }}" alt="{{ $student->name }}" class="student-avatar mx-auto mb-3 shadow object-fit-cover" style="width:72px;height:72px;border-radius:20px;border:2px solid var(--tpq-emerald);">
@@ -45,8 +47,10 @@
                         <span class="badge-program-tahfidz"><i class='bx bxs-medal'></i> Tahfidz</span>
                     @elseif($student->level === 'Tahsin')
                         <span class="badge-program-tahsin"><i class='bx bx-microphone'></i> Tahsin</span>
+                    @elseif(in_array($student->level, ['Quran', "Al-Qur'an"]))
+                        <span class="badge-program-quran"><i class='bx bx-book-bookmark'></i> Al-Qur'an</span>
                     @else
-                        <span class="badge-program-tpa"><i class='bx bx-book-open'></i> TPA</span>
+                        <span class="badge-program-tpa"><i class='bx bx-book-open'></i> Iqro'</span>
                     @endif
 
                     @if($student->status === 'Aktif')
@@ -120,7 +124,8 @@
                     <div class="col-md-6">
                         <label class="tpq-form-label">Program Pembelajaran <span class="text-danger">*</span></label>
                         <select name="level" class="form-select tpq-form-select @error('level') is-invalid @enderror" required>
-                            <option value="TPA" {{ old('level', $student->level) === 'TPA' ? 'selected' : '' }}>TPA (Taman Pendidikan Al-Qur'an / Iqro')</option>
+                            <option value="TPA" {{ old('level', $student->level) === 'TPA' ? 'selected' : '' }}>Iqro' (Khusus Membaca Iqro')</option>
+                            <option value="Quran" {{ in_array(old('level', $student->level), ['Quran', "Al-Qur'an"]) ? 'selected' : '' }}>Al-Qur'an (Khusus Membaca Al-Qur'an)</option>
                             <option value="Tahsin" {{ old('level', $student->level) === 'Tahsin' ? 'selected' : '' }}>Tahsin (Tartil & Kaidah Tajwid)</option>
                             <option value="Tahfidz" {{ old('level', $student->level) === 'Tahfidz' ? 'selected' : '' }}>Tahfidz (Hafalan Al-Qur'an Santri)</option>
                         </select>
@@ -183,7 +188,7 @@
                         @endif
                         <input type="file" name="photo" class="form-control tpq-form-control @error('photo') is-invalid @enderror" accept="image/png,image/jpeg,image/jpg,image/webp">
                         <small class="text-secondary d-block mt-1" style="font-size:0.75rem;">
-                            <i class='bx bx-info-circle me-1'></i>Format: JPG, JPEG, PNG, WEBP (maks. 2MB). Kosongkan jika tidak ingin mengubah foto.
+                            <i class='bx bx-info-circle text-emerald me-1'></i>Format: JPG, JPEG, PNG, WEBP (maks. 2MB). Foto akan <strong>otomatis diproses berlatar Biru resmi pasfoto santri</strong> serta dilengkapi logo BKS TPQ & TPQ Mushalla Al-Muttaqin. Kosongkan jika tidak ingin mengubah foto.
                         </small>
                         @error('photo')
                             <div class="invalid-feedback">{{ $message }}</div>

@@ -4,25 +4,27 @@
 
 @section('content')
 <!-- Page Header -->
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+<div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
     <div>
-        <h4 class="text-white fw-bold mb-1 d-flex align-items-center gap-2">
-            <i class='bx bxs-user-detail text-emerald'></i> Data Santri TPQ Mushalla Al-Muttaqin
-        </h4>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+            <h4 class="text-white fw-bold mb-0 d-flex align-items-center gap-2">
+                <i class='bx bxs-user-detail text-emerald'></i> Data Santri TPQ Mushalla Al-Muttaqin
+            </h4>
+            <span class="badge bg-emerald-subtle text-emerald px-2.5 py-1 rounded-pill d-inline-flex align-items-center gap-1" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);font-size:0.75rem;font-weight:600;">
+                <i class='bx bx-check-double'></i> {{ $activeCount }} Santri Aktif
+            </span>
+        </div>
         <p class="text-secondary mb-0 small">
             Kelola arsip data santri, identitas wali, jenjang kurikulum, dan status keaktifan.
         </p>
     </div>
     
-    <div class="d-flex flex-wrap align-items-center gap-2">
-        <span class="badge bg-emerald-subtle text-emerald px-3 py-2 rounded-pill" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);font-size:0.8rem;">
-            <i class='bx bx-check-double me-1'></i> {{ $activeCount }} Santri Aktif
-        </span>
+    <div class="tpq-header-actions">
         <a href="{{ route('tpq.students.all-cards') }}" target="_blank" class="btn btn-tpq-gold">
-            <i class='bx bx-id-card'></i> Cetak Semua Kartu QR
+            <i class='bx bx-id-card fs-5'></i> <span>Cetak Semua Kartu QR</span>
         </a>
         <a href="{{ route('tpq.students.create') }}" class="btn btn-tpq-primary">
-            <i class='bx bx-plus'></i> Tambah Santri
+            <i class='bx bx-plus fs-5'></i> <span>Tambah Santri</span>
         </a>
     </div>
 </div>
@@ -46,7 +48,9 @@
                 <select name="level" class="form-select tpq-form-select" onchange="this.form.submit()">
                     <option value="">Semua Program</option>
                     @foreach($allLevels as $lvl)
-                        <option value="{{ $lvl }}" {{ request('level') === $lvl ? 'selected' : '' }}>{{ $lvl }}</option>
+                        <option value="{{ $lvl }}" {{ request('level') === $lvl ? 'selected' : '' }}>
+                            {{ $lvl === 'Quran' ? 'Al-Qur\'an' : ($lvl === 'TPA' ? 'Iqro\'' : $lvl) }}
+                        </option>
                     @endforeach
                 </select>
             </div>
@@ -106,9 +110,11 @@
                         $initials = strtoupper(substr($student->name, 0, 2));
                         $isTahfidz = $student->level === 'Tahfidz';
                         $isTahsin = $student->level === 'Tahsin';
+                        $isQuran = in_array($student->level, ['Quran', "Al-Qur'an"]);
                         $avatarGradient = $isTahfidz 
                             ? 'linear-gradient(135deg, #f59e0b, #d97706)' 
-                            : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' : 'linear-gradient(135deg, #10b981, #059669)');
+                            : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' 
+                            : ($isQuran ? 'linear-gradient(135deg, #a855f7, #7c3aed)' : 'linear-gradient(135deg, #10b981, #059669)'));
                     @endphp
                     <tr>
                         <td>
@@ -136,8 +142,10 @@
                                 <span class="badge-program-tahfidz"><i class='bx bxs-medal'></i> Tahfidz</span>
                             @elseif($student->level === 'Tahsin')
                                 <span class="badge-program-tahsin"><i class='bx bx-microphone'></i> Tahsin</span>
+                            @elseif(in_array($student->level, ['Quran', "Al-Qur'an"]))
+                                <span class="badge-program-quran"><i class='bx bx-book-bookmark'></i> Al-Qur'an</span>
                             @else
-                                <span class="badge-program-tpa"><i class='bx bx-book-open'></i> TPA</span>
+                                <span class="badge-program-tpa"><i class='bx bx-book-open'></i> Iqro'</span>
                             @endif
                         </td>
                         <td class="d-none d-md-table-cell text-secondary">

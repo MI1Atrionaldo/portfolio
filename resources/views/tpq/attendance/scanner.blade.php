@@ -269,6 +269,12 @@
     function startScanner(preferredCameraId = null) {
         if (isCameraRunning) return;
 
+        // Cek apakah dibuka di konteks tidak aman (HTTP biasa di HP)
+        if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+            alert("⚠️ Akses Kamera Membutuhkan HTTPS:\n\nBrowser HP memblokir akses kamera jika dibuka melalui alamat HTTP biasa (http://" + location.host + ").\n\nSolusi:\nSilakan buka website ini melalui link HTTPS (seperti link Localtunnel https://... atau domain HTTPS) agar izin kamera di HP dapat diaktifkan.");
+            return;
+        }
+
         const readerElem = document.getElementById('qrReader');
         const placeholder = document.getElementById('cameraPlaceholder');
 
@@ -318,7 +324,13 @@
             console.error("Gagal memulai scanner:", err);
             placeholder.style.display = 'block';
             readerElem.style.display = 'none';
-            alert("Tidak dapat mengakses kamera: " + (err.message || err) + "\nSilakan periksa izin kamera pada browser Anda atau gunakan input NIS manual.");
+            
+            let errMsg = err.message || err;
+            if (!window.isSecureContext || errMsg.includes('not supported')) {
+                alert("⚠️ Kamera HP Membutuhkan HTTPS:\nBrowser HP otomatis memblokir kamera jika dibuka lewat alamat HTTP (http://" + location.host + ").\n\nSilakan buka melalui tautan HTTPS (seperti Localtunnel https://...) agar kamera HP dapat digunakan.");
+            } else {
+                alert("Tidak dapat mengakses kamera: " + errMsg + "\nSilakan periksa izin kamera pada browser Anda atau gunakan input NIS manual.");
+            }
         });
     }
 

@@ -58,23 +58,38 @@
         }
 
         .rapor-wrapper {
-            padding: 2.5rem 1rem 4rem;
+            padding: 1.5rem 0.5rem 3.5rem;
             display: flex;
-            justify-content: center;
+            justify-content: flex-start;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+            background: #0f172a;
+            box-sizing: border-box;
         }
 
-        /* The Sheet of Paper (A4 Form Factor) */
+        @media (min-width: 840px) {
+            .rapor-wrapper {
+                justify-content: center;
+                padding: 2.5rem 1rem 4rem;
+            }
+        }
+
+        /* The Sheet of Paper (Standard A4 Form Factor: 794px x 1123px) */
         .rapor-sheet {
             background: var(--rapor-paper);
-            width: 100%;
-            max-width: 820px;
+            width: 794px !important;
+            min-width: 794px !important;
+            max-width: 794px !important;
             min-height: 1120px;
             margin: 0 auto;
-            padding: 32px 36px 36px;
-            box-shadow: 0 15px 45px rgba(15, 23, 42, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 28px 32px 32px;
+            box-shadow: 0 15px 45px rgba(15, 23, 42, 0.25), 0 2px 10px rgba(0, 0, 0, 0.12);
             position: relative;
             background-color: #fff;
             color: #111;
+            box-sizing: border-box;
+            flex-shrink: 0;
         }
 
         /* Islamic Ornamental Frame Borders */
@@ -83,6 +98,7 @@
             padding: 18px 22px;
             position: relative;
             background: #fff;
+            box-sizing: border-box;
         }
 
         .islamic-frame::before {
@@ -191,21 +207,24 @@
         .rapor-identity-table {
             width: 100%;
             margin-bottom: 14px;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             color: #0f172a;
+            table-layout: fixed;
+            border-collapse: collapse;
         }
 
         .rapor-identity-table td {
-            padding: 2.5px 4px;
+            padding: 3px 4px;
             vertical-align: top;
+            box-sizing: border-box;
         }
 
         .rapor-identity-table td.label-cell {
             font-weight: 700;
-            width: 15%;
+            width: 14%;
             white-space: nowrap;
             text-transform: uppercase;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: #1e293b;
         }
 
@@ -217,8 +236,10 @@
 
         .rapor-identity-table td.val-cell {
             font-weight: 700;
-            width: 33%;
+            width: 34%;
             color: #0f172a;
+            word-break: break-word;
+            line-height: 1.3;
         }
 
         /* Main Grade Table */
@@ -692,22 +713,28 @@
         </div>
     </header>
 
-    @php
-        // Helper calculation for values
-        $tilawah = $grade->tilawah_membaca ?? ($grade->makharijul_huruf ?? 85);
-        $menulis = $grade->menulis ?? 85;
-        $hafalan = $grade->hafalan ?? ($grade->hafalan_surat ?? 88);
-        $aqidah = $grade->aqidah_akhlak ?? ($grade->adab_akhlak ?? 90);
-        $fiqih = $grade->fiqih ?? 85;
-        $ski = $grade->ski ?? 85;
-        $praktek = $grade->praktek_ibadah ?? 88;
-        $subuh = $grade->didikan_subuh ?? 90;
+    <!-- Mobile Screen Preview Hint -->
+    <div class="mobile-rapor-hint d-md-none text-center py-2 px-3 small no-print" style="background:#090d16;color:#94a3b8;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <i class='bx bx-move-horizontal text-emerald me-1'></i> <span>Geser ke samping untuk melihat lembar rapor utuh A4, atau klik <strong>Download Gambar (JPG)</strong> untuk menyimpan.</span>
+    </div>
 
-        $totalNilai = $tilawah + $menulis + $hafalan + $aqidah + $fiqih + $ski + $praktek + $subuh;
-        $rataRata = round($totalNilai / 8, 1);
+    @php
+        // Helper calculation for values (null jika belum diinput oleh ustadz)
+        $tilawah = $grade ? ($grade->tilawah_membaca ?? $grade->makharijul_huruf) : null;
+        $menulis = $grade ? $grade->menulis : null;
+        $hafalan = $grade ? ($grade->hafalan ?? $grade->hafalan_surat) : null;
+        $aqidah = $grade ? ($grade->aqidah_akhlak ?? $grade->adab_akhlak) : null;
+        $fiqih = $grade ? $grade->fiqih : null;
+        $ski = $grade ? $grade->ski : null;
+        $praktek = $grade ? $grade->praktek_ibadah : null;
+        $subuh = $grade ? $grade->didikan_subuh : null;
+
+        $validScores = array_filter([$tilawah, $menulis, $hafalan, $aqidah, $fiqih, $ski, $praktek, $subuh], fn($v) => !is_null($v));
+        $totalNilai = count($validScores) > 0 ? array_sum($validScores) : null;
+        $rataRata = count($validScores) > 0 ? round($totalNilai / count($validScores), 1) : null;
 
         $waliKelas = $grade->wali_kelas ?? 'TRIO NALDO, A.Md.Kom';
-        $tanggalTerbit = $grade->published_at 
+        $tanggalTerbit = ($grade && $grade->published_at) 
             ? $grade->published_at->translatedFormat('d F Y') 
             : now()->translatedFormat('d F Y');
     @endphp
@@ -732,21 +759,21 @@
 
                 <!-- 1. Kop Resmi Lembaga -->
                 <div class="rapor-header">
-                    <!-- Left Logo: BKSTPQ / Mushalla Al-Muttaqin -->
+                    <!-- Left Logo: BKS TPQ TQA -->
                     <div class="rapor-logo-box">
-                        <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ">
+                        <img src="{{ asset('assets/images/logobkstpq.png') }}" alt="Logo BKS TPQ">
                     </div>
 
                     <!-- Center Text -->
                     <div class="rapor-header-text">
-                        <h1>LAPOR HASIL BELAJAR</h1>
+                        <h1>LAPORAN HASIL BELAJAR</h1>
                         <h2>TPQ MUSHALLA AL-MUTTAQIN</h2>
                         <p>Jln. Sisingamangaraja IV No 2 Kel. Simpang Haru Kec. Padang Timur Kota Padang</p>
                     </div>
 
-                    <!-- Right Logo: Stempel Bulat / Logo Al-Muttaqin -->
+                    <!-- Right Logo: Resmi TPQ Mushalla Al-Muttaqin -->
                     <div class="rapor-logo-box">
-                        <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo Al-Muttaqin" style="border-radius:50%;border:2px solid #065f46;">
+                        <img src="{{ asset('assets/images/logo_almuttaqin.png') }}" alt="Logo TPQ Mushalla Al-Muttaqin" style="border-radius:50%;border:2px solid #065f46;">
                     </div>
                 </div>
 
@@ -880,15 +907,15 @@
                         <!-- Baris Jumlah & Rata-rata -->
                         <tr class="summary-row">
                             <td colspan="2" class="text-center fw-bold">Jumlah</td>
-                            <td class="text-center fw-bold">{{ $totalNilai }}</td>
-                            <td class="text-center fw-bold">{{ \App\Models\Grade::terbilangDigit($totalNilai) }}</td>
+                            <td class="text-center fw-bold">{{ $totalNilai ?? '-' }}</td>
+                            <td class="text-center fw-bold">{{ $totalNilai ? \App\Models\Grade::terbilangDigit($totalNilai) : '-' }}</td>
                             <td class="text-center small fw-bold">Skala 800</td>
                         </tr>
                         <tr class="summary-row">
                             <td colspan="2" class="text-center fw-bold">Rata-rata</td>
-                            <td class="text-center fw-bold">{{ $rataRata }}</td>
-                            <td class="text-center fw-bold">{{ \App\Models\Grade::terbilangDigit($rataRata) }}</td>
-                            <td class="text-center small fw-bold">{{ \App\Models\Grade::getCatatanRataRata($rataRata) }}</td>
+                            <td class="text-center fw-bold">{{ $rataRata ?? '-' }}</td>
+                            <td class="text-center fw-bold">{{ $rataRata ? \App\Models\Grade::terbilangDigit($rataRata) : '-' }}</td>
+                            <td class="text-center small fw-bold">{{ $rataRata ? \App\Models\Grade::getCatatanRataRata($rataRata) : '-' }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -900,7 +927,7 @@
                         <tr>
                             <td rowspan="4" class="label-col">Absensi</td>
                             <td style="width: 38%;">Hadir</td>
-                            <td class="text-center fw-bold">{{ $attendance->hadir ?? 20 }} Hari</td>
+                            <td class="text-center fw-bold">{{ ($attendance && $attendance->hadir > 0) ? $attendance->hadir . ' Hari' : '0 Hari' }}</td>
                         </tr>
                         <tr>
                             <td>Sakit</td>
@@ -921,7 +948,7 @@
                         <tr>
                             <td rowspan="3" class="label-col">Sikap</td>
                             <td style="width: 44%;">Kelakuan</td>
-                            <td class="text-center fw-bold">{{ $grade->kelakuan ?? 'B' }}</td>
+                            <td class="text-center fw-bold">{{ $grade->kelakuan ?? '-' }}</td>
                         </tr>
                         <tr>
                             <td>Kerajinan</td>
@@ -991,15 +1018,23 @@
 
             const element = document.getElementById('raporDocument');
 
-            // Configure html2canvas for sharp 300DPI-like rendering
+            // Simpan posisi scroll sebelum render
+            const originalScrollLeft = window.pageXOffset || document.documentElement.scrollLeft || document.body.scrollLeft || 0;
+            const originalScrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+            window.scrollTo(0, 0);
+
+            // Configure html2canvas for sharp 300DPI-like rendering with desktop canvas emulation
             html2canvas(element, {
-                scale: 2.2, // High resolution
+                scale: 2.2, // Ultra High resolution
                 useCORS: true,
                 backgroundColor: '#ffffff',
                 logging: false,
+                width: 794,
+                windowWidth: 1024, // Memastikan html2canvas mengklon dalam mode desktop tanpa dipengaruhi lebar layar HP
                 scrollX: 0,
                 scrollY: 0
             }).then(canvas => {
+                window.scrollTo(originalScrollLeft, originalScrollTop);
                 const imgData = canvas.toDataURL('image/jpeg', 0.95);
                 const link = document.createElement('a');
                 
@@ -1013,6 +1048,8 @@
                 btn.innerHTML = originalContent;
                 btn.disabled = false;
             }).catch(err => {
+                window.scrollTo(originalScrollLeft, originalScrollTop);
+                console.error("html2canvas error:", err);
                 alert('Gagal mendownload gambar. Silakan gunakan tombol Cetak / Simpan PDF.');
                 btn.innerHTML = originalContent;
                 btn.disabled = false;

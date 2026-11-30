@@ -6,6 +6,7 @@ use App\Models\Attendance;
 use App\Models\Grade;
 use App\Models\Student;
 use App\Models\User;
+use App\Services\StudentPhotoService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -46,14 +47,15 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
+            $request->session()->forget('url.intended');
             $user = Auth::user();
 
             if ($user->isAdmin()) {
-                return redirect()->intended(route('tpq.dashboard'))
+                return redirect()->route('tpq.dashboard')
                     ->with('success', 'Selamat datang kembali, ' . $user->name . '! Anda berhasil masuk ke Dashboard Admin TPQ.');
             }
 
-            return redirect()->intended(route('santri.portal'))
+            return redirect()->route('santri.portal')
                 ->with('success', 'Assalamu\'alaikum, ' . $user->name . '! Selamat datang di Portal Nilai & Kehadiran Santri.');
         }
 
@@ -85,7 +87,7 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'gender' => ['required', 'string', 'in:Laki-laki,Perempuan'],
-            'level' => ['required', 'string', 'in:TPA,Tahsin,Tahfidz'],
+            'level' => ['required', 'string', 'in:TPA,Quran,Al-Qur\'an,Tahsin,Tahfidz'],
             'phone' => ['nullable', 'string', 'max:25'],
             'guardian_name' => ['nullable', 'string', 'max:255'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
@@ -106,7 +108,7 @@ class AuthController extends Controller
 
         $photoPath = null;
         if ($request->hasFile('photo')) {
-            $photoPath = $request->file('photo')->store('students', 'public');
+            $photoPath = StudentPhotoService::processAndStore($request->file('photo'));
         }
 
         // Generate next NIS format: TPQ-YYYY-XXX
@@ -127,31 +129,36 @@ class AuthController extends Controller
             'photo' => $photoPath,
         ]);
 
-        // 2. Initialize initial grade & attendance report
+        // 2. Data nilai otomatis dikosongkan (null) dan kehadiran 0 untuk santri baru
         Grade::create([
             'student_id' => $student->id,
             'semester' => 'Semester Ganjil ' . date('Y') . '/' . (date('Y') + 1),
-            'tilawah_membaca' => 85,
-            'menulis' => 85,
-            'hafalan' => 88,
-            'aqidah_akhlak' => 90,
-            'fiqih' => 85,
-            'ski' => 85,
-            'praktek_ibadah' => 88,
-            'didikan_subuh' => 90,
-            'makharijul_huruf' => 85,
-            'tajwid' => 85,
-            'kelancaran_tartil' => 85,
-            'hafalan_surat' => 88,
-            'adab_akhlak' => 90,
-            'capaian_hafalan' => 'Santri Baru Terdaftar (' . $student->level . ')',
-            'catatan_ustadz' => 'Selamat bergabung di TPQ Mushalla Al-Muttaqin! Semoga istiqomah dalam menuntut ilmu Al-Qur\'an.',
+            'tilawah_membaca' => null,
+            'menulis' => null,
+            'hafalan' => null,
+            'aqidah_akhlak' => null,
+            'fiqih' => null,
+            'ski' => null,
+            'praktek_ibadah' => null,
+            'didikan_subuh' => null,
+            'makharijul_huruf' => null,
+            'tajwid' => null,
+            'kelancaran_tartil' => null,
+            'hafalan_surat' => null,
+            'adab_akhlak' => null,
+            'capaian_hafalan' => null,
+            'catatan_ustadz' => null,
+            'is_published' => false,
+            'kelakuan' => null,
+            'kerajinan' => null,
+            'kebersihan' => null,
+            'wali_kelas' => null,
         ]);
 
         Attendance::create([
             'student_id' => $student->id,
             'bulan' => Carbon::now()->translatedFormat('F Y'),
-            'hadir' => 1,
+            'hadir' => 0,
             'sakit' => 0,
             'izin' => 0,
             'alpa' => 0,

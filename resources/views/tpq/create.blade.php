@@ -39,7 +39,7 @@
                     </div>
                     <div class="d-flex gap-2 mt-3">
                         <i class='bx bxs-check-circle text-emerald fs-5 flex-shrink-0'></i>
-                        <span><strong>Pilihan Program:</strong> TPA (Iqro' & dasar), Tahsin (Standar Tartil Tajwid), atau Tahfidz (Hafalan Al-Qur'an).</span>
+                        <span><strong>Pilihan Program:</strong> Iqro' (Khusus Membaca Iqro'), Al-Qur'an (Khusus Membaca Al-Qur'an), Tahsin (Standar Tartil Tajwid), atau Tahfidz (Hafalan Al-Qur'an).</span>
                     </div>
                     <div class="d-flex gap-2 mt-3">
                         <i class='bx bxs-check-circle text-emerald fs-5 flex-shrink-0'></i>
@@ -102,7 +102,8 @@
                         <label class="tpq-form-label">Program Pembelajaran <span class="text-danger">*</span></label>
                         <select name="level" class="form-select tpq-form-select @error('level') is-invalid @enderror" required>
                             <option value="">-- Pilih Program --</option>
-                            <option value="TPA" {{ old('level') === 'TPA' ? 'selected' : '' }}>TPA (Taman Pendidikan Al-Qur'an / Iqro')</option>
+                            <option value="TPA" {{ old('level') === 'TPA' ? 'selected' : '' }}>Iqro' (Khusus Membaca Iqro')</option>
+                            <option value="Quran" {{ in_array(old('level'), ['Quran', "Al-Qur'an"]) ? 'selected' : '' }}>Al-Qur'an (Khusus Membaca Al-Qur'an)</option>
                             <option value="Tahsin" {{ old('level') === 'Tahsin' ? 'selected' : '' }}>Tahsin (Tartil & Kaidah Tajwid)</option>
                             <option value="Tahfidz" {{ old('level') === 'Tahfidz' ? 'selected' : '' }}>Tahfidz (Hafalan Al-Qur'an Santri)</option>
                         </select>
@@ -159,7 +160,7 @@
                         <label class="tpq-form-label">Foto Profil Santri <span class="badge bg-secondary-subtle text-light ms-1" style="font-size:0.7rem;">Opsional</span></label>
                         <input type="file" name="photo" class="form-control tpq-form-control @error('photo') is-invalid @enderror" accept="image/png,image/jpeg,image/jpg,image/webp">
                         <small class="text-secondary d-block mt-1" style="font-size:0.75rem;">
-                            <i class='bx bx-info-circle me-1'></i>Format: JPG, JPEG, PNG, WEBP (maks. 2MB). Foto akan ditampilkan di rapor portal santri & data master TPQ.
+                            <i class='bx bx-info-circle text-emerald me-1'></i>Format: JPG, JPEG, PNG, WEBP (maks. 2MB). Foto akan <strong>otomatis diproses berlatar Biru resmi pasfoto santri</strong> serta dilengkapi logo BKS TPQ & TPQ Mushalla Al-Muttaqin.
                         </small>
                         @error('photo')
                             <div class="invalid-feedback">{{ $message }}</div>

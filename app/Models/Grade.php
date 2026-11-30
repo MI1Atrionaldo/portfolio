@@ -180,7 +180,7 @@ class Grade extends Model
      */
     public static function getCatatanPredikat($score): string
     {
-        if ($score === null || $score === '') {
+        if ($score === null || $score === '' || $score === '-' || (float) $score <= 0) {
             return '-';
         }
 
@@ -201,7 +201,7 @@ class Grade extends Model
      */
     public static function getCatatanRataRata($rataRata): string
     {
-        if ($rataRata === null || $rataRata === '') {
+        if ($rataRata === null || $rataRata === '' || $rataRata === '-' || (float) $rataRata <= 0) {
             return '-';
         }
 

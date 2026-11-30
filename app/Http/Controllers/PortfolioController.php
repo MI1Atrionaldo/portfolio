@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Article;
 use App\Models\Project;
 use App\Models\Student;
 use Illuminate\Http\Request;
@@ -16,7 +17,13 @@ class PortfolioController extends Controller
         $tahfidzStudents = Student::where('level', 'Tahfidz')->count();
         $tahsinStudents = Student::where('level', 'Tahsin')->count();
         $tpaStudents = Student::where('level', 'TPA')->count();
+        $quranStudents = Student::whereIn('level', ['Quran', "Al-Qur'an"])->count();
         $recentStudents = Student::latest('id')->take(4)->get();
+
+        $recentArticles = Article::published()
+            ->latest('published_at')
+            ->take(3)
+            ->get();
 
         return view('home', compact(
             'totalStudents', 
@@ -24,7 +31,9 @@ class PortfolioController extends Controller
             'tahfidzStudents', 
             'tahsinStudents', 
             'tpaStudents', 
-            'recentStudents'
+            'quranStudents',
+            'recentStudents',
+            'recentArticles'
         ));
     }
 

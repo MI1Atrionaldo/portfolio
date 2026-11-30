@@ -55,111 +55,177 @@
             </div>
 
             <div class="portal-nav">
-                <div class="portal-nav-label">Menu Utama</div>
-                
-                <a href="{{ route('tpq.dashboard') }}" class="portal-nav-link {{ request()->routeIs('tpq.dashboard') ? 'active' : '' }}">
+                <!-- Dashboard Utama (Single Link) -->
+                <a href="{{ route('tpq.dashboard') }}" class="portal-nav-link {{ request()->routeIs('tpq.dashboard') ? 'active' : '' }} mb-3">
                     <i class='bx bxs-dashboard'></i>
-                    <span>Dashboard</span>
-                </a>
-                
-                <a href="{{ route('tpq.students') }}" class="portal-nav-link {{ request()->routeIs('tpq.students*') && !request()->routeIs('tpq.students.create') ? 'active' : '' }}">
-                    <i class='bx bxs-user-detail'></i>
-                    <span class="flex-grow-1">Data Siswa</span>
-                    @php
-                        $badgeCount = \App\Models\Student::count();
-                    @endphp
-                    <span class="badge bg-emerald-subtle text-emerald rounded-pill px-2" style="font-size:0.72rem;background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);">{{ $badgeCount }}</span>
+                    <span>Dashboard Utama</span>
                 </a>
 
-                <a href="{{ route('tpq.students.create') }}" class="portal-nav-link {{ request()->routeIs('tpq.students.create') ? 'active' : '' }}">
-                    <i class='bx bx-user-plus'></i>
-                    <span>Tambah Siswa</span>
-                </a>
-
-                <a href="{{ route('tpq.attendance.scanner') }}" class="portal-nav-link {{ request()->routeIs('tpq.attendance*') ? 'active' : '' }}">
-                    <i class="portal-nav-icon-wrap d-inline-flex align-items-center justify-content-center" style="color:#10b981;font-size:1.25rem;width:1.5rem;font-style:normal;">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1.25rem" height="1.25rem" fill="currentColor">
-                            <path fill-rule="evenodd" d="M2 2h7v7H2V2zm1 1v5h5V3H3zm1 1h3v3H4V4zM15 2h7v7h-7V2zm1 1v5h5V3h-5zm1 1h3v3h-3V4zM2 15h7v7H2v-7zm1 1v5h5v-5H3zm1 1h3v3H4v-3zm9-13h2v4h-2V2zm-1 5h4v2h-4V7zm1 4h2v2h-2v-2zM2 11h4v2H2v-2zm5 0h2v2H7v-2zm8 0h3v2h-3v-2zm4 0h3v2h-3v-2zm-9 4h2v4h-2v-4zm3 0h2v2h-2v-2zm2 2h3v2h-3v-2zm-2 2h2v2h-2v-2zm4 0h3v2h-3v-2zm-2 2h2v2h-2v-2zm-5 0h2v2h-2v-2zm-3-2h2v2h-2v-2z"/>
-                        </svg>
-                    </i>
-                    <span class="flex-grow-1">Presensi QR Santri</span>
-                    <span class="badge bg-emerald-subtle text-emerald rounded-pill px-2" style="font-size:0.7rem;">Scan</span>
-                </a>
-
-                <a href="{{ route('tpq.students.all-cards') }}" class="portal-nav-link" target="_blank">
-                    <i class='bx bx-id-card' style="color:#f59e0b;"></i>
-                    <span>Cetak Kartu QR</span>
-                </a>
-
-                <a href="{{ route('tpq.materials.index') }}" class="portal-nav-link {{ request()->routeIs('tpq.materials*') ? 'active' : '' }}">
-                    <i class='bx bxs-graduation' style="color:#a855f7;"></i>
-                    <span class="flex-grow-1">Materi & Kuis</span>
-                    @php
-                        $matCount = \App\Models\LearningMaterial::count();
-                    @endphp
-                    <span class="badge rounded-pill px-2" style="font-size:0.72rem;background:rgba(168,85,247,0.18);color:#c084fc;border:1px solid rgba(168,85,247,0.3);">{{ $matCount }}</span>
-                </a>
-
-                <div class="portal-nav-label mt-3 d-flex align-items-center justify-content-between">
-                    <span>Manajemen Kas</span>
-                    <span class="badge rounded-pill px-2" style="font-size:0.65rem;background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.3);">Keuangan</span>
+                @php
+                    $isKesiswaanActive = (request()->routeIs('tpq.students*') && !request()->has('level')) || request()->routeIs('tpq.attendance*');
+                    $studentCount = \App\Models\Student::count();
+                @endphp
+                <!-- Group 1: Kesiswaan & Presensi -->
+                <div class="portal-nav-dropdown">
+                    <button type="button" class="portal-nav-dropdown-toggle {{ $isKesiswaanActive ? 'has-active' : '' }}" data-bs-toggle="collapse" data-bs-target="#dropdownKesiswaan" aria-expanded="{{ $isKesiswaanActive ? 'true' : 'false' }}">
+                        <i class='bx bxs-user-detail nav-icon' style="color:#10b981;"></i>
+                        <span class="flex-grow-1">Kesiswaan</span>
+                        <span class="badge bg-emerald-subtle text-emerald rounded-pill px-2 me-1" style="font-size:0.7rem;background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);">{{ $studentCount }}</span>
+                        <i class='bx bx-chevron-down dropdown-arrow'></i>
+                    </button>
+                    <div class="collapse {{ $isKesiswaanActive ? 'show' : '' }}" id="dropdownKesiswaan">
+                        <div class="portal-nav-submenu">
+                            <a href="{{ route('tpq.students') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.students') && !request('level') ? 'active' : '' }}">
+                                <i class='bx bx-list-ul'></i>
+                                <span>Data Siswa</span>
+                            </a>
+                            <a href="{{ route('tpq.students.create') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.students.create') ? 'active' : '' }}">
+                                <i class='bx bx-user-plus'></i>
+                                <span>Tambah Siswa</span>
+                            </a>
+                            <a href="{{ route('tpq.attendance.scanner') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.attendance*') ? 'active' : '' }}">
+                                <i class='bx bx-scan'></i>
+                                <span>Presensi QR Scan</span>
+                            </a>
+                            <a href="{{ route('tpq.students.all-cards') }}" class="portal-nav-sublink" target="_blank">
+                                <i class='bx bx-id-card' style="color:#fbbf24;"></i>
+                                <span>Cetak Kartu QR</span>
+                                <i class='bx bx-link-external ms-auto text-muted' style="font-size:0.75rem;"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
-                <a href="{{ route('tpq.spp.index') }}" class="portal-nav-link {{ request()->routeIs('tpq.spp*') ? 'active' : '' }}">
-                    <i class='bx bx-wallet-alt' style="color:#10b981;"></i>
-                    <span class="flex-grow-1">Kas SPP Santri</span>
-                    <span class="badge rounded-pill px-2" style="font-size:0.7rem;background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.3);">15 Rb</span>
-                </a>
+                @php
+                    $isProgramActive = request()->routeIs('tpq.students') && request()->has('level');
+                @endphp
+                <!-- Group 2: Program Belajar -->
+                <div class="portal-nav-dropdown">
+                    <button type="button" class="portal-nav-dropdown-toggle {{ $isProgramActive ? 'has-active' : '' }}" data-bs-toggle="collapse" data-bs-target="#dropdownProgram" aria-expanded="{{ $isProgramActive ? 'true' : 'false' }}">
+                        <i class='bx bx-book-bookmark nav-icon' style="color:#fbbf24;"></i>
+                        <span class="flex-grow-1">Program Belajar</span>
+                        <i class='bx bx-chevron-down dropdown-arrow'></i>
+                    </button>
+                    <div class="collapse {{ $isProgramActive ? 'show' : '' }}" id="dropdownProgram">
+                        <div class="portal-nav-submenu">
+                            <a href="{{ route('tpq.students', ['level' => 'Tahfidz']) }}" class="portal-nav-sublink {{ request('level') === 'Tahfidz' ? 'active' : '' }}">
+                                <i class='bx bxs-medal' style="color:#fbbf24;"></i>
+                                <span>Tahfidz Qur'an</span>
+                            </a>
+                            <a href="{{ route('tpq.students', ['level' => 'Tahsin']) }}" class="portal-nav-sublink {{ request('level') === 'Tahsin' ? 'active' : '' }}">
+                                <i class='bx bx-microphone' style="color:#38bdf8;"></i>
+                                <span>Tahsin Tartil</span>
+                            </a>
+                            <a href="{{ route('tpq.students', ['level' => 'TPA']) }}" class="portal-nav-sublink {{ request('level') === 'TPA' ? 'active' : '' }}">
+                                <i class='bx bx-book-open' style="color:#34d399;"></i>
+                                <span>Khusus Iqro'</span>
+                            </a>
+                            <a href="{{ route('tpq.students', ['level' => 'Quran']) }}" class="portal-nav-sublink {{ in_array(request('level'), ['Quran', 'Al-Qur\'an']) ? 'active' : '' }}">
+                                <i class='bx bx-book-bookmark' style="color:#c084fc;"></i>
+                                <span>Khusus Al-Qur'an</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
-                <a href="{{ route('tpq.cash.index') }}" class="portal-nav-link {{ request()->routeIs('tpq.cash*') ? 'active' : '' }}">
-                    <i class='bx bx-book-content' style="color:#38bdf8;"></i>
-                    <span class="flex-grow-1">Buku Kas Umum</span>
-                    <span class="badge rounded-pill px-2" style="font-size:0.7rem;background:rgba(56,189,248,0.18);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);">Kas</span>
-                </a>
+                @php
+                    $isFinanceActive = request()->routeIs('tpq.spp*') || request()->routeIs('tpq.cash*');
+                @endphp
+                <!-- Group 3: Keuangan & Kas -->
+                <div class="portal-nav-dropdown">
+                    <button type="button" class="portal-nav-dropdown-toggle {{ $isFinanceActive ? 'has-active' : '' }}" data-bs-toggle="collapse" data-bs-target="#dropdownFinance" aria-expanded="{{ $isFinanceActive ? 'true' : 'false' }}">
+                        <i class='bx bx-wallet-alt nav-icon' style="color:#10b981;"></i>
+                        <span class="flex-grow-1">Kas & Keuangan</span>
+                        <span class="badge rounded-pill px-2 me-1" style="font-size:0.68rem;background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.3);">Kas</span>
+                        <i class='bx bx-chevron-down dropdown-arrow'></i>
+                    </button>
+                    <div class="collapse {{ $isFinanceActive ? 'show' : '' }}" id="dropdownFinance">
+                        <div class="portal-nav-submenu">
+                            <a href="{{ route('tpq.spp.index') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.spp.index') ? 'active' : '' }}">
+                                <i class='bx bx-money'></i>
+                                <span>Kas SPP Santri</span>
+                                <span class="badge rounded-pill px-1.5 ms-auto" style="font-size:0.65rem;background:rgba(16,185,129,0.2);color:#34d399;">15 Rb</span>
+                            </a>
+                            <a href="{{ route('tpq.spp.report') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.spp.report') ? 'active' : '' }}">
+                                <i class='bx bx-file'></i>
+                                <span>Laporan Rekap SPP</span>
+                            </a>
+                            <a href="{{ route('tpq.cash.index') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.cash.index') ? 'active' : '' }}">
+                                <i class='bx bx-book-content'></i>
+                                <span>Buku Kas Umum</span>
+                            </a>
+                            <a href="{{ route('tpq.cash.report') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.cash.report') ? 'active' : '' }}">
+                                <i class='bx bx-line-chart'></i>
+                                <span>Rekap Arus Kas</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
-                <div class="portal-nav-label mt-2">Program Belajar</div>
+                @php
+                    $isContentActive = request()->routeIs('tpq.materials*') || request()->routeIs('tpq.articles*');
+                    $matCount = \App\Models\LearningMaterial::count();
+                    $articleCount = \App\Models\Article::count();
+                @endphp
+                <!-- Group 4: Materi & Dokumentasi Cerita -->
+                <div class="portal-nav-dropdown">
+                    <button type="button" class="portal-nav-dropdown-toggle {{ $isContentActive ? 'has-active' : '' }}" data-bs-toggle="collapse" data-bs-target="#dropdownContent" aria-expanded="{{ $isContentActive ? 'true' : 'false' }}">
+                        <i class='bx bxs-graduation nav-icon' style="color:#a855f7;"></i>
+                        <span class="flex-grow-1">Materi & Cerita</span>
+                        <span class="badge rounded-pill px-2 me-1" style="font-size:0.68rem;background:rgba(168,85,247,0.18);color:#c084fc;border:1px solid rgba(168,85,247,0.3);">{{ $matCount + $articleCount }}</span>
+                        <i class='bx bx-chevron-down dropdown-arrow'></i>
+                    </button>
+                    <div class="collapse {{ $isContentActive ? 'show' : '' }}" id="dropdownContent">
+                        <div class="portal-nav-submenu">
+                            <a href="{{ route('tpq.materials.index') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.materials*') ? 'active' : '' }}">
+                                <i class='bx bx-book-reader'></i>
+                                <span>Materi & Kuis Ceria</span>
+                            </a>
+                            <a href="{{ route('tpq.articles.index') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.articles.index') ? 'active' : '' }}">
+                                <i class='bx bx-news'></i>
+                                <span>Artikel & Cerita TPQ</span>
+                            </a>
+                            <a href="{{ route('tpq.articles.create') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.articles.create') ? 'active' : '' }}">
+                                <i class='bx bx-edit-alt'></i>
+                                <span>Tulis Cerita Baru</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
-                <a href="{{ route('tpq.students', ['level' => 'Tahfidz']) }}" class="portal-nav-link {{ request('level') === 'Tahfidz' ? 'active' : '' }}">
-                    <i class='bx bx-book-bookmark' style="color:#fbbf24;"></i>
-                    <span>Tahfidz Qur'an</span>
-                </a>
-
-                <a href="{{ route('tpq.students', ['level' => 'Tahsin']) }}" class="portal-nav-link {{ request('level') === 'Tahsin' ? 'active' : '' }}">
-                    <i class='bx bx-microphone' style="color:#38bdf8;"></i>
-                    <span>Tahsin Tartil</span>
-                </a>
-
-                <a href="{{ route('tpq.students', ['level' => 'TPA']) }}" class="portal-nav-link {{ request('level') === 'TPA' ? 'active' : '' }}">
-                    <i class='bx bx-book-open' style="color:#34d399;"></i>
-                    <span>TPA / Iqro'</span>
-                </a>
-
-                <div class="portal-nav-label mt-2">Akses & Integrasi</div>
-
-                <a href="{{ route('santri.portal') }}" class="portal-nav-link" target="_blank">
-                    <i class='bx bx-book-reader' style="color:#10b981;"></i>
-                    <span>Lihat Portal Santri</span>
-                    <i class='bx bx-link-external ms-auto text-muted' style="font-size:0.85rem;"></i>
-                </a>
-
-                <a href="{{ route('home') }}" class="portal-nav-link">
-                    <i class='bx bx-globe'></i>
-                    <span>Web Publik Utama</span>
-                    <i class='bx bx-link-external ms-auto text-muted' style="font-size:0.85rem;"></i>
-                </a>
-
-                <a href="{{ route('contact') }}" class="portal-nav-link">
-                    <i class='bx bx-envelope'></i>
-                    <span>Kotak Pesan</span>
-                </a>
-
-                <div class="portal-nav-label mt-2">Pengaturan Akun</div>
-
-                <a href="{{ route('tpq.profile') }}" class="portal-nav-link {{ request()->routeIs('tpq.profile*') ? 'active' : '' }}">
-                    <i class='bx bx-user-pin' style="color:#38bdf8;"></i>
-                    <span class="flex-grow-1">Profil & Sandi Admin</span>
-                    <span class="badge rounded-pill px-2" style="font-size:0.68rem;background:rgba(56,189,248,0.18);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);">Akun</span>
-                </a>
+                @php
+                    $isSettingActive = request()->routeIs('tpq.profile*');
+                @endphp
+                <!-- Group 5: Akses & Pengaturan -->
+                <div class="portal-nav-dropdown">
+                    <button type="button" class="portal-nav-dropdown-toggle {{ $isSettingActive ? 'has-active' : '' }}" data-bs-toggle="collapse" data-bs-target="#dropdownSetting" aria-expanded="{{ $isSettingActive ? 'true' : 'false' }}">
+                        <i class='bx bx-cog nav-icon' style="color:#38bdf8;"></i>
+                        <span class="flex-grow-1">Akses & Akun</span>
+                        <i class='bx bx-chevron-down dropdown-arrow'></i>
+                    </button>
+                    <div class="collapse {{ $isSettingActive ? 'show' : '' }}" id="dropdownSetting">
+                        <div class="portal-nav-submenu">
+                            <a href="{{ route('tpq.profile') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.profile*') ? 'active' : '' }}">
+                                <i class='bx bx-user-pin'></i>
+                                <span>Profil & Sandi Admin</span>
+                            </a>
+                            <a href="{{ route('santri.portal') }}" class="portal-nav-sublink" target="_blank">
+                                <i class='bx bx-book-reader' style="color:#10b981;"></i>
+                                <span>Portal Nilai Santri</span>
+                                <i class='bx bx-link-external ms-auto text-muted' style="font-size:0.75rem;"></i>
+                            </a>
+                            <a href="{{ route('home') }}" class="portal-nav-sublink" target="_blank">
+                                <i class='bx bx-globe'></i>
+                                <span>Web Publik Utama</span>
+                                <i class='bx bx-link-external ms-auto text-muted' style="font-size:0.75rem;"></i>
+                            </a>
+                            <a href="{{ route('contact') }}" class="portal-nav-sublink">
+                                <i class='bx bx-envelope'></i>
+                                <span>Kotak Pesan Publik</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Sidebar User Profile Footer -->

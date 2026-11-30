@@ -61,41 +61,47 @@ class CashTransactionController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        // Financial Statistics (Integrated with SPP Santri)
-        $totalCurrentBalance = CashTransaction::currentBalance(); // Total Kas Riil TPQ
+        // Financial Statistics (Integrated with SPP Santri) - Optimized single-query aggregations
+        $generalTotals = CashTransaction::selectRaw("
+            COALESCE(SUM(CASE WHEN type = ? THEN amount ELSE 0 END), 0) as total_in,
+            COALESCE(SUM(CASE WHEN type = ? THEN amount ELSE 0 END), 0) as total_out
+        ", [CashTransaction::TYPE_IN, CashTransaction::TYPE_OUT])->first();
+
+        $generalIncomeAllTime = (int) ($generalTotals->total_in ?? 0);
+        $generalExpenseAllTime = (int) ($generalTotals->total_out ?? 0);
         $sppTotalAllTime = CashTransaction::sppTotalIncome();
-        $generalIncomeAllTime = CashTransaction::generalTotalIncome();
-        $generalExpenseAllTime = CashTransaction::generalTotalExpense();
+        $totalCurrentBalance = ($generalIncomeAllTime + $sppTotalAllTime) - $generalExpenseAllTime;
 
         // Selected month stats
-        $monthQueryIn = CashTransaction::where('type', CashTransaction::TYPE_IN);
-        $monthQueryOut = CashTransaction::where('type', CashTransaction::TYPE_OUT);
-
+        $monthQuery = CashTransaction::query();
         if ($selectedYear) {
-            $monthQueryIn->whereYear('transaction_date', $selectedYear);
-            $monthQueryOut->whereYear('transaction_date', $selectedYear);
+            $monthQuery->whereYear('transaction_date', $selectedYear);
         }
         if ($selectedMonth) {
-            $monthQueryIn->whereMonth('transaction_date', $selectedMonth);
-            $monthQueryOut->whereMonth('transaction_date', $selectedMonth);
+            $monthQuery->whereMonth('transaction_date', $selectedMonth);
         }
 
-        $generalIncomeThisMonth = (int) $monthQueryIn->sum('amount');
+        $monthTotals = (clone $monthQuery)->selectRaw("
+            COALESCE(SUM(CASE WHEN type = ? THEN amount ELSE 0 END), 0) as month_in,
+            COALESCE(SUM(CASE WHEN type = ? THEN amount ELSE 0 END), 0) as month_out
+        ", [CashTransaction::TYPE_IN, CashTransaction::TYPE_OUT])->first();
+
+        $generalIncomeThisMonth = (int) ($monthTotals->month_in ?? 0);
+        $expenseThisMonth = (int) ($monthTotals->month_out ?? 0);
         $sppThisMonth = CashTransaction::sppTotalIncome($selectedYear, $selectedMonth);
-        $incomeThisMonth = $generalIncomeThisMonth + $sppThisMonth; // Total Pemasukan Kas Gabungan
-        $expenseThisMonth = (int) $monthQueryOut->sum('amount');
+        $incomeThisMonth = $generalIncomeThisMonth + $sppThisMonth;
         $netThisMonth = $incomeThisMonth - $expenseThisMonth;
 
         // Year stats
-        $sppThisYear = CashTransaction::sppTotalIncome($selectedYear, null);
-        $generalIncomeThisYear = (int) CashTransaction::where('type', CashTransaction::TYPE_IN)
-            ->whereYear('transaction_date', $selectedYear)
-            ->sum('amount');
-        $incomeThisYear = $generalIncomeThisYear + $sppThisYear;
+        $yearTotals = CashTransaction::whereYear('transaction_date', $selectedYear)->selectRaw("
+            COALESCE(SUM(CASE WHEN type = ? THEN amount ELSE 0 END), 0) as year_in,
+            COALESCE(SUM(CASE WHEN type = ? THEN amount ELSE 0 END), 0) as year_out
+        ", [CashTransaction::TYPE_IN, CashTransaction::TYPE_OUT])->first();
 
-        $expenseThisYear = (int) CashTransaction::where('type', CashTransaction::TYPE_OUT)
-            ->whereYear('transaction_date', $selectedYear)
-            ->sum('amount');
+        $generalIncomeThisYear = (int) ($yearTotals->year_in ?? 0);
+        $expenseThisYear = (int) ($yearTotals->year_out ?? 0);
+        $sppThisYear = CashTransaction::sppTotalIncome($selectedYear, null);
+        $incomeThisYear = $generalIncomeThisYear + $sppThisYear;
 
         $monthNames = [
             1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
@@ -227,16 +233,35 @@ class CashTransactionController extends Controller
      */
     public function destroy(CashTransaction $cash)
     {
-        $code = $cash->transaction_code;
-        $desc = $cash->description;
+        try {
+            $code = $cash->transaction_code;
+            $desc = $cash->description;
 
-        if ($cash->receipt_photo && Storage::disk('public')->exists($cash->receipt_photo)) {
-            Storage::disk('public')->delete($cash->receipt_photo);
+            if ($cash->receipt_photo && Storage::disk('public')->exists($cash->receipt_photo)) {
+                Storage::disk('public')->delete($cash->receipt_photo);
+            }
+
+            $cash->delete();
+
+            return redirect()->back()->with('success', "Transaksi kas {$code} ({$desc}) berhasil dihapus dari pembukuan.");
+        } catch (\Throwable $e) {
+            return redirect()->back()->withErrors(['Gagal menghapus transaksi kas: ' . $e->getMessage()]);
         }
+    }
 
-        $cash->delete();
-
-        return redirect()->back()->with('success', "Transaksi kas {$code} ({$desc}) telah dihapus dari pembukuan.");
+    /**
+     * Fallback jika request DELETE dikirim ke /tpq/cash dengan form payload cash_id.
+     */
+    public function destroyFallback(Request $request)
+    {
+        $cashId = $request->input('cash_id');
+        if ($cashId) {
+            $cash = CashTransaction::find($cashId);
+            if ($cash) {
+                return $this->destroy($cash);
+            }
+        }
+        return redirect()->route('tpq.cash.index')->withErrors(['Pilih data transaksi kas yang ingin dihapus terlebih dahulu.']);
     }
 
     /**

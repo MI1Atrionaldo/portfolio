@@ -45,9 +45,11 @@
     $initials = strtoupper(substr($student->name, 0, 2));
     $isTahfidz = $student->level === 'Tahfidz';
     $isTahsin = $student->level === 'Tahsin';
+    $isQuran = in_array($student->level, ['Quran', "Al-Qur'an"]);
     $avatarGradient = $isTahfidz 
         ? 'linear-gradient(135deg, #f59e0b, #d97706)' 
-        : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' : 'linear-gradient(135deg, #10b981, #059669)');
+        : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' 
+        : ($isQuran ? 'linear-gradient(135deg, #a855f7, #7c3aed)' : 'linear-gradient(135deg, #10b981, #059669)'));
 @endphp
 
 <!-- Hero Profile Banner Card -->
@@ -72,8 +74,10 @@
                         <span class="badge-program-tahfidz"><i class='bx bxs-medal'></i> Tahfidz Santri</span>
                     @elseif($student->level === 'Tahsin')
                         <span class="badge-program-tahsin"><i class='bx bx-microphone'></i> Tahsin Tartil</span>
+                    @elseif(in_array($student->level, ['Quran', "Al-Qur'an"]))
+                        <span class="badge-program-quran"><i class='bx bx-book-bookmark'></i> Al-Qur'an</span>
                     @else
-                        <span class="badge-program-tpa"><i class='bx bx-book-open'></i> TPA / Iqro'</span>
+                        <span class="badge-program-tpa"><i class='bx bx-book-open'></i> Iqro'</span>
                     @endif
 
                     @if($student->status === 'Aktif')
@@ -234,10 +238,16 @@
                         <div class="text-end">
                             <small class="text-secondary d-block">Nilai Rata-Rata & Predikat:</small>
                             <div class="d-flex align-items-center justify-content-end gap-2">
-                                <span class="h4 text-emerald fw-bold mb-0">{{ $grade->rata_rata }}</span>
-                                <span class="badge bg-warning text-dark px-2 py-1 fw-bold" style="font-size:0.8rem;">
-                                    {{ \App\Models\Grade::getCatatanRataRata($grade->rata_rata) }}
-                                </span>
+                                @if($grade->rata_rata > 0)
+                                    <span class="h4 text-emerald fw-bold mb-0">{{ $grade->rata_rata }}</span>
+                                    <span class="badge bg-warning text-dark px-2 py-1 fw-bold" style="font-size:0.8rem;">
+                                        {{ \App\Models\Grade::getCatatanRataRata($grade->rata_rata) }}
+                                    </span>
+                                @else
+                                    <span class="badge bg-secondary-subtle text-secondary px-2 py-1 fw-bold" style="font-size:0.8rem;">
+                                        <i class='bx bx-time me-1'></i> Belum Ada Nilai
+                                    </span>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -526,7 +536,8 @@
                     <div class="mb-3">
                         <label class="tpq-form-label" for="progLevel">Program Bimbingan <span class="text-danger">*</span></label>
                         <select name="level" id="progLevel" class="form-select tpq-form-control" required>
-                            <option value="TPA" {{ $student->level === 'TPA' ? 'selected' : '' }}>TPA / Iqro' Dasar</option>
+                            <option value="TPA" {{ $student->level === 'TPA' ? 'selected' : '' }}>Iqro' (Khusus Membaca Iqro')</option>
+                            <option value="Quran" {{ in_array($student->level, ['Quran', "Al-Qur'an"]) ? 'selected' : '' }}>Al-Qur'an (Khusus Membaca Al-Qur'an)</option>
                             <option value="Tahsin" {{ $student->level === 'Tahsin' ? 'selected' : '' }}>Tahsin Tilawah Tartil</option>
                             <option value="Tahfidz" {{ $student->level === 'Tahfidz' ? 'selected' : '' }}>Tahfidz Juz 'Amma</option>
                         </select>
@@ -585,50 +596,50 @@
                         <div class="row g-3">
                             <!-- 1. Tilawah / Membaca -->
                             <div class="col-12 col-sm-6 col-md-3">
-                                <label class="tpq-form-label" for="valTilawah">1. Tilawah / Baca <span class="text-danger">*</span></label>
-                                <input type="number" step="0.5" min="0" max="100" name="tilawah_membaca" id="valTilawah" class="form-control tpq-form-control" value="{{ old('tilawah_membaca', $grade->tilawah_membaca ?? ($grade->makharijul_huruf ?? 85)) }}" required>
+                                <label class="tpq-form-label" for="valTilawah">1. Tilawah / Baca</label>
+                                <input type="number" step="0.5" min="0" max="100" name="tilawah_membaca" id="valTilawah" class="form-control tpq-form-control" value="{{ old('tilawah_membaca', $grade->tilawah_membaca ?? '') }}" placeholder="0 - 100">
                             </div>
 
                             <!-- 2. Menulis -->
                             <div class="col-12 col-sm-6 col-md-3">
-                                <label class="tpq-form-label" for="valMenulis">2. Menulis <span class="text-danger">*</span></label>
-                                <input type="number" step="0.5" min="0" max="100" name="menulis" id="valMenulis" class="form-control tpq-form-control" value="{{ old('menulis', $grade->menulis ?? 85) }}" required>
+                                <label class="tpq-form-label" for="valMenulis">2. Menulis</label>
+                                <input type="number" step="0.5" min="0" max="100" name="menulis" id="valMenulis" class="form-control tpq-form-control" value="{{ old('menulis', $grade->menulis ?? '') }}" placeholder="0 - 100">
                             </div>
 
                             <!-- 3. Hafalan -->
                             <div class="col-12 col-sm-6 col-md-3">
-                                <label class="tpq-form-label" for="valHafalanTpa">3. Hafalan <span class="text-danger">*</span></label>
-                                <input type="number" step="0.5" min="0" max="100" name="hafalan" id="valHafalanTpa" class="form-control tpq-form-control" value="{{ old('hafalan', $grade->hafalan ?? ($grade->hafalan_surat ?? 88)) }}" required>
+                                <label class="tpq-form-label" for="valHafalanTpa">3. Hafalan</label>
+                                <input type="number" step="0.5" min="0" max="100" name="hafalan" id="valHafalanTpa" class="form-control tpq-form-control" value="{{ old('hafalan', $grade->hafalan ?? '') }}" placeholder="0 - 100">
                             </div>
 
                             <!-- 4. Aqidah Akhlak -->
                             <div class="col-12 col-sm-6 col-md-3">
-                                <label class="tpq-form-label" for="valAqidah">4. Aqidah Akhlak <span class="text-danger">*</span></label>
-                                <input type="number" step="0.5" min="0" max="100" name="aqidah_akhlak" id="valAqidah" class="form-control tpq-form-control" value="{{ old('aqidah_akhlak', $grade->aqidah_akhlak ?? ($grade->adab_akhlak ?? 90)) }}" required>
+                                <label class="tpq-form-label" for="valAqidah">4. Aqidah Akhlak</label>
+                                <input type="number" step="0.5" min="0" max="100" name="aqidah_akhlak" id="valAqidah" class="form-control tpq-form-control" value="{{ old('aqidah_akhlak', $grade->aqidah_akhlak ?? '') }}" placeholder="0 - 100">
                             </div>
 
                             <!-- 5. Fiqih -->
                             <div class="col-12 col-sm-6 col-md-3">
-                                <label class="tpq-form-label" for="valFiqih">5. Fiqih <span class="text-danger">*</span></label>
-                                <input type="number" step="0.5" min="0" max="100" name="fiqih" id="valFiqih" class="form-control tpq-form-control" value="{{ old('fiqih', $grade->fiqih ?? 85) }}" required>
+                                <label class="tpq-form-label" for="valFiqih">5. Fiqih</label>
+                                <input type="number" step="0.5" min="0" max="100" name="fiqih" id="valFiqih" class="form-control tpq-form-control" value="{{ old('fiqih', $grade->fiqih ?? '') }}" placeholder="0 - 100">
                             </div>
 
                             <!-- 6. SKI -->
                             <div class="col-12 col-sm-6 col-md-3">
-                                <label class="tpq-form-label" for="valSki">6. SKI (Sejarah Islam) <span class="text-danger">*</span></label>
-                                <input type="number" step="0.5" min="0" max="100" name="ski" id="valSki" class="form-control tpq-form-control" value="{{ old('ski', $grade->ski ?? 85) }}" required>
+                                <label class="tpq-form-label" for="valSki">6. SKI (Sejarah Islam)</label>
+                                <input type="number" step="0.5" min="0" max="100" name="ski" id="valSki" class="form-control tpq-form-control" value="{{ old('ski', $grade->ski ?? '') }}" placeholder="0 - 100">
                             </div>
 
                             <!-- 7. Praktek Ibadah -->
                             <div class="col-12 col-sm-6 col-md-3">
-                                <label class="tpq-form-label" for="valPraktek">7. Praktek Ibadah <span class="text-danger">*</span></label>
-                                <input type="number" step="0.5" min="0" max="100" name="praktek_ibadah" id="valPraktek" class="form-control tpq-form-control" value="{{ old('praktek_ibadah', $grade->praktek_ibadah ?? 88) }}" required>
+                                <label class="tpq-form-label" for="valPraktek">7. Praktek Ibadah</label>
+                                <input type="number" step="0.5" min="0" max="100" name="praktek_ibadah" id="valPraktek" class="form-control tpq-form-control" value="{{ old('praktek_ibadah', $grade->praktek_ibadah ?? '') }}" placeholder="0 - 100">
                             </div>
 
                             <!-- 8. Didikan Subuh -->
                             <div class="col-12 col-sm-6 col-md-3">
-                                <label class="tpq-form-label" for="valSubuh">8. Didikan Subuh <span class="text-danger">*</span></label>
-                                <input type="number" step="0.5" min="0" max="100" name="didikan_subuh" id="valSubuh" class="form-control tpq-form-control" value="{{ old('didikan_subuh', $grade->didikan_subuh ?? 90) }}" required>
+                                <label class="tpq-form-label" for="valSubuh">8. Didikan Subuh</label>
+                                <input type="number" step="0.5" min="0" max="100" name="didikan_subuh" id="valSubuh" class="form-control tpq-form-control" value="{{ old('didikan_subuh', $grade->didikan_subuh ?? '') }}" placeholder="0 - 100">
                             </div>
                         </div>
                     </div>
@@ -671,15 +682,15 @@
                         <div class="row g-3">
                             <div class="col-12 col-sm-4">
                                 <label class="tpq-form-label" for="valKelakuan">Nilai Kelakuan</label>
-                                <input type="text" name="kelakuan" id="valKelakuan" class="form-control tpq-form-control" value="{{ old('kelakuan', $grade->kelakuan ?? 'B') }}" placeholder="Contoh: Baik / A / B">
+                                <input type="text" name="kelakuan" id="valKelakuan" class="form-control tpq-form-control" value="{{ old('kelakuan', $grade->kelakuan ?? '') }}" placeholder="Contoh: Baik / A / B">
                             </div>
                             <div class="col-12 col-sm-4">
                                 <label class="tpq-form-label" for="valKerajinan">Nilai Kerajinan</label>
-                                <input type="text" name="kerajinan" id="valKerajinan" class="form-control tpq-form-control" value="{{ old('kerajinan', $grade->kerajinan ?? 'B') }}" placeholder="Contoh: Baik / A / B">
+                                <input type="text" name="kerajinan" id="valKerajinan" class="form-control tpq-form-control" value="{{ old('kerajinan', $grade->kerajinan ?? '') }}" placeholder="Contoh: Baik / A / B">
                             </div>
                             <div class="col-12 col-sm-4">
                                 <label class="tpq-form-label" for="valKebersihan">Nilai Kebersihan</label>
-                                <input type="text" name="kebersihan" id="valKebersihan" class="form-control tpq-form-control" value="{{ old('kebersihan', $grade->kebersihan ?? 'B') }}" placeholder="Contoh: Baik / A / B">
+                                <input type="text" name="kebersihan" id="valKebersihan" class="form-control tpq-form-control" value="{{ old('kebersihan', $grade->kebersihan ?? '') }}" placeholder="Contoh: Baik / A / B">
                             </div>
                             <div class="col-12">
                                 <label class="tpq-form-label" for="valWaliKelas">Nama Wali Kelas / Penandatangan Rapor</label>
@@ -789,7 +800,7 @@
                         <label class="tpq-form-label" for="photoModalInput">Pilih Foto Baru <span class="text-danger">*</span></label>
                         <input type="file" name="photo" id="photoModalInput" class="form-control tpq-form-control @error('photo') is-invalid @enderror" accept="image/png,image/jpeg,image/jpg,image/webp" required onchange="previewShowPhoto(this)">
                         <div class="form-text text-secondary" style="font-size:0.78rem;">
-                            <i class='bx bx-info-circle me-1'></i>Format: JPG, JPEG, PNG, WEBP. Maksimal ukuran 2MB.
+                            <i class='bx bx-info-circle text-emerald me-1'></i>Format: JPG, JPEG, PNG, WEBP (maks. 2MB). Foto akan <strong>otomatis diproses berlatar Biru resmi</strong> dengan logo BKS TPQ & TPQ Mushalla Al-Muttaqin.
                         </div>
                         @error('photo')
                             <div class="invalid-feedback">{{ $message }}</div>

@@ -125,9 +125,11 @@
             $level = $student ? $student->level : 'TPA';
             $isTahfidz = $level === 'Tahfidz';
             $isTahsin = $level === 'Tahsin';
+            $isQuran = in_array($level, ['Quran', "Al-Qur'an"]);
             $avatarGradient = $isTahfidz 
                 ? 'linear-gradient(135deg, #f59e0b, #d97706)' 
-                : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' : 'linear-gradient(135deg, #10b981, #059669)');
+                : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' 
+                : ($isQuran ? 'linear-gradient(135deg, #a855f7, #7c3aed)' : 'linear-gradient(135deg, #10b981, #059669)'));
         @endphp
 
         <!-- Student Profile Hero Header -->
@@ -149,8 +151,10 @@
                                 <span class="badge-program-tahfidz"><i class='bx bxs-medal'></i> Tahfidz Qur'an</span>
                             @elseif($level === 'Tahsin')
                                 <span class="badge-program-tahsin"><i class='bx bx-microphone'></i> Tahsin Tartil</span>
+                            @elseif(in_array($level, ['Quran', "Al-Qur'an"]))
+                                <span class="badge-program-quran"><i class='bx bx-book-bookmark'></i> Al-Qur'an</span>
                             @else
-                                <span class="badge-program-tpa"><i class='bx bx-book-open'></i> TPA / Iqro'</span>
+                                <span class="badge-program-tpa"><i class='bx bx-book-open'></i> Iqro'</span>
                             @endif
 
                             <span class="badge-status-active">
@@ -312,14 +316,14 @@
                             <!-- Detail 8 Aspek Nilai Kurikulum TPA / Iqro' -->
                             @php
                                 $tpaSubjects = [
-                                    ['name' => '1. Tilawah / Membaca', 'score' => $grade->tilawah_membaca ?? ($grade->makharijul_huruf ?? 85), 'color' => 'bg-emerald', 'icon' => 'bx-book-open', 'accent' => 'text-emerald'],
-                                    ['name' => '2. Menulis Arab & Hijaiyah', 'score' => $grade->menulis ?? 85, 'color' => 'bg-cyan', 'icon' => 'bx-pencil', 'accent' => 'text-cyan'],
-                                    ['name' => '3. Hafalan Doa & Surat', 'score' => $grade->hafalan ?? ($grade->hafalan_surat ?? 88), 'color' => 'bg-warning', 'icon' => 'bx-brain', 'accent' => 'text-warning'],
-                                    ['name' => '4. Aqidah Akhlak Santri', 'score' => $grade->aqidah_akhlak ?? ($grade->adab_akhlak ?? 90), 'color' => 'bg-purple', 'icon' => 'bx-heart', 'accent' => 'text-purple'],
-                                    ['name' => '5. Fiqih & Rukun Islam', 'score' => $grade->fiqih ?? 85, 'color' => 'bg-teal', 'icon' => 'bx-book-content', 'accent' => 'text-teal'],
-                                    ['name' => '6. SKI (Sejarah Islam)', 'score' => $grade->ski ?? 85, 'color' => 'bg-orange', 'icon' => 'bx-landmark', 'accent' => 'text-orange'],
-                                    ['name' => '7. Praktek Ibadah', 'score' => $grade->praktek_ibadah ?? 88, 'color' => 'bg-primary', 'icon' => 'bx-check-double', 'accent' => 'text-primary'],
-                                    ['name' => '8. Didikan Subuh', 'score' => $grade->didikan_subuh ?? 90, 'color' => 'bg-rose', 'icon' => 'bx-sun', 'accent' => 'text-rose'],
+                                    ['name' => '1. Tilawah / Membaca', 'score' => $grade->tilawah_membaca ?? $grade->makharijul_huruf, 'color' => 'bg-emerald', 'icon' => 'bx-book-open', 'accent' => 'text-emerald'],
+                                    ['name' => '2. Menulis Arab & Hijaiyah', 'score' => $grade->menulis, 'color' => 'bg-cyan', 'icon' => 'bx-pencil', 'accent' => 'text-cyan'],
+                                    ['name' => '3. Hafalan Doa & Surat', 'score' => $grade->hafalan ?? $grade->hafalan_surat, 'color' => 'bg-warning', 'icon' => 'bx-brain', 'accent' => 'text-warning'],
+                                    ['name' => '4. Aqidah Akhlak Santri', 'score' => $grade->aqidah_akhlak ?? $grade->adab_akhlak, 'color' => 'bg-purple', 'icon' => 'bx-heart', 'accent' => 'text-purple'],
+                                    ['name' => '5. Fiqih & Rukun Islam', 'score' => $grade->fiqih, 'color' => 'bg-teal', 'icon' => 'bx-book-content', 'accent' => 'text-teal'],
+                                    ['name' => '6. SKI (Sejarah Islam)', 'score' => $grade->ski, 'color' => 'bg-orange', 'icon' => 'bx-landmark', 'accent' => 'text-orange'],
+                                    ['name' => '7. Praktek Ibadah', 'score' => $grade->praktek_ibadah, 'color' => 'bg-primary', 'icon' => 'bx-check-double', 'accent' => 'text-primary'],
+                                    ['name' => '8. Didikan Subuh', 'score' => $grade->didikan_subuh, 'color' => 'bg-rose', 'icon' => 'bx-sun', 'accent' => 'text-rose'],
                                 ];
                             @endphp
 
@@ -331,8 +335,8 @@
                                                 <span class="fw-semibold small d-inline-flex align-items-center gap-2" style="color:var(--tpq-text-primary);">
                                                     <i class='bx {{ $sub["icon"] }} {{ $sub["accent"] }} fs-5'></i> {{ $sub['name'] }}
                                                 </span>
-                                                <span class="grade-score-pill {{ ($sub['score'] ?? 0) >= 85 ? 'score-excellent' : 'score-good' }}">
-                                                    {{ $sub['score'] ?? '-' }}
+                                                <span class="grade-score-pill {{ ($sub['score'] ?? 0) >= 85 ? 'score-excellent' : (($sub['score'] ?? 0) > 0 ? 'score-good' : 'badge bg-secondary') }}">
+                                                    {{ $sub['score'] !== null ? $sub['score'] : '-' }}
                                                 </span>
                                             </div>
                                             <div class="progress" style="height:8px;background:rgba(255,255,255,0.08);">

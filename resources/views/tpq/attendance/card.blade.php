@@ -454,14 +454,17 @@
                 <!-- Header Card -->
                 <div class="kts-header">
                     <div class="kts-logo">
-                        <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ">
+                        <img src="{{ asset('assets/images/logobkstpq.png') }}" alt="Logo BKS TPQ" style="border-radius:0;">
                     </div>
                     <div class="kts-header-titles">
                         <h5>TPQ MUSHALLA AL-MUTTAQIN</h5>
                         <p>Kartu Tanda Santri & Presensi QR</p>
                     </div>
-                    <div class="kts-badge-chip">
-                        {{ $student->level }}
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="kts-badge-chip">
+                            {{ $student->level }}
+                        </div>
+                        <img src="{{ asset('assets/images/logo_almuttaqin.png') }}" alt="Logo Al-Muttaqin" style="width:36px;height:36px;object-fit:contain;border-radius:50%;">
                     </div>
                 </div>
 

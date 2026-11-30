@@ -4,7 +4,7 @@
 
 @section('content')
 <!-- Header Page Title & Action -->
-<div class="mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+<div class="mb-4 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
     <div>
         <h4 class="text-white fw-bold mb-1 d-flex align-items-center gap-2">
             <i class='bx bxs-graduation text-purple' style="color:#c084fc;"></i> Media & Materi Pembelajaran Santri
@@ -12,12 +12,12 @@
         <p class="text-secondary small mb-0">Kelola materi belajar, modul edukasi, video bimbingan, serta kuis interaktif ramah anak.</p>
     </div>
 
-    <div class="d-flex flex-wrap align-items-center gap-2">
-        <a href="{{ route('tpq.materials.leaderboard') }}" class="btn btn-sm btn-tpq-gold">
-            <i class='bx bxs-trophy'></i> Prestasi & Bintang Santri
+    <div class="tpq-header-actions">
+        <a href="{{ route('tpq.materials.leaderboard') }}" class="btn btn-tpq-gold">
+            <i class='bx bxs-trophy fs-5'></i> <span>Prestasi & Bintang Santri</span>
         </a>
-        <a href="{{ route('tpq.materials.create') }}" class="btn btn-sm btn-tpq-primary">
-            <i class='bx bx-plus-circle'></i> Tambah Materi Baru
+        <a href="{{ route('tpq.materials.create') }}" class="btn btn-tpq-primary">
+            <i class='bx bx-plus-circle fs-5'></i> <span>Tambah Materi Baru</span>
         </a>
     </div>
 </div>
@@ -110,7 +110,8 @@
             <select name="level" class="form-select tpq-form-select" onchange="this.form.submit()">
                 <option value="">Semua Level</option>
                 <option value="Semua" {{ request('level') === 'Semua' ? 'selected' : '' }}>Semua Program</option>
-                <option value="TPA" {{ request('level') === 'TPA' ? 'selected' : '' }}>TPA / Iqro'</option>
+                <option value="TPA" {{ request('level') === 'TPA' ? 'selected' : '' }}>Iqro'</option>
+                <option value="Quran" {{ in_array(request('level'), ['Quran', "Al-Qur'an"]) ? 'selected' : '' }}>Khusus Al-Qur'an</option>
                 <option value="Tahsin" {{ request('level') === 'Tahsin' ? 'selected' : '' }}>Tahsin</option>
                 <option value="Tahfidz" {{ request('level') === 'Tahfidz' ? 'selected' : '' }}>Tahfidz</option>
             </select>

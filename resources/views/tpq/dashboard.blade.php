@@ -27,7 +27,10 @@
                     <i class='bx bx-group'></i> Kelola Data Siswa
                 </a>
                 <a href="{{ route('tpq.students.create') }}" class="btn btn-tpq-outline text-white">
-                    <i class='bx bx-user-plus'></i> Tambah Santri Baru
+                    <i class='bx bx-user-plus'></i> Tambah Siswa Baru
+                </a>
+                <a href="{{ route('tpq.articles.index') }}" class="btn btn-tpq-outline text-white">
+                    <i class='bx bx-news text-emerald'></i> Artikel & Cerita TPQ
                 </a>
             </div>
         </div>
@@ -151,17 +154,17 @@
         </div>
     </div>
 
-    <!-- TPA & Tahsin -->
+    <!-- Iqro & Al-Qur'an -->
     <div class="col">
         <div class="stat-widget">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
-                    <span class="stat-label">TPA & Tahsin</span>
-                    <div class="stat-value text-info">{{ $tpaStudents + $tahsinStudents }}</div>
-                    <small class="text-secondary">{{ $tpaStudents }} TPA • {{ $tahsinStudents }} Tahsin</small>
+                    <span class="stat-label">Iqro' & Al-Qur'an</span>
+                    <div class="stat-value text-info">{{ $tpaStudents + $quranStudents }}</div>
+                    <small class="text-secondary">{{ $tpaStudents }} Iqro' • {{ $quranStudents }} Al-Qur'an</small>
                 </div>
                 <div class="stat-icon-wrapper icon-purple">
-                    <i class='bx bx-layer'></i>
+                    <i class='bx bx-book-open'></i>
                 </div>
             </div>
         </div>
@@ -189,15 +192,19 @@
             </div>
             <div class="tpq-card-footer">
                 <div class="row text-center g-2">
-                    <div class="col-4 border-end" style="border-color:var(--tpq-border)!important;">
-                        <span class="text-secondary small d-block">TPA / Iqro'</span>
+                    <div class="col-6 col-md-3 border-end" style="border-color:var(--tpq-border)!important;">
+                        <span class="text-secondary small d-block">Khusus Iqro'</span>
                         <strong class="text-emerald fs-5">{{ $tpaStudents }}</strong>
                     </div>
-                    <div class="col-4 border-end" style="border-color:var(--tpq-border)!important;">
+                    <div class="col-6 col-md-3 border-end" style="border-color:var(--tpq-border)!important;">
+                        <span class="text-secondary small d-block">Khusus Al-Qur'an</span>
+                        <strong class="fs-5" style="color:#c084fc;">{{ $quranStudents }}</strong>
+                    </div>
+                    <div class="col-6 col-md-3 border-end" style="border-color:var(--tpq-border)!important;">
                         <span class="text-secondary small d-block">Tahsin Tartil</span>
                         <strong class="text-info fs-5">{{ $tahsinStudents }}</strong>
                     </div>
-                    <div class="col-4">
+                    <div class="col-6 col-md-3">
                         <span class="text-secondary small d-block">Tahfidz Santri</span>
                         <strong class="text-warning fs-5">{{ $tahfidzStudents }}</strong>
                     </div>
@@ -221,9 +228,17 @@
                     <div class="d-flex align-items-center justify-content-between p-2 rounded-3 mb-2" style="background:rgba(255,255,255,0.03);">
                         <span class="d-flex align-items-center gap-2 small text-white">
                             <span style="width:10px;height:10px;border-radius:50%;background:#10b981;"></span>
-                            TPA (Taman Pendidikan Al-Qur'an)
+                            Iqro' (Khusus Membaca Iqro')
                         </span>
                         <span class="badge bg-emerald-subtle text-emerald">{{ $tpaStudents }}</span>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between p-2 rounded-3 mb-2" style="background:rgba(255,255,255,0.03);">
+                        <span class="d-flex align-items-center gap-2 small text-white">
+                            <span style="width:10px;height:10px;border-radius:50%;background:#a855f7;"></span>
+                            Khusus Al-Qur'an
+                        </span>
+                        <span class="badge" style="background:rgba(168,85,247,0.15);color:#c084fc;">{{ $quranStudents }}</span>
                     </div>
 
                     <div class="d-flex align-items-center justify-content-between p-2 rounded-3 mb-2" style="background:rgba(255,255,255,0.03);">
@@ -280,9 +295,11 @@
                         $initials = strtoupper(substr($student->name, 0, 2));
                         $isTahfidz = $student->level === 'Tahfidz';
                         $isTahsin = $student->level === 'Tahsin';
+                        $isQuran = in_array($student->level, ['Quran', "Al-Qur'an"]);
                         $avatarGradient = $isTahfidz 
                             ? 'linear-gradient(135deg, #f59e0b, #d97706)' 
-                            : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' : 'linear-gradient(135deg, #10b981, #059669)');
+                            : ($isTahsin ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' 
+                            : ($isQuran ? 'linear-gradient(135deg, #a855f7, #7c3aed)' : 'linear-gradient(135deg, #10b981, #059669)'));
                     @endphp
                     <tr>
                         <td>
@@ -308,8 +325,10 @@
                                 <span class="badge-program-tahfidz"><i class='bx bxs-medal'></i> Tahfidz</span>
                             @elseif($student->level === 'Tahsin')
                                 <span class="badge-program-tahsin"><i class='bx bx-microphone'></i> Tahsin</span>
+                            @elseif(in_array($student->level, ['Quran', "Al-Qur'an"]))
+                                <span class="badge-program-quran"><i class='bx bx-book-bookmark'></i> Al-Qur'an</span>
                             @else
-                                <span class="badge-program-tpa"><i class='bx bx-book-open'></i> TPA</span>
+                                <span class="badge-program-tpa"><i class='bx bx-book-open'></i> Iqro'</span>
                             @endif
                         </td>
                         <td class="d-none d-md-table-cell text-secondary">
@@ -353,9 +372,9 @@
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const labels = ['TPA', 'Tahsin', 'Tahfidz'];
-        const dataValues = [{{ $tpaStudents }}, {{ $tahsinStudents }}, {{ $tahfidzStudents }}];
-        const colors = ['#10b981', '#0ea5e9', '#f59e0b'];
+        const labels = ['Iqro\'', 'Al-Qur\'an', 'Tahsin', 'Tahfidz'];
+        const dataValues = [{{ $tpaStudents }}, {{ $quranStudents }}, {{ $tahsinStudents }}, {{ $tahfidzStudents }}];
+        const colors = ['#10b981', '#a855f7', '#0ea5e9', '#f59e0b'];
 
         Chart.defaults.color = '#94a3b8';
         Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.05)';

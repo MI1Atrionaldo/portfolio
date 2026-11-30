@@ -67,11 +67,12 @@
     </div>
 
     <!-- Main Public Navbar -->
-    <nav class="navbar navbar-expand-lg tpq-navbar-public py-3">
-        <div class="container">
+    <!-- Main Public Navbar -->
+    <nav class="navbar navbar-expand-xl tpq-navbar-public py-2.5">
+        <div class="container-fluid px-3 px-xl-5" style="max-width: 1480px;">
             <!-- Brand Logo -->
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-                <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ Mushalla Al-Muttaqin" style="width:44px;height:44px;border-radius:12px;object-fit:cover;border:2px solid rgba(16,185,129,0.4);box-shadow:0 4px 15px rgba(0,0,0,0.3);">
+                <img src="{{ asset('assets/images/logobkstpq.jpg') }}" alt="Logo TPQ Mushalla Al-Muttaqin" style="width:42px;height:42px;border-radius:12px;object-fit:cover;border:2px solid rgba(16,185,129,0.4);box-shadow:0 4px 15px rgba(0,0,0,0.3);">
                 <div>
                     <span class="d-block fw-bold text-white fs-5 lh-1 letter-spacing-wide">TPQ Mushalla Al-Muttaqin</span>
                     <span class="brand-badge" style="font-size:0.65rem;">Padang Timur</span>
@@ -84,26 +85,31 @@
             </button>
 
             <!-- Nav Links -->
-            <div class="collapse navbar-collapse mt-3 mt-lg-0" id="tpqNavCollapse">
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1 gap-lg-2">
+            <div class="collapse navbar-collapse mt-3 mt-xl-0" id="tpqNavCollapse">
+                <ul class="navbar-nav mx-auto mb-2 mb-xl-0 gap-1 gap-xl-2">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('home*') ? 'active' : '' }}" href="{{ route('home') }}">
-                            <i class='bx bx-home-alt d-lg-none me-1'></i> Beranda
+                            <i class='bx bx-home-alt d-xl-none me-1'></i> Beranda
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">
-                            <i class='bx bx-info-circle d-lg-none me-1'></i> Tentang TPQ
+                            <i class='bx bx-info-circle d-xl-none me-1'></i> Tentang TPQ
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('projects*') ? 'active' : '' }}" href="{{ route('projects') }}">
-                            <i class='bx bx-book-bookmark d-lg-none me-1'></i> Program Belajar
+                            <i class='bx bx-book-bookmark d-xl-none me-1'></i> Program Belajar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('articles*') ? 'active' : '' }}" href="{{ route('articles.index') }}">
+                            <i class='bx bx-news d-xl-none me-1'></i> Cerita & Dokumentasi
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">
-                            <i class='bx bx-envelope d-lg-none me-1'></i> Kontak & Lokasi
+                            <i class='bx bx-envelope d-xl-none me-1'></i> Kontak & Lokasi
                         </a>
                     </li>
                     @auth
@@ -118,41 +124,51 @@
                 </ul>
 
                 <!-- Right Action Buttons -->
-                <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0">
+                <div class="tpq-nav-actions">
                     <!-- Theme Toggle Switcher (Terang / Gelap) -->
-                    <button type="button" class="theme-toggle-btn" onclick="toggleTpqTheme()" title="Ubah Tema Terang / Gelap" aria-label="Ubah Tema Terang / Gelap">
+                    <button type="button" class="theme-toggle-btn tpq-nav-theme-btn" onclick="toggleTpqTheme()" title="Ubah Tema Terang / Gelap" aria-label="Ubah Tema Terang / Gelap">
                         <i class='bx bx-sun theme-toggle-icon'></i>
-                        <span class="d-none d-xl-inline theme-toggle-text">Mode Terang</span>
+                        <span class="d-xl-none ms-1 theme-toggle-text">Mode Terang</span>
                     </button>
 
                     @auth
                         @if(Auth::user()->isAdmin())
-                            <a href="{{ route('tpq.dashboard') }}" class="btn btn-sm btn-tpq-primary">
-                                <i class='bx bxs-dashboard'></i> Dashboard Admin
+                            <a href="{{ route('tpq.dashboard') }}" class="btn btn-tpq-primary btn-nav-action shadow-sm">
+                                <i class='bx bxs-dashboard fs-5'></i>
+                                <span>Dashboard Admin</span>
                             </a>
+                            <form action="{{ route('logout') }}" method="POST" class="m-0">
+                                @csrf
+                                <button type="submit" class="btn btn-tpq-outline btn-nav-action tpq-nav-icon-btn text-danger" title="Keluar / Logout" aria-label="Keluar / Logout">
+                                    <i class='bx bx-log-out fs-5'></i>
+                                    <span class="d-xl-none ms-1">Keluar</span>
+                                </button>
+                            </form>
                         @else
-                            <a href="{{ route('santri.belajar') }}" class="btn btn-sm btn-tpq-gold d-inline-flex align-items-center gap-1">
-                                <i class='bx bxs-book-reader'></i> Ruang Belajar ⭐
+                            <a href="{{ route('santri.portal') }}" class="btn btn-tpq-primary btn-nav-action">
+                                <i class='bx bx-id-card'></i>
+                                <span>Rapor & Profil</span>
                             </a>
-                            <a href="{{ route('santri.card') }}" target="_blank" class="btn btn-sm btn-tpq-outline d-inline-flex align-items-center gap-1">
-                                <i class='icon-qr'></i> Kartu QR
+                            <a href="{{ route('santri.card') }}" target="_blank" class="btn btn-tpq-outline btn-nav-action">
+                                <i class='bx bx-qr-scan'></i>
+                                <span>Kartu QR</span>
                             </a>
-                            <a href="{{ route('santri.portal') }}" class="btn btn-sm btn-tpq-outline">
-                                <i class='bx bx-id-card'></i> Rapor
-                            </a>
+                            <form action="{{ route('logout') }}" method="POST" class="m-0">
+                                @csrf
+                                <button type="submit" class="btn btn-tpq-outline btn-nav-action tpq-nav-icon-btn text-danger" title="Keluar / Logout" aria-label="Keluar / Logout">
+                                    <i class='bx bx-log-out fs-5'></i>
+                                    <span class="d-xl-none ms-1">Keluar</span>
+                                </button>
+                            </form>
                         @endif
-                        <form action="{{ route('logout') }}" method="POST" class="d-inline">
-                            @csrf
-                            <button type="submit" class="btn btn-sm btn-tpq-outline text-danger" title="Keluar / Logout">
-                                <i class='bx bx-log-out'></i>
-                            </button>
-                        </form>
                     @else
-                        <a href="{{ route('register') }}" class="btn btn-sm btn-tpq-gold">
-                            <i class='bx bx-user-plus'></i> Daftar Jadi Santri
+                        <a href="{{ route('register') }}" class="btn btn-tpq-gold btn-nav-action">
+                            <i class='bx bx-user-plus'></i>
+                            <span>Daftar Jadi Santri</span>
                         </a>
-                        <a href="{{ route('login') }}" class="btn btn-sm btn-tpq-primary">
-                            <i class='bx bx-log-in-circle'></i> Masuk / Login
+                        <a href="{{ route('login') }}" class="btn btn-tpq-primary btn-nav-action">
+                            <i class='bx bx-log-in-circle'></i>
+                            <span>Masuk / Login</span>
                         </a>
                     @endauth
                 </div>
@@ -194,6 +210,7 @@
                     <h6 class="text-white fw-bold mb-3">Program Unggulan</h6>
                     <ul class="list-unstyled small space-y-2">
                         <li class="mb-2"><a href="{{ route('projects') }}" class="text-secondary hover-white">• TPA / Iqro' Dasar</a></li>
+                        <li class="mb-2"><a href="{{ route('projects') }}" class="text-secondary hover-white">• Khusus Al-Qur'an</a></li>
                         <li class="mb-2"><a href="{{ route('projects') }}" class="text-secondary hover-white">• Tahsin Tilawah Tartil</a></li>
                         <li class="mb-2"><a href="{{ route('projects') }}" class="text-secondary hover-white">• Tahfidz Juz 'Amma</a></li>
                         <li class="mb-2"><a href="{{ route('projects') }}" class="text-secondary hover-white">• Praktik Ibadah & Doa</a></li>
@@ -206,6 +223,7 @@
                     <ul class="list-unstyled small space-y-2">
                         <li class="mb-2"><a href="{{ route('home') }}" class="text-secondary hover-white">• Beranda</a></li>
                         <li class="mb-2"><a href="{{ route('about') }}" class="text-secondary hover-white">• Profil & Visi Misi</a></li>
+                        <li class="mb-2"><a href="{{ route('articles.index') }}" class="text-secondary hover-white">• Cerita & Dokumentasi TPQ</a></li>
                         <li class="mb-2"><a href="{{ route('tpq.students') }}" class="text-secondary hover-white">• Daftar Siswa Terdata</a></li>
                         <li class="mb-2"><a href="{{ route('tpq.students.create') }}" class="text-secondary hover-white">• Formulir Pendaftaran</a></li>
                         <li><a href="{{ route('contact') }}" class="text-secondary hover-white">• Kontak Sekretariat</a></li>
