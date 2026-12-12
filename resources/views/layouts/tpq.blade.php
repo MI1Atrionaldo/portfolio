@@ -177,9 +177,13 @@
                     </button>
                     <div class="collapse {{ $isContentActive ? 'show' : '' }}" id="dropdownContent">
                         <div class="portal-nav-submenu">
-                            <a href="{{ route('tpq.materials.index') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.materials*') ? 'active' : '' }}">
+                            <a href="{{ route('tpq.materials.index') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.materials.index') || request()->routeIs('tpq.materials.create') || request()->routeIs('tpq.materials.edit') || request()->routeIs('tpq.materials.quiz') ? 'active' : '' }}">
                                 <i class='bx bx-book-reader'></i>
                                 <span>Materi & Kuis Ceria</span>
+                            </a>
+                            <a href="{{ route('tpq.materials.orders') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.materials.orders*') ? 'active' : '' }}">
+                                <i class='bx bxs-shopping-bag' style="color:#fbbf24;"></i>
+                                <span>Pesanan Modul PDF</span>
                             </a>
                             <a href="{{ route('tpq.articles.index') }}" class="portal-nav-sublink {{ request()->routeIs('tpq.articles.index') ? 'active' : '' }}">
                                 <i class='bx bx-news'></i>

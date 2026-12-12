@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArticlePublicController;
+use App\Http\Controllers\ModuleProductController;
 use App\Http\Controllers\PortfolioController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,4 +24,13 @@ Route::post('/kontak', [PortfolioController::class, 'sendMessage'])->name('conta
 Route::get('/artikel', [ArticlePublicController::class, 'index'])->name('articles.index');
 Route::get('/cerita', [ArticlePublicController::class, 'index'])->name('articles.cerita');
 Route::get('/artikel/{slug}', [ArticlePublicController::class, 'show'])->name('articles.show');
+
+// Rute Publik Katalog Modul, Buku & Bank Soal PDF Promo
+Route::get('/modul', [ModuleProductController::class, 'index'])->name('modul.index');
+Route::get('/modul/{material}', [ModuleProductController::class, 'show'])->name('modul.show');
+Route::post('/modul/{material}/order', [ModuleProductController::class, 'order'])->name('modul.order');
+Route::get('/pesanan/{order}/sukses', [ModuleProductController::class, 'orderSuccess'])->name('modul.order.success');
+Route::post('/pesanan/{order}/bukti', [ModuleProductController::class, 'uploadProof'])->name('modul.order.proof');
+Route::get('/modul/{material}/download', [ModuleProductController::class, 'downloadProtected'])->name('modul.download');
+Route::get('/unduh-modul/{token}', [ModuleProductController::class, 'downloadWithToken'])->name('modul.download.token');
 

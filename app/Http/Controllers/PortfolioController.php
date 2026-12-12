@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\LearningMaterial;
 use App\Models\Project;
 use App\Models\Student;
 use Illuminate\Http\Request;
@@ -25,6 +26,12 @@ class PortfolioController extends Controller
             ->take(3)
             ->get();
 
+        $promoMaterials = LearningMaterial::where('is_active', true)
+            ->where('is_for_sale', true)
+            ->orderByDesc('id')
+            ->take(4)
+            ->get();
+
         return view('home', compact(
             'totalStudents', 
             'activeStudents', 
@@ -33,7 +40,8 @@ class PortfolioController extends Controller
             'tpaStudents', 
             'quranStudents',
             'recentStudents',
-            'recentArticles'
+            'recentArticles',
+            'promoMaterials'
         ));
     }
 

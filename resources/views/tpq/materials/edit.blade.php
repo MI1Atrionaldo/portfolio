@@ -102,21 +102,76 @@
 
             <!-- Upload File / Modul / Gambar -->
             <div class="col-12">
-                <label class="tpq-form-label" for="matFile">Berkas / Modul Terlampir</label>
+                <label class="tpq-form-label" for="matFile">Berkas / Modul Terlampir (PDF/Word/Media)</label>
                 @if($material->file_path)
                     <div class="d-flex align-items-center gap-2 mb-2 p-2 rounded-3" style="background:rgba(255,255,255,0.02);border:1px solid var(--tpq-border);">
-                        <i class='bx bx-file text-emerald fs-4'></i>
+                        <i class='bx bxs-file-pdf text-emerald fs-4'></i>
                         <span class="small text-white text-truncate">{{ basename($material->file_path) }}</span>
                         <a href="{{ $material->file_url }}" target="_blank" class="btn btn-sm btn-tpq-outline py-0 px-2 ms-auto" style="font-size:0.75rem;">
-                            <i class='bx bx-download'></i> Unduh
+                            <i class='bx bx-download'></i> Unduh File
                         </a>
                     </div>
                 @endif
                 <input type="file" name="media_file" id="matFile" class="form-control tpq-form-control @error('media_file') is-invalid @enderror" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.mp3,.wav">
-                <small class="text-secondary" style="font-size:0.75rem;">Kosongkan jika tidak ingin mengubah file terlampir.</small>
+                <small class="text-secondary" style="font-size:0.75rem;">Kosongkan jika tidak ingin mengubah file terlampir (maks 25MB).</small>
                 @error('media_file')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
+            </div>
+
+            <!-- Pengaturan Penjualan Modul & Promo Digital -->
+            <div class="col-12">
+                <div class="p-3 rounded-3" style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.3);">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" name="is_for_sale" id="isForSaleCheck" value="1" {{ old('is_for_sale', $material->is_for_sale) ? 'checked' : '' }} onchange="toggleSaleInputs(this)">
+                            <label class="form-check-label text-white fw-bold" for="isForSaleCheck">
+                                <i class='bx bxs-shopping-bag text-warning me-1'></i> Jual Sebagai Modul / Buku / Bank Soal PDF Promo untuk Umum
+                            </label>
+                        </div>
+                        <span class="badge" style="background:rgba(168,85,247,0.2);color:#c084fc;">Katalog Promo Digital</span>
+                    </div>
+                    <p class="text-secondary small mb-3">Jika diaktifkan, modul ini akan ditampilkan di katalog landing page publik dengan harga promo. Pengunjung umum wajib beli terlebih dahulu, sedangkan santri resmi bisa mengakses gratis.</p>
+
+                    <div id="saleInputsGroup" class="row g-3 {{ old('is_for_sale', $material->is_for_sale) ? '' : 'd-none' }}">
+                        <div class="col-md-4">
+                            <label class="tpq-form-label text-light">Harga Normal (Rp)</label>
+                            <input type="number" name="price" class="form-control tpq-form-control" placeholder="Contoh: 35000" value="{{ old('price', $material->price) }}" min="0">
+                            <small class="text-secondary" style="font-size:0.72rem;">Harga reguler tanpa diskon</small>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="tpq-form-label text-warning">Harga Promo Coret (Rp) <span class="badge bg-danger-subtle text-danger ms-1" style="font-size:0.68rem;">Diskon</span></label>
+                            <input type="number" name="promo_price" class="form-control tpq-form-control border-warning-subtle" placeholder="Contoh: 15000" value="{{ old('promo_price', $material->promo_price) }}" min="0">
+                            <small class="text-secondary" style="font-size:0.72rem;">Harga promo yang dibayar pembeli</small>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="tpq-form-label text-light">Jumlah Halaman PDF</label>
+                            <input type="number" name="total_pages" class="form-control tpq-form-control" placeholder="Contoh: 28" value="{{ old('total_pages', $material->total_pages) }}" min="1">
+                            <small class="text-secondary" style="font-size:0.72rem;">Tampil di katalog (misal: 28 hal)</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="tpq-form-label text-light">Foto Sampul / Cover Modul (JPG/PNG)</label>
+                            @if($material->cover_image)
+                                <div class="d-flex align-items-center gap-2 mb-2 p-1 rounded-2" style="background:rgba(255,255,255,0.03);">
+                                    <img src="{{ $material->cover_url }}" alt="Cover" style="width:40px;height:40px;object-fit:cover;border-radius:6px;">
+                                    <small class="text-white">{{ basename($material->cover_image) }}</small>
+                                </div>
+                            @endif
+                            <input type="file" name="cover_image" class="form-control tpq-form-control" accept="image/*">
+                            <small class="text-secondary" style="font-size:0.72rem;">Kosongkan jika tidak ingin mengganti cover sampul.</small>
+                        </div>
+
+                        <div class="col-md-6 d-flex align-items-center">
+                            <div class="form-check form-switch mt-3">
+                                <input class="form-check-input" type="checkbox" name="is_free_for_santri" id="freeForSantriCheck" value="1" {{ old('is_free_for_santri', $material->is_free_for_santri) ? 'checked' : '' }}>
+                                <label class="form-check-label text-white small" for="freeForSantriCheck">
+                                    <strong class="text-emerald">✓ Gratis 100% untuk Santri Resmi TPQ</strong> (santri bebas unduh)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Ringkasan Materi -->
@@ -159,4 +214,17 @@
         </form>
     </div>
 </div>
+
+<script>
+function toggleSaleInputs(checkbox) {
+    const group = document.getElementById('saleInputsGroup');
+    if (group) {
+        if (checkbox.checked) {
+            group.classList.remove('d-none');
+        } else {
+            group.classList.add('d-none');
+        }
+    }
+}
+</script>
 @endsection

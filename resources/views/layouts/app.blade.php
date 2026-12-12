@@ -103,6 +103,11 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('modul*') ? 'active' : '' }}" href="{{ route('modul.index') }}">
+                            <i class='bx bxs-file-pdf d-xl-none me-1'></i> Modul & Bank Soal
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('articles*') ? 'active' : '' }}" href="{{ route('articles.index') }}">
                             <i class='bx bx-news d-xl-none me-1'></i> Cerita & Dokumentasi
                         </a>

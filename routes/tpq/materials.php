@@ -21,3 +21,8 @@ Route::get('/materials/{material}/quiz', [LearningMaterialController::class, 'ma
 Route::post('/quizzes/{quiz}/questions', [LearningMaterialController::class, 'storeQuestion'])->name('tpq.materials.questions.store');
 Route::delete('/questions/{question}', [LearningMaterialController::class, 'destroyQuestion'])->name('tpq.materials.questions.destroy');
 Route::get('/leaderboard', [LearningMaterialController::class, 'leaderboard'])->name('tpq.materials.leaderboard');
+
+// Manajemen Pesanan Modul & Soal PDF Umum
+Route::get('/materials-orders', [LearningMaterialController::class, 'orders'])->name('tpq.materials.orders');
+Route::post('/materials-orders/{order}/approve', [LearningMaterialController::class, 'approveOrder'])->name('tpq.materials.orders.approve');
+Route::post('/materials-orders/{order}/reject', [LearningMaterialController::class, 'rejectOrder'])->name('tpq.materials.orders.reject');

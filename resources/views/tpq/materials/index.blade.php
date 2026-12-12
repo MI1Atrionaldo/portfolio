@@ -13,6 +13,9 @@
     </div>
 
     <div class="tpq-header-actions">
+        <a href="{{ route('tpq.materials.orders') }}" class="btn btn-tpq-outline border-warning text-warning">
+            <i class='bx bxs-shopping-bag fs-5'></i> <span>Pesanan Modul PDF</span>
+        </a>
         <a href="{{ route('tpq.materials.leaderboard') }}" class="btn btn-tpq-gold">
             <i class='bx bxs-trophy fs-5'></i> <span>Prestasi & Bintang Santri</span>
         </a>
@@ -160,6 +163,12 @@
                                 <span class="badge bg-info-subtle text-info" style="font-size:0.7rem;"><i class='bx bx-file'></i> PDF/Doc</span>
                             @else
                                 <span class="badge bg-success-subtle text-success" style="font-size:0.7rem;"><i class='bx bx-book-reader'></i> Bacaan</span>
+                            @endif
+
+                            @if($material->is_for_sale)
+                                <span class="badge" style="background:rgba(245,158,11,0.2);color:#fbbf24;font-size:0.7rem;">
+                                    <i class='bx bxs-tag me-1'></i>{{ $material->formatted_promo_price ?: $material->formatted_price }}
+                                </span>
                             @endif
                         </div>
                     </div>

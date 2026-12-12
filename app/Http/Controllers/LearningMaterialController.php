@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\LearningMaterial;
+use App\Models\MaterialOrder;
 use App\Models\Quiz;
 use App\Models\QuizQuestion;
 use App\Models\StudentQuizAttempt;
@@ -51,6 +52,9 @@ class LearningMaterialController extends Controller
             'Fiqih/Ibadah' => 'Fiqih & Ibadah',
             'Kisah Islami' => 'Kisah Nabi & Sahabat',
             'Adab & Doa' => 'Adab & Doa Harian',
+            'Bank Soal & Ujian' => 'Bank Soal & Latihan Ujian',
+            'Modul Panduan Santri' => 'Modul Panduan Santri',
+            'Buku Iqro & Tajwid' => 'Buku Iqro\' & Tajwid Praktis',
         ];
 
         return view('tpq.materials.index', compact('materials', 'stats', 'categories'));
@@ -67,6 +71,9 @@ class LearningMaterialController extends Controller
             'Fiqih/Ibadah' => 'Fiqih & Ibadah',
             'Kisah Islami' => 'Kisah Nabi & Sahabat',
             'Adab & Doa' => 'Adab & Doa Harian',
+            'Bank Soal & Ujian' => 'Bank Soal & Latihan Ujian',
+            'Modul Panduan Santri' => 'Modul Panduan Santri',
+            'Buku Iqro & Tajwid' => 'Buku Iqro\' & Tajwid Praktis',
         ];
 
         return view('tpq.materials.create', compact('categories'));
@@ -84,7 +91,13 @@ class LearningMaterialController extends Controller
             'summary' => ['required', 'string', 'max:1000'],
             'content' => ['nullable', 'string'],
             'media_type' => ['required', 'string', 'in:article,document,image,video_link,audio'],
-            'media_file' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png,mp3,wav', 'max:10240'], // 10MB
+            'media_file' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png,mp3,wav', 'max:25600'], // 25MB
+            'cover_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:3072'], // 3MB
+            'price' => ['nullable', 'integer', 'min:0'],
+            'promo_price' => ['nullable', 'integer', 'min:0'],
+            'is_for_sale' => ['nullable', 'boolean'],
+            'is_free_for_santri' => ['nullable', 'boolean'],
+            'total_pages' => ['nullable', 'integer', 'min:1'],
             'external_url' => ['nullable', 'url', 'max:500'],
             'color_theme' => ['required', 'string', 'in:emerald,gold,sky,rose,purple'],
             'create_quiz' => ['nullable', 'boolean'],
@@ -93,7 +106,7 @@ class LearningMaterialController extends Controller
             'title.required' => 'Judul materi wajib diisi.',
             'category.required' => 'Pilih kategori pembelajaran.',
             'summary.required' => 'Ringkasan singkat materi wajib diisi.',
-            'media_file.max' => 'Ukuran file maksimal 10MB.',
+            'media_file.max' => 'Ukuran file dokumen/PDF maksimal 25MB.',
             'external_url.url' => 'Format URL video/link eksternal tidak valid.',
         ]);
 
@@ -102,12 +115,20 @@ class LearningMaterialController extends Controller
             $filePath = $request->file('media_file')->store('learning_files', 'public');
         }
 
+        $coverPath = null;
+        if ($request->hasFile('cover_image')) {
+            $coverPath = $request->file('cover_image')->store('cover_images', 'public');
+        }
+
         $iconMap = [
             'Tahsin/Tajwid' => 'bx-microphone',
             'Tahfidz/Juz Amma' => 'bxs-bookmark-star',
             'Fiqih/Ibadah' => 'bx-compass',
             'Kisah Islami' => 'bxs-book-heart',
             'Adab & Doa' => 'bx-heart',
+            'Bank Soal & Ujian' => 'bx-task',
+            'Modul Panduan Santri' => 'bx-book-reader',
+            'Buku Iqro & Tajwid' => 'bx-book-bookmark',
         ];
 
         $material = LearningMaterial::create([
@@ -118,6 +139,12 @@ class LearningMaterialController extends Controller
             'content' => $validated['content'] ?? null,
             'media_type' => $validated['media_type'],
             'file_path' => $filePath,
+            'cover_image' => $coverPath,
+            'price' => $request->filled('price') ? (int) $request->input('price') : 0,
+            'promo_price' => $request->filled('promo_price') ? (int) $request->input('promo_price') : null,
+            'is_for_sale' => $request->boolean('is_for_sale'),
+            'is_free_for_santri' => $request->has('is_free_for_santri') ? $request->boolean('is_free_for_santri') : true,
+            'total_pages' => $request->filled('total_pages') ? (int) $request->input('total_pages') : null,
             'external_url' => $validated['external_url'] ?? null,
             'badge_icon' => $iconMap[$validated['category']] ?? 'bx-book-open',
             'color_theme' => $validated['color_theme'],
@@ -154,6 +181,9 @@ class LearningMaterialController extends Controller
             'Fiqih/Ibadah' => 'Fiqih & Ibadah',
             'Kisah Islami' => 'Kisah Nabi & Sahabat',
             'Adab & Doa' => 'Adab & Doa Harian',
+            'Bank Soal & Ujian' => 'Bank Soal & Latihan Ujian',
+            'Modul Panduan Santri' => 'Modul Panduan Santri',
+            'Buku Iqro & Tajwid' => 'Buku Iqro\' & Tajwid Praktis',
         ];
 
         return view('tpq.materials.edit', compact('material', 'categories'));
@@ -171,7 +201,13 @@ class LearningMaterialController extends Controller
             'summary' => ['required', 'string', 'max:1000'],
             'content' => ['nullable', 'string'],
             'media_type' => ['required', 'string', 'in:article,document,image,video_link,audio'],
-            'media_file' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png,mp3,wav', 'max:10240'],
+            'media_file' => ['nullable', 'file', 'mimes:pdf,doc,docx,jpg,jpeg,png,mp3,wav', 'max:25600'],
+            'cover_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:3072'],
+            'price' => ['nullable', 'integer', 'min:0'],
+            'promo_price' => ['nullable', 'integer', 'min:0'],
+            'is_for_sale' => ['nullable', 'boolean'],
+            'is_free_for_santri' => ['nullable', 'boolean'],
+            'total_pages' => ['nullable', 'integer', 'min:1'],
             'external_url' => ['nullable', 'url', 'max:500'],
             'color_theme' => ['required', 'string', 'in:emerald,gold,sky,rose,purple'],
             'is_active' => ['nullable', 'boolean'],
@@ -185,12 +221,23 @@ class LearningMaterialController extends Controller
             $filePath = $request->file('media_file')->store('learning_files', 'public');
         }
 
+        $coverPath = $material->cover_image;
+        if ($request->hasFile('cover_image')) {
+            if ($material->cover_image && Storage::disk('public')->exists($material->cover_image)) {
+                Storage::disk('public')->delete($material->cover_image);
+            }
+            $coverPath = $request->file('cover_image')->store('cover_images', 'public');
+        }
+
         $iconMap = [
             'Tahsin/Tajwid' => 'bx-microphone',
             'Tahfidz/Juz Amma' => 'bxs-bookmark-star',
             'Fiqih/Ibadah' => 'bx-compass',
             'Kisah Islami' => 'bxs-book-heart',
             'Adab & Doa' => 'bx-heart',
+            'Bank Soal & Ujian' => 'bx-task',
+            'Modul Panduan Santri' => 'bx-book-reader',
+            'Buku Iqro & Tajwid' => 'bx-book-bookmark',
         ];
 
         $material->update([
@@ -201,6 +248,12 @@ class LearningMaterialController extends Controller
             'content' => $validated['content'] ?? null,
             'media_type' => $validated['media_type'],
             'file_path' => $filePath,
+            'cover_image' => $coverPath,
+            'price' => $request->filled('price') ? (int) $request->input('price') : 0,
+            'promo_price' => $request->filled('promo_price') ? (int) $request->input('promo_price') : null,
+            'is_for_sale' => $request->boolean('is_for_sale'),
+            'is_free_for_santri' => $request->has('is_free_for_santri') ? $request->boolean('is_free_for_santri') : true,
+            'total_pages' => $request->filled('total_pages') ? (int) $request->input('total_pages') : null,
             'external_url' => $validated['external_url'] ?? null,
             'badge_icon' => $iconMap[$validated['category']] ?? 'bx-book-open',
             'color_theme' => $validated['color_theme'],
@@ -209,6 +262,65 @@ class LearningMaterialController extends Controller
 
         return redirect()->route('tpq.materials.index')
             ->with('success', 'Materi pembelajaran "' . $material->title . '" berhasil diperbarui.');
+    }
+
+    /**
+     * Admin: Daftar Pesanan Modul & Bank Soal PDF dari Pengunjung Umum.
+     */
+    public function orders(Request $request)
+    {
+        $query = MaterialOrder::with('material');
+
+        if ($search = $request->input('search')) {
+            $search = trim($search);
+            $query->where(function($q) use ($search) {
+                $q->where('order_code', 'like', "%{$search}%")
+                  ->orWhere('buyer_name', 'like', "%{$search}%")
+                  ->orWhere('buyer_phone', 'like', "%{$search}%");
+            });
+        }
+
+        if ($status = $request->input('status')) {
+            $query->where('payment_status', $status);
+        }
+
+        $orders = $query->orderByDesc('id')->paginate(12)->withQueryString();
+
+        $stats = [
+            'total_orders' => MaterialOrder::count(),
+            'pending_orders' => MaterialOrder::where('payment_status', 'pending')->count(),
+            'paid_orders' => MaterialOrder::where('payment_status', 'paid')->count(),
+            'total_revenue' => (int) MaterialOrder::where('payment_status', 'paid')->sum('amount'),
+        ];
+
+        return view('tpq.materials.orders', compact('orders', 'stats'));
+    }
+
+    /**
+     * Admin: Verifikasi Pesanan Modul LUNAS (Kirim token akses).
+     */
+    public function approveOrder(MaterialOrder $order)
+    {
+        $order->update([
+            'payment_status' => 'paid',
+            'paid_at' => now(),
+        ]);
+
+        $order->material?->increment('download_count');
+
+        return back()->with('success', 'Alhamdulillah! Pesanan ' . $order->order_code . ' milik ' . $order->buyer_name . ' berhasil disetujui LUNAS. Akses download PDF telah aktif.');
+    }
+
+    /**
+     * Admin: Tolak / Batalkan Pesanan Modul.
+     */
+    public function rejectOrder(MaterialOrder $order)
+    {
+        $order->update([
+            'payment_status' => 'rejected',
+        ]);
+
+        return back()->with('success', 'Pesanan ' . $order->order_code . ' telah dibatalkan.');
     }
 
     /**

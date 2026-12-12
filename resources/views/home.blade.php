@@ -209,6 +209,171 @@
     </div>
 </section>
 
+<!-- Promo Buku Panduan, Modul & Bank Soal Section -->
+<section class="py-5 position-relative overflow-hidden" style="background: radial-gradient(circle at 50% 0%, rgba(168,85,247,0.12) 0%, rgba(10,17,30,0.6) 80%);">
+    <div class="container py-lg-3">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5">
+            <div>
+                <div class="d-inline-flex align-items-center gap-2 mb-2 px-3 py-1 rounded-pill" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);">
+                    <i class='bx bxs-hot text-warning'></i>
+                    <span class="text-warning small fw-bold">Promo Spesial Modul & Bank Soal</span>
+                </div>
+                <h2 class="text-white fw-bold display-6 mb-2">Buku Panduan, Modul & Bank Soal PDF</h2>
+                <p class="text-secondary small mb-0" style="max-width:650px;">
+                    Tersedia modul bimbingan tartil tajwid, lembar mutaba'ah hafalan, dan bank soal ujian santri. 
+                    <strong class="text-emerald">100% Gratis untuk Santri Resmi TPQ</strong> atau infaq terjangkau bagi masyarakat umum.
+                </p>
+            </div>
+            <div>
+                <a href="{{ route('modul.index') }}" class="btn btn-tpq-gold d-inline-flex align-items-center gap-2">
+                    <i class='bx bx-grid-alt'></i>
+                    <span>Lihat Seluruh Katalog</span>
+                    <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+        </div>
+
+        @if(isset($promoMaterials) && $promoMaterials->count() > 0)
+            <div class="row g-4">
+                @foreach($promoMaterials as $material)
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="tpq-card tpq-card-hover h-100 d-flex flex-column overflow-hidden position-relative">
+                            <!-- Cover thumbnail -->
+                            <div class="position-relative overflow-hidden" style="height:190px;background:rgba(15,23,42,0.85);">
+                                @if($material->cover_image)
+                                    <img src="{{ $material->cover_url }}" alt="{{ $material->title }}" class="w-100 h-100 object-fit-cover" loading="lazy">
+                                @else
+                                    <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center" style="background:linear-gradient(135deg, rgba(168,85,247,0.18), rgba(15,23,42,0.95));">
+                                        <i class='bx bxs-file-pdf display-3 text-warning mb-1' style="opacity:0.9;"></i>
+                                        <span class="badge bg-purple-subtle text-purple" style="font-size:0.7rem;">{{ $material->category }}</span>
+                                    </div>
+                                @endif
+
+                                @if($material->discount_percentage)
+                                    <div class="position-absolute top-0 end-0 m-2 badge bg-danger text-white shadow-lg fw-bold px-2 py-1" style="border-radius:6px;font-size:0.75rem;">
+                                        HEMAT {{ $material->discount_percentage }}%
+                                    </div>
+                                @endif
+
+                                @if($material->is_free_for_santri)
+                                    <div class="position-absolute bottom-0 start-0 m-2">
+                                        <span class="badge bg-emerald-subtle text-emerald" style="border:1px solid rgba(16,185,129,0.3);font-size:0.7rem;">
+                                            <i class='bx bx-check-circle me-1'></i> Gratis Santri
+                                        </span>
+                                    </div>
+                                @endif
+                            </div>
+
+                            <!-- Body -->
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <div class="d-flex align-items-center justify-content-between small text-secondary mb-1">
+                                    <span style="font-size:0.75rem;"><i class='bx bx-layer me-1'></i>{{ $material->level }}</span>
+                                    @if($material->total_pages)
+                                        <span style="font-size:0.75rem;"><i class='bx bx-file-blank me-1'></i>{{ $material->total_pages }} Hal</span>
+                                    @endif
+                                </div>
+
+                                <h6 class="text-white fw-bold mb-2 leading-snug">
+                                    <a href="{{ route('modul.show', $material->id) }}" class="text-white text-decoration-none hover-emerald">
+                                        {{ $material->title }}
+                                    </a>
+                                </h6>
+
+                                <p class="text-secondary small leading-relaxed flex-grow-1 mb-3" style="font-size:0.8rem;">
+                                    {{ Str::limit($material->summary ?? $material->description, 85) }}
+                                </p>
+
+                                <!-- Price Footer -->
+                                <div class="pt-2 border-top mt-auto" style="border-color:var(--tpq-border)!important;">
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <div>
+                                            @if($material->is_for_sale)
+                                                @if($material->promo_price && $material->promo_price < $material->price)
+                                                    <span class="text-secondary text-decoration-line-through d-block" style="font-size:0.75rem;">
+                                                        {{ $material->formatted_price }}
+                                                    </span>
+                                                    <span class="text-warning fw-bold font-monospace" style="font-size:1.05rem;">
+                                                        {{ $material->formatted_promo_price }}
+                                                    </span>
+                                                @else
+                                                    <span class="text-white fw-bold font-monospace" style="font-size:1.05rem;">
+                                                        {{ $material->formatted_price }}
+                                                    </span>
+                                                @endif
+                                            @else
+                                                <span class="badge bg-emerald-subtle text-emerald fs-6">Gratis</span>
+                                            @endif
+                                        </div>
+                                        <span class="badge bg-dark text-secondary border" style="border-color:var(--tpq-border)!important;font-size:0.7rem;">
+                                            <i class='bx bxs-file-pdf text-danger me-1'></i> PDF
+                                        </span>
+                                    </div>
+
+                                    <div class="d-grid gap-1">
+                                        @auth
+                                            @if(Auth::user()->isSantri() || Auth::user()->isAdmin())
+                                                <a href="{{ route('modul.show', $material->id) }}" class="btn btn-sm btn-tpq-primary d-flex align-items-center justify-content-center gap-1">
+                                                    <i class='bx bx-download'></i>
+                                                    <span>Unduh (Gratis Santri)</span>
+                                                </a>
+                                            @else
+                                                <a href="{{ route('modul.show', $material->id) }}" class="btn btn-sm btn-tpq-primary d-flex align-items-center justify-content-center gap-1">
+                                                    <i class='bx bx-cart-add'></i>
+                                                    <span>Beli / Dapatkan</span>
+                                                </a>
+                                            @endif
+                                        @else
+                                            <a href="{{ route('modul.show', $material->id) }}" class="btn btn-sm btn-tpq-primary d-flex align-items-center justify-content-center gap-1">
+                                                <i class='bx bx-cart-add'></i>
+                                                <span>Beli / Dapatkan</span>
+                                            </a>
+                                        @endauth
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <div class="tpq-card p-4 text-center">
+                <i class='bx bxs-book-open text-secondary display-4 mb-2'></i>
+                <h5 class="text-white fw-bold mb-1">Modul Digital & Bank Soal Sedang Dipersiapkan</h5>
+                <p class="text-secondary small mb-3">Materi pembelajaran dan bank soal ujian PDF akan segera ditampilkan di sini.</p>
+                <a href="{{ route('modul.index') }}" class="btn btn-sm btn-tpq-primary">Buka Halaman Modul</a>
+            </div>
+        @endif
+
+        <!-- Floating Notice for Santri -->
+        <div class="mt-4 p-3 rounded-3 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background:rgba(16,185,129,0.08);border:1px dashed rgba(16,185,129,0.35);">
+            <div class="d-flex align-items-center gap-3">
+                <i class='bx bx-gift fs-2 text-emerald'></i>
+                <div>
+                    <span class="d-block text-white fw-bold small">Sudah Menjadi Santri TPQ Mushalla Al-Muttaqin?</span>
+                    <small class="text-secondary">Anda memiliki hak akses gratis penuh untuk membaca dan mengunduh seluruh buku, materi, dan lembar soal ujian.</small>
+                </div>
+            </div>
+            <div>
+                @auth
+                    @if(Auth::user()->isSantri())
+                        <span class="badge bg-emerald-subtle text-emerald px-3 py-2">
+                            <i class='bx bx-check-circle me-1'></i> Akun Anda Aktif sebagai Santri
+                        </span>
+                    @else
+                        <a href="{{ route('modul.index') }}" class="btn btn-sm btn-tpq-primary">
+                            <span>Buka Katalog Modul</span>
+                        </a>
+                    @endif
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-sm btn-tpq-primary">
+                        <i class='bx bx-log-in-circle me-1'></i> Masuk Portal Santri
+                    </a>
+                @endauth
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- Keunggulan & Activities Section -->
 <section class="py-5" style="background:rgba(12,20,36,0.4);">
     <div class="container py-lg-4">
